@@ -1,0 +1,122 @@
+{
+  "source_commit": "57a1b4160add9f776dd790328ca000ef61e7fac7",
+  "library": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/",
+  "pages": [
+    {
+      "path": "aux-reopen-weak-to-strong/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/aux-reopen-weak-to-strong/index.html",
+      "source_sha256": "376e566c36de06c3086f8d3881f97b6ebcfd0ca39260a5b4c02cb4874407fa70"
+    },
+    {
+      "path": "aux-weak-to-strong/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/aux-weak-to-strong/index.html",
+      "source_sha256": "91be520ca045a20aea2b737ce275127a49cd48c57cf73dab30940188f0d947fb"
+    },
+    {
+      "path": "framework-model/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/framework-model/index.html",
+      "source_sha256": "72c4b2214d155e60d590b20e7bb8fb2231c594bfc99e37f1aee0038156940502"
+    },
+    {
+      "path": "life-strategy/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/life-strategy/index.html",
+      "source_sha256": "3341376f09da60dfa650a60b55dbdf7faaf72a26657fd0c798d07a1afef34b8a"
+    },
+    {
+      "path": "life-strategy/source.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/life-strategy/source.html",
+      "source_sha256": "d8ede136bb05140dba153f8b2966fcef8d5d7bc56d6c45c03d10defba722a89c"
+    },
+    {
+      "path": "strategy-2-regulated-leader/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/strategy-2-regulated-leader/index.html",
+      "source_sha256": "bdd2ab51d682003573f5ac05a094fdfa6c321491341db4226586657ef0cc0b65"
+    },
+    {
+      "path": "strategy-6-rebound/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/strategy-6-rebound/index.html",
+      "source_sha256": "f3ed18ad575f0e5ad8ed4bdf2db7c5b0fde23541a016286b96a214c9f75fc2d9"
+    },
+    {
+      "path": "工具 - 连板周期推演盘/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E5%B7%A5%E5%85%B7%20-%20%E8%BF%9E%E6%9D%BF%E5%91%A8%E6%9C%9F%E6%8E%A8%E6%BC%94%E7%9B%98/index.html",
+      "source_sha256": "c6785bf7707333a8afa2506fd5f7b4caefd857876e55b967922126bcba005e82"
+    },
+    {
+      "path": "工具 - 龙头连扳开盘分时及下杀模型验证/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E5%B7%A5%E5%85%B7%20-%20%E9%BE%99%E5%A4%B4%E8%BF%9E%E6%89%B3%E5%BC%80%E7%9B%98%E5%88%86%E6%97%B6%E5%8F%8A%E4%B8%8B%E6%9D%80%E6%A8%A1%E5%9E%8B%E9%AA%8C%E8%AF%81/index.html",
+      "source_sha256": "00e9c2083839cdc877469b6141fa0971018f37399f2c8b43b0ce955fb602fb7b"
+    },
+    {
+      "path": "战法1 - 龙头信仰/A股投资线程AI协作文档.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E6%88%98%E6%B3%951%20-%20%E9%BE%99%E5%A4%B4%E4%BF%A1%E4%BB%B0/A%E8%82%A1%E6%8A%95%E8%B5%84%E7%BA%BF%E7%A8%8BAI%E5%8D%8F%E4%BD%9C%E6%96%87%E6%A1%A3.html",
+      "source_sha256": "6a0908b7d25715718f4245483a29c8bd9b2031a63f85ca712c0dba40094b3cf0"
+    },
+    {
+      "path": "战法1 - 龙头信仰/浙江建投案例拆解.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E6%88%98%E6%B3%951%20-%20%E9%BE%99%E5%A4%B4%E4%BF%A1%E4%BB%B0/%E6%B5%99%E6%B1%9F%E5%BB%BA%E6%8A%95%E6%A1%88%E4%BE%8B%E6%8B%86%E8%A7%A3.html",
+      "source_sha256": "f085346a32a0ff7c63a7e51756116750c4af5b8d7169c937595daf505e9c10bb"
+    },
+    {
+      "path": "战法1 - 龙头信仰/龙头信仰-阅读版.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E6%88%98%E6%B3%951%20-%20%E9%BE%99%E5%A4%B4%E4%BF%A1%E4%BB%B0/%E9%BE%99%E5%A4%B4%E4%BF%A1%E4%BB%B0-%E9%98%85%E8%AF%BB%E7%89%88.html",
+      "source_sha256": "98853d3d9196c3784db2a6fbb33793084fcd25def48cc92bca664f2cd86c5d89"
+    },
+    {
+      "path": "战法2 - 低位接力/A股一进二战法手册网页版/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E6%88%98%E6%B3%952%20-%20%E4%BD%8E%E4%BD%8D%E6%8E%A5%E5%8A%9B/A%E8%82%A1%E4%B8%80%E8%BF%9B%E4%BA%8C%E6%88%98%E6%B3%95%E6%89%8B%E5%86%8C%E7%BD%91%E9%A1%B5%E7%89%88/index.html",
+      "source_sha256": "c8b67962c910686191507064c2b489dc76aeea9a3d17566c09fd41cc8227dacb"
+    },
+    {
+      "path": "战法2 - 低位接力/yijiner_manual_web/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E6%88%98%E6%B3%952%20-%20%E4%BD%8E%E4%BD%8D%E6%8E%A5%E5%8A%9B/yijiner_manual_web/index.html",
+      "source_sha256": "3946f065a53b87660cea4276290f195bd4de90229aed764f5e44a366cff8f327"
+    },
+    {
+      "path": "战法3 - 机构趋势/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E6%88%98%E6%B3%953%20-%20%E6%9C%BA%E6%9E%84%E8%B6%8B%E5%8A%BF/index.html",
+      "source_sha256": "d0f259de62da0da83936304e4c80f86ca73bcf8306e4b11ea47d750023862d56"
+    },
+    {
+      "path": "战法4 - 龙头股分类/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E6%88%98%E6%B3%954%20-%20%E9%BE%99%E5%A4%B4%E8%82%A1%E5%88%86%E7%B1%BB/index.html",
+      "source_sha256": "9a74243507a69aed356df5ca2397c4ffa5f560b85fbede8526cadceb20221731"
+    },
+    {
+      "path": "战法5 - 董事长交易模式/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E6%88%98%E6%B3%955%20-%20%E8%91%A3%E4%BA%8B%E9%95%BF%E4%BA%A4%E6%98%93%E6%A8%A1%E5%BC%8F/index.html",
+      "source_sha256": "f8ad306da96ab5e4a78eb80a39a2cdc637f6f68a7d4350196be03c1a28b9df2e"
+    },
+    {
+      "path": "资料库 - 抱团趋势龙周期复盘/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E8%B5%84%E6%96%99%E5%BA%93%20-%20%E6%8A%B1%E5%9B%A2%E8%B6%8B%E5%8A%BF%E9%BE%99%E5%91%A8%E6%9C%9F%E5%A4%8D%E7%9B%98/index.html",
+      "source_sha256": "8cd32f01ae127be4dcab342f801179618fd7b628f997bea3c851857b71b0dbed"
+    },
+    {
+      "path": "资料库 - 龙头周期复盘/05-06-leader-cycle-review/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E8%B5%84%E6%96%99%E5%BA%93%20-%20%E9%BE%99%E5%A4%B4%E5%91%A8%E6%9C%9F%E5%A4%8D%E7%9B%98/05-06-leader-cycle-review/index.html",
+      "source_sha256": "bf20c432a54dd55dc08a5c2b8515fa97225db3ac02f909cf6e2cd129d53a4a63"
+    },
+    {
+      "path": "资料库 - 龙头周期复盘/chuanzhi-education-leader-cycle-review/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E8%B5%84%E6%96%99%E5%BA%93%20-%20%E9%BE%99%E5%A4%B4%E5%91%A8%E6%9C%9F%E5%A4%8D%E7%9B%98/chuanzhi-education-leader-cycle-review/index.html",
+      "source_sha256": "c66af589d33474b4a0f3ac2660c6b81992d7bc9db63fb72de8a87f0b62860538"
+    },
+    {
+      "path": "资料库 - 龙头周期复盘/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E8%B5%84%E6%96%99%E5%BA%93%20-%20%E9%BE%99%E5%A4%B4%E5%91%A8%E6%9C%9F%E5%A4%8D%E7%9B%98/index.html",
+      "source_sha256": "143d5c4686d5a0ef4ad60c48054866cc8dfe76a75e2583e3b5b5541b16ec46f7"
+    },
+    {
+      "path": "资料库 - 龙头周期复盘/leader-tactics-review/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E8%B5%84%E6%96%99%E5%BA%93%20-%20%E9%BE%99%E5%A4%B4%E5%91%A8%E6%9C%9F%E5%A4%8D%E7%9B%98/leader-tactics-review/index.html",
+      "source_sha256": "4e0aff2e653d81479fcc9611853cf64c90b27382cc84a5f7123c57eacff8ed7d"
+    },
+    {
+      "path": "高手学习 - 1/index.html",
+      "url": "https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E9%AB%98%E6%89%8B%E5%AD%A6%E4%B9%A0%20-%201/index.html",
+      "source_sha256": "4fb606c82a05e1505f2d18c4c0ec983e4d3a9de3a5676ffa87cacb67655261aa"
+    }
+  ],
+  "legacy_anchor_count": 277
+}

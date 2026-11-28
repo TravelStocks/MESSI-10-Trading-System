@@ -1,49 +1,31 @@
-# MESSI-10-Trading-System
+# MESSI-10 交易手册
 
-这是一个 A 股超短线交易体系网页手册，总页用于判断市场状态与选择交易模式，独立页面与正文章节承载具体战法细节。
+[日常交易手册](https://travelstocks.github.io/MESSI-10-Trading-System/) · [独立资料站](https://travelstocks.github.io/MESSI-10-Trading-Library/)
 
-## 入口
+## 内容层级
 
-- 在线手册：[MESSI-10 交易系统手册](https://travelstocks.github.io/MESSI-10-Trading-System/)
+主站依次为：人生战略摘要、十五项系统工程学习清单、当前龙头执行体系、十步决策与地利四点、买前风险与四问、资料入口。首页只保留当前核心判断；完整战略、来源、周期案例和历史推演迁至资料站。
 
-- `index.html`：总交易模式，包含情绪周期、战法分流、仓位、风控与复盘闭环。
-- `战法1 - 龙头信仰/龙头信仰-阅读版.html`：有龙主升期的龙头战法细节。
-- `战法2 - 低位接力/A股一进二战法手册网页版/index.html`：无龙混沌期的低位 1 进 2 接力细节。
-- `战法3 - 龙头周期复盘/index.html`：从 Notion 汇总的龙头周期复盘，包含龙特点、周期规律、时间轴与原文整理。
-- `工具 - 龙头连扳开盘分时及下杀模型验证/index.html`：整合连扳期间开盘分时、振幅阈值、最低下杀线与冲高回落模型验证。
-- `aux-reopen-weak-to-strong/index.html`：把 Notion 辅助战法整理成网页手册，用于确认龙头炸板回封后的弱转强买点。
-- `aux-weak-to-strong/index.html`：把 Notion 辅助战法整理成网页手册，用于确认带量高开、分时拉红与右侧弱转强买点。
+资料站 `handbook/` 保留原目录与全文，旧版参数属于历史演进，不能覆盖主站现行精华版及战略风险章。
 
-## 当前战法编号
+## 维护
 
-2026-10-25 将原战法9与4互换、原战法5与8互换；原战法9同步改名为“题材发酵主升切换成轮动题材市场情绪高标锚定-抱团情绪龙”，现为战法4。目录名称与旧锚点保持不变，编号以页面展示为准。
+- `index.html`：正式首页；`assets/css/dashboard.css`、`assets/js/dashboard.js`：样式、导航及图片查看。
+- `assets/js/leader-study.js`：十五项学习进度，延用原本地存储键。
+- `assets/js/preorder-check.js`：当次四问，刷新或重新进入清空，不持久化。
+- `assets/js/legacy-routes.js`：旧首页深链接转至对应资料，不改变原锚点语义。
+- 其他旧 HTML 路径只负责兼容跳转，保留查询参数和片段。
+- `docs/library-migration.json`：来源提交、页面映射与原文件校验值。
+- `scripts/migrate-handbook.py`：一次性迁移构建工具，以原资料和新首页草稿生成兼容路由；日常编辑不运行此脚本。
 
-随后将战法8与9互换：机构趋势现为战法8，补涨现为战法9，暂保留内容待补充。
+过去的完整内容测试与生成工具随正文移至 `MESSI-10-Trading-Library/handbook/tests/` 和 `handbook/scripts/`，迁移后81项测试通过。旧首页章节同步工具不再作用于精简首页。
 
-| 编号 | 战法 | 入口 |
-| --- | --- | --- |
-| 1 | 唯一性中高位连扳龙-龙头主升2 | `战法1 - 龙头信仰/龙头信仰-阅读版.html` |
-| 2 | 进监管后反核龙头继续连扳-龙头主升3 | `strategy-2-regulated-leader/index.html` |
-| 3 | 低位接力选次日竞价最强-切换 | `战法2 - 低位接力/A股一进二战法手册网页版/index.html` |
-| 4 | 题材发酵主升切换成轮动题材市场情绪高标锚定-抱团情绪龙 | `index.html#strategy-9-model` |
-| 5 | 总龙趋势下补涨连板龙-补涨龙中位3板 | `index.html#strategy-7` |
-| 6 | 连板龙转趋势龙-龙头二波 | `index.html#strategy-5` |
-| 7 | 龙头反抽以及监管套利 | `strategy-6-rebound/index.html` |
-| 8 | 机构趋势 | `战法3 - 机构趋势/index.html` |
-| 9 | 补涨 | 内容待补充 |
+主站回归检查：`node --test tests/*.test.cjs`。发布时先发布资料站，确认所有目标可达后再发布主站。两站均为无构建步骤的静态站点。
 
-新战法2保留已有的主升3先手纪律；独立买卖触发、仓位与失效细则尚待补充，不新增数值或交易承诺。2026-10-05顺延之前的历史整合文档中的旧战法5、7，对应当前战法6、5。
+## 备份与恢复
 
-## 使用
+改版前版本：`57a1b4160add9f776dd790328ca000ef61e7fac7`。
+远端标记：`backup/pre-simplify-2026-11-28`。
+完整源码 ZIP 与 Git bundle 在本机 `../backups/MESSI-10-before-simplify-2026-11-28/`，均已校验。先在新目录恢复审查，再以新提交发布，避免覆盖后续修改。
 
-直接用浏览器打开根目录下的 `index.html` 即可。
-
-## 说明
-
-### 首页战略章节同步
-
-`life-strategy/index.html` 是战略总纲、行动路线与准入核验的正文来源。首页直接展开第1、2、5章，共用 `life-strategy/app.js` 与同一份本地核验记录。
-
-修改专题正文后运行 `python scripts/sync-life-strategy.py` 同步首页（依赖 `beautifulsoup4`）；用 `python scripts/sync-life-strategy.py --check` 检查是否一致。不要单独编辑首页 `life-strategy-inline` 标记之间的生成内容。
-
-本仓库仅用于个人交易体系整理与复盘记录，不构成任何投资建议。
+本项目记录个人研究与执行纪律，不构成投资建议或收益保证。
