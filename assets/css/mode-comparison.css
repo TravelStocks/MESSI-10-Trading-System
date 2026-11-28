@@ -1,0 +1,178 @@
+/* 三类模式 · 下单前对照表（作用域严格限定于 .mode-comparison-wrap / .mode-comparison） */
+
+.mode-comparison-wrap {
+  margin: 18px 0 22px;
+  max-width: 100%;
+  overflow-x: visible;
+  letter-spacing: 0;
+  scroll-margin-top: calc(var(--header-height, 56px) + 66px);
+}
+
+.mode-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--surface, #ffffff);
+  border-top: 2px solid var(--ink, #1b2220);
+  border-bottom: 1px solid var(--ink, #1b2220);
+  font-size: 14.5px;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+.mode-comparison caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink, #1b2220);
+  letter-spacing: 0;
+}
+
+.mode-comparison thead th,
+.mode-comparison tbody th,
+.mode-comparison tbody td,
+.mode-comparison tfoot th,
+.mode-comparison tfoot td {
+  padding: 11px 12px;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  border-bottom: 1px solid var(--line, #dbe1dd);
+  border-right: 1px solid var(--line, #dbe1dd);
+  overflow-wrap: anywhere;
+}
+
+.mode-comparison th:last-child,
+.mode-comparison td:last-child { border-right: 0; }
+
+.mode-comparison thead th {
+  background: var(--surface-soft, #f2f4f2);
+  border-bottom: 1px solid var(--line-strong, #bac4be);
+  color: var(--ink, #1b2220);
+  font-weight: 700;
+}
+
+.mode-comparison thead th:first-child,
+.mode-comparison tbody th[scope="row"],
+.mode-comparison tfoot th[scope="row"] {
+  width: 90px;
+  background: var(--surface-soft, #f2f4f2);
+  color: var(--ink, #1b2220);
+  font-weight: 700;
+}
+
+/* 表头轻区分：主线一（墨绿）、主线二（深蓝）、次要模式（中性灰） */
+.mode-comparison thead th:nth-child(2) { background: var(--green-soft, #ecf5f1); border-top: 2px solid var(--green, #17634f); }
+.mode-comparison thead th:nth-child(3) { background: var(--blue-soft, #edf4fb); border-top: 2px solid var(--blue, #075fad); }
+.mode-comparison thead th:nth-child(4) { background: var(--surface-soft, #f2f4f2); border-top: 2px solid var(--line-strong, #bac4be); }
+
+.mode-comparison thead .mode-role {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--muted, #5c6864);
+}
+.mode-comparison thead th:nth-child(2) .mode-role { color: var(--green, #17634f); }
+.mode-comparison thead th:nth-child(3) .mode-role { color: var(--blue, #075fad); }
+
+.mode-comparison thead th strong {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink, #1b2220);
+}
+
+/* 正文 >=14px，紧凑易扫 */
+.mode-comparison tbody td,
+.mode-comparison tfoot td { color: var(--ink-soft, #3a4440); }
+.mode-comparison td p { margin: 0 0 6px; font-size: 14.5px; line-height: 1.65; color: inherit; }
+.mode-comparison td ul { margin: 0 0 6px; padding-left: 16px; }
+.mode-comparison td li { margin-bottom: 4px; font-size: 14px; line-height: 1.6; }
+.mode-comparison td p:last-child,
+.mode-comparison td ul:last-child,
+.mode-comparison td li:last-child { margin-bottom: 0; }
+
+/* 买点 / 卖点 / 失效行轻色标提示，易扫不炫 */
+.mode-comparison tbody tr[data-dimension="entry"] th[scope="row"] { color: var(--green, #17634f); border-left: 2px solid var(--green, #17634f); }
+.mode-comparison tbody tr[data-dimension="entry"] td { background: #f6faf8; }
+.mode-comparison tbody tr[data-dimension="exit"] th[scope="row"],
+.mode-comparison tbody tr[data-dimension="invalid"] th[scope="row"] { color: var(--red, #9e2a38); border-left: 2px solid var(--red, #9e2a38); }
+.mode-comparison tbody tr[data-dimension="exit"] td,
+.mode-comparison tbody tr[data-dimension="invalid"] td { background: #fef8f8; }
+
+/* tfoot 规则与案例链接行 */
+.mode-comparison tfoot th,
+.mode-comparison tfoot td {
+  border-top: 1px solid var(--line-strong, #bac4be);
+  border-bottom: 0;
+  background: var(--surface-soft, #f2f4f2);
+  font-size: 14px;
+}
+.mode-comparison tfoot td a {
+  display: inline-block;
+  margin-right: 12px;
+  color: var(--blue, #075fad);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 移动端 <=700px：显式覆盖 dashboard.css <=640px 通用表样式，按维度连续呈现三模式 */
+@media (max-width: 700px) {
+  .mode-comparison-wrap { margin: 14px 0 18px; }
+  .mode-comparison { display: block; table-layout: auto; border-top: 1px solid var(--line-strong, #bac4be); border-bottom: 1px solid var(--line-strong, #bac4be); }
+  .mode-comparison caption { display: block; padding: 0 0 8px; font-size: 15.5px; }
+  .mode-comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .mode-comparison tbody,
+  .mode-comparison tfoot { display: block; width: 100%; }
+
+  .mode-comparison tbody tr,
+  .mode-comparison tfoot tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-strong, #bac4be); }
+  .mode-comparison tfoot tr { border-bottom: 0; padding-bottom: 4px; }
+
+  .mode-comparison tbody th[scope="row"],
+  .mode-comparison tfoot th[scope="row"] {
+    display: block;
+    width: 100%;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+    border: 0;
+    border-left: 2px solid var(--ink, #1b2220);
+    background: var(--surface-soft, #f2f4f2);
+    font-size: 15px;
+  }
+  .mode-comparison tbody tr[data-dimension="entry"] th[scope="row"] { border-left-color: var(--green, #17634f); }
+  .mode-comparison tbody tr[data-dimension="exit"] th[scope="row"],
+  .mode-comparison tbody tr[data-dimension="invalid"] th[scope="row"] { border-left-color: var(--red, #9e2a38); }
+
+  .mode-comparison tbody td,
+  .mode-comparison tfoot td {
+    display: block;
+    width: 100%;
+    padding: 7px 2px;
+    border: 0;
+    border-bottom: 1px dashed var(--line, #dbe1dd);
+    background: transparent;
+  }
+  .mode-comparison tbody td:last-child,
+  .mode-comparison tfoot td:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+  .mode-comparison tbody td[data-label]::before,
+  .mode-comparison tfoot td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--muted, #5c6864);
+  }
+  .mode-comparison tbody td[data-label]:nth-of-type(1)::before,
+  .mode-comparison tfoot td[data-label]:nth-of-type(1)::before { color: var(--green, #17634f); }
+  .mode-comparison tbody td[data-label]:nth-of-type(2)::before,
+  .mode-comparison tfoot td[data-label]:nth-of-type(2)::before { color: var(--blue, #075fad); }
+}

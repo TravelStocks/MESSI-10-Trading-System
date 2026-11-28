@@ -43,6 +43,43 @@ test('all ten decision steps and four rhythms are represented', () => {
   for(const rhythm of ['强 → 弱 → 强','强 → 强 → 弱 → 强','强 → 弱 → 弱 → 强','一直不弱']) assert.ok(html.includes(rhythm));
 });
 
+test('one comparison table exposes three modes across the six requested dimensions', () => {
+  const table=html.match(/<table class="mode-comparison"[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table);
+  assert.match(html,/id="mode-comparison"/);
+  assert.match(table,/aria-describedby="mode-comparison-note"/);
+  const head=table.match(/<thead>[\s\S]*?<\/thead>/)[0];
+  assert.equal((head.match(/scope="col"/g)||[]).length,4);
+  for(const mode of ['第一波主升二连板龙','龙二波与抱团趋势龙','补涨龙三板']) assert.ok(head.includes(mode));
+  const rows=[...table.matchAll(/<tr data-dimension="([^"]+)">([\s\S]*?)<\/tr>/g)];
+  assert.deepEqual(rows.map(r=>r[1]),['weather','stage','entry','position','exit','invalid']);
+  assert.deepEqual(rows.map(r=>r[2].match(/scope="row">([^<]+)/)[1]),['适用天时','题材阶段','买点','仓位','卖点','失效条件']);
+  for(const row of rows) assert.equal((row[2].match(/<td data-label=/g)||[]).length,3);
+  assert.doesNotMatch(html,/<dl class="mode-list">/);
+  const foot=table.match(/<tfoot>[\s\S]*?<\/tfoot>/)[0];
+  const cells=[...foot.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)];
+  assert.equal(cells.length,3);
+  for(const cell of cells) {
+    const links=[...cell[1].matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+    assert.ok(links.length>=2);
+    assert.ok(links.every(url=>url.startsWith('https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/')));
+  }
+});
+
+test('comparison keeps mode-specific triggers without importing historical position limits', () => {
+  const table=html.match(/<table class="mode-comparison"[\s\S]*?<\/table>/)[0];
+  assert.match(table,/突破上一波最高价 \+ 当日相对昨收涨幅≥5% \+ 当天尾盘确认/);
+  assert.match(table,/三项同日成立/);
+  assert.match(table,/二波专属/);
+  assert.match(table,/至少减该持仓3\/4/);
+  assert.match(table,/不套二波三条阈值/);
+  assert.match(table,/单只通常低于账户五成，仅强天时可至五成/);
+  assert.match(table,/现行摘要未设独立固定比例/);
+  assert.match(table,/三板参与，四板板上兑现预案/);
+  assert.match(table,/不保证有四板/);
+  assert.doesNotMatch(table,/20%|80\/50|可能唯一|确认唯一/);
+});
+
 test('all old document routes preserve query and fragment at the independent site', () => {
   assert.equal(migration.source_commit,'57a1b4160add9f776dd790328ca000ef61e7fac7');
   assert.ok(migration.pages.length>=23);

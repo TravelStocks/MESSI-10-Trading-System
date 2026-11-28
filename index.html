@@ -6,6 +6,7 @@
   <title>MESSI-10 交易手册</title>
   <meta name="description" content="MESSI-10 每日阅读与盘前盘中对照工作手册：人生战略摘要、龙头信仰15项学习清单、现行龙头执行体系、十步决策与地利四点、周风险与买前四问及独立资料库入口。">
   <link rel="stylesheet" href="./assets/css/dashboard.css">
+  <link rel="stylesheet" href="./assets/css/mode-comparison.css">
   <script defer src="./assets/js/leader-study.js"></script>
   <script defer src="./assets/js/preorder-check.js"></script>
   <script defer src="./assets/js/dashboard.js"></script>
@@ -164,97 +165,68 @@
           只选主动领涨、分歧抗跌、能带动市场的核心。分歧切核心是在已确认题材内选龙头，绝非跨题材切换；同步禁止抢反弹/抄底、同身位或低卡高未决 PK、高潮次日接力（禁买）及为回本放宽纪律。
         </div>
 
-        <dl class="mode-list">
-          <div class="mode-row">
-            <dt>
-              <span class="mode-tag is-green">主线一 · 题材主升</span><br>
-              第一波主升二连板龙
-            </dt>
-            <dd>
-              <p>天时中等及以上，看地利：<strong>强弱强</strong>多见于小题材；<strong>强强弱强、一直不弱</strong>更易走出中等以上题材。大周期可嵌套小周期，分别确认一、二阶段连板龙与补涨窗口，不预设必有下一波。</p>
-              <div class="buy-points">
-                <strong>买点（分歧切核心）：</strong>① 竞价超预期；② 回封途中主动点火；③ 板上大单确认（须符合当日左右侧条件）。
-              </div>
-              <div class="sell-points">
-                <strong>卖点与失效退出：</strong>断板转弱、承接或题材逻辑失效，按模式预案退出，不摊平；账户级单笔风险红线不替代更早的个股止损。
-              </div>
-              <div class="mode-detail-link">
-                <a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#leader-essence" target="_blank" rel="noopener">主升二规则详情 ↗</a>
-                <a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#division-divergence-entry" target="_blank" rel="noopener">分歧切核心买卖点 ↗</a>
-              </div>
-            </dd>
-          </div>
-
-          <div class="mode-row">
-            <dt>
-              <span class="mode-tag is-blue">主线二 · 题材轮动</span><br>
-              龙二波与抱团趋势龙
-            </dt>
-            <dd>
-              <p>同题材强时进强度前五、弱时掉出前五，按轮动预期做趋势，不预设连续涨停；主升看领涨，轮动看反推，结束看助攻。</p>
-              <div class="buy-points is-blue">
-                <strong>买点：</strong>平台突破、断板反包，首次主动启动按模式预案参与，低吸看承接、不抄底、不追高。<strong>总龙二波：突破上一波最高价 + 当日相对昨收涨幅≥5% + 当天尾盘确认</strong>，三项同日成立，仍查补涨共振、题材反馈、量能与监管空间；错过不补追。
-              </div>
-              <div class="sell-points">
-                <strong>卖点：</strong>抱团看题材反馈、承接与平台失效。二波首次收盘跌幅≥5%至少减该持仓3/4；连续两天走弱退出；低开超过4%且不能迅速回昨收之上，按预案退出，题材与补涨仍强时才讨论水上反抽。出现更早失效先处理，不等阈值凑齐。
-              </div>
-              <p><strong>抱团分仓：</strong>单只通常低于账户五成，仅强天时可至五成，各票共用总预算。</p>
-              <div class="mode-detail-link">
-                <a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-5" target="_blank" rel="noopener">龙头二波详情 ↗</a>
-                <a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-9-model" target="_blank" rel="noopener">抱团趋势龙详情 ↗</a>
-              </div>
-            </dd>
-          </div>
-
-          <div class="mode-row">
-            <dt>
-              <span class="mode-tag is-muted">次要模式 · 严格择机</span><br>
-              补涨龙三板
-            </dt>
-            <dd>
-              <div class="buy-points">
-                <strong>买点：</strong>只做三板地位确认；没定龙就等，错过不顺延四板追高。
-              </div>
-              <div class="sell-points">
-                <strong>卖点：</strong><strong>四板板上兑现预案</strong>；不保证有四板，总龙退出、补涨失效或不及预期时按预案离场。
-              </div>
-              <div class="mode-detail-link">
-                <a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-7" target="_blank" rel="noopener">补涨龙三板详情 ↗</a>
-              </div>
-            </dd>
-          </div>
-        </dl>
-
-        <h3>先定天时，再定左右侧与仓位上限</h3>
-        <div class="table-wrap">
-          <table>
+        <p id="mode-comparison-note" class="muted-note">先过<a href="#preorder-check">周风险门禁与买前四问</a>，再对照模式。以下为个人现行执行纪律，不是收益保证；仓位按当前账户资产核算，各项上限不叠加。</p>
+        <div class="mode-comparison-wrap" id="mode-comparison">
+          <table class="mode-comparison" aria-describedby="mode-comparison-note">
+            <caption>三类模式 · 下单前对照</caption>
             <thead>
               <tr>
-                <th scope="col">天时状态</th>
-                <th scope="col">允许方向</th>
-                <th scope="col">仓位与执行边界（均按当前账户资产，不叠加）</th>
+                <th scope="col">对照项</th>
+                <th scope="col"><small class="mode-role">主线一 · 题材主升</small><strong>第一波主升二连板龙</strong></th>
+                <th scope="col"><small class="mode-role">主线二 · 题材轮动</small><strong>龙二波与抱团趋势龙</strong></th>
+                <th scope="col"><small class="mode-role">次要模式 · 严格择机</small><strong>补涨龙三板</strong></th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">强天时</th>
-                <td data-label="允许方向">允许左侧 + 右侧</td>
-                <td data-label="仓位与执行边界">大盘与情绪均强才允许左侧（当天爆量弱转强可先手，次日再验转强）。主升连板龙条件齐备时，总仓上限可到满仓，不是必须打满。</td>
+              <tr data-dimension="weather">
+                <th scope="row">适用天时</th>
+                <td data-label="主线一 · 主升二连板龙"><strong>中等及以上。</strong>大盘与情绪均强才允许左侧；中等天时只等右侧转强与承接确认。</td>
+                <td data-label="主线二 · 二波与抱团"><strong>中等及以上，按轮动预期。</strong>中等天时只做右侧；强天时可讨论左侧，但二波尾盘确认不能提前。</td>
+                <td data-label="次要模式 · 补涨龙三板"><strong>中等及以上，且补涨环境成立。</strong>不因天时强就跳过三板地位确认；弱天时不常规试错。</td>
               </tr>
-              <tr>
-                <th scope="row">中等天时</th>
-                <td data-label="允许方向">只做右侧</td>
-                <td data-label="仓位与执行边界">等转强与承接确认，不押明天。主升连板龙确认后可重仓，账户总仓参考七至八成，不是最低投入。</td>
+              <tr data-dimension="stage">
+                <th scope="row">题材阶段</th>
+                <td data-label="主线一 · 主升二连板龙"><strong>第一波主升，分歧切核心。</strong>强弱强多见小题材；强强弱强、一直不弱更易走出中等以上题材。嵌套小周期须重新确认，不预设下一波。</td>
+                <td data-label="主线二 · 二波与抱团"><strong>首波后再发酵 / 题材轮动。</strong>同题材强时进强度前五、弱时掉出前五；按趋势与轮动反馈，不预设连续涨停。</td>
+                <td data-label="次要模式 · 补涨龙三板"><strong>总龙趋势在，补涨周期接力。</strong>题材仍有持续性与强度，补涨核心形成题材内最高连板唯一性。</td>
               </tr>
-              <tr>
-                <th scope="row">弱天时</th>
-                <td data-label="允许方向">空仓为主</td>
-                <td data-label="仓位与执行边界">不因便宜而试错。仅盘前明确定义的冰点转暖强信号可极小仓（≤1–2成）验证；同时触发更严的五级风控时不放行。</td>
+              <tr data-dimension="entry">
+                <th scope="row">买点</th>
+                <td data-label="主线一 · 主升二连板龙"><p><strong>分歧切核心，三个触发：</strong></p><ul><li>竞价超预期。</li><li>回封途中主动点火。</li><li>板上大单确认。</li></ul><p>强天时爆量弱转强可先手；中等天时等右侧，不能把信号当确认。</p></td>
+                <td data-label="主线二 · 二波与抱团"><p><strong>平台突破 / 断板反包：</strong>首次主动启动，低吸看承接，不抄底、不追高。</p><p><strong>总龙二波：</strong>突破上一波最高价 + 当日相对昨收涨幅≥5% + 当天尾盘确认，三项同日成立；补涨共振、题材反馈、量能与监管空间仍须成立。错过不补追。</p></td>
+                <td data-label="次要模式 · 补涨龙三板"><p><strong>二进三板上确认 + 最高连板唯一。</strong>没定龙就等，PK未决不参与。</p><p>当天竞争者淘汰才留下唯一性，不买；次日已四板则放弃。错过不顺延四板追高。</p></td>
+              </tr>
+              <tr data-dimension="position">
+                <th scope="row">仓位</th>
+                <td data-label="主线一 · 主升二连板龙"><p><strong>强天时：</strong>条件齐备时账户总仓上限可到满仓，不是必须打满。</p><p><strong>中等天时：</strong>确认后总仓参考七至八成，不是最低投入；不突破更严风控。</p></td>
+                <td data-label="主线二 · 二波与抱团"><p><strong>抱团分仓：</strong>单只通常低于账户五成，仅强天时可至五成；各票共用总预算。</p><p><strong>二波：</strong>先写计划仓位与账户风险预算。现行摘要未设独立固定比例，不照搬主升满仓或抱团单票上限。</p></td>
+                <td data-label="次要模式 · 补涨龙三板"><strong>按合规三板机会预先预算。</strong>现行摘要未设独立固定比例；若从总龙切仓，先确认卖出成交再配置，总龙与补涨同题材风险合并，不扩大总风险。</td>
+              </tr>
+              <tr data-dimension="exit">
+                <th scope="row">卖点</th>
+                <td data-label="主线一 · 主升二连板龙"><strong>断板转弱，按预案兑现或退出。</strong>承接、题材逻辑先失效就先处理；不等回封证明判断，不靠加仓摊低成本。</td>
+                <td data-label="主线二 · 二波与抱团"><p><strong>二波专属：</strong>首次收盘跌幅≥5%，至少减该持仓3/4；连续两天走弱退出；低开超过4%且不能迅速回昨收之上退出。题材与补涨仍强时，才按预案讨论水上反抽；更早失效先处理。</p><p><strong>抱团：</strong>按题材反馈、承接与平台失效预案退出，不套二波三条阈值。</p></td>
+                <td data-label="次要模式 · 补涨龙三板"><p><strong>三板参与，四板板上兑现预案。</strong>快进快出，不保证有四板，也不默认等五板。</p><p>总龙退出，补涨联动退出；不及预期或模式失效按预案离场，不等板上卖点。</p></td>
+              </tr>
+              <tr data-dimension="invalid">
+                <th scope="row">失效条件</th>
+                <td data-label="主线一 · 主升二连板龙">唯一性竞争未决、被动跟风、主动性或承接丧失、题材主升逻辑破坏。<strong>未持仓取消买入，已持仓执行退出预案。</strong></td>
+                <td data-label="主线二 · 二波与抱团"><p><strong>二波：</strong>同日三项触发不齐，或补涨共振、题材、量能、监管条件不成立。</p><p><strong>抱团：</strong>轮动预期被破坏，助攻消失、承接转弱或平台失守。条件失效不补仓挽救。</p></td>
+                <td data-label="次要模式 · 补涨龙三板">总龙趋势结束、题材持续性失效、补涨唯一性不成立或买入窗口已过。<strong>仍封板也不能替代总龙趋势这个前提。</strong></td>
               </tr>
             </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">规则与案例</th>
+                <td data-label="主线一 · 主升二连板龙"><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#leader-essence" target="_blank" rel="noopener">主升规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#division-divergence-entry" target="_blank" rel="noopener">分歧切核心 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#era-leader-rhythm" target="_blank" rel="noopener">时代万恒案例 ↗</a></td>
+                <td data-label="主线二 · 二波与抱团"><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-5" target="_blank" rel="noopener">二波规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-9-model" target="_blank" rel="noopener">抱团规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/资料库%20-%20抱团趋势龙周期复盘/index.html" target="_blank" rel="noopener">抱团周期案例 ↗</a></td>
+                <td data-label="次要模式 · 补涨龙三板"><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-7" target="_blank" rel="noopener">补涨规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#case-agriculture-2026" target="_blank" rel="noopener">总龙与两轮补涨案例 ↗</a></td>
+              </tr>
+            </tfoot>
           </table>
         </div>
 
+        <p class="muted-note"><strong>共同门禁：</strong>弱天时空仓为主；仅盘前明确定义的冰点转暖强信号可极小仓（≤1–2成）验证，不覆盖更严的<a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/life-strategy/index.html#risk" target="_blank" rel="noopener">五级风控</a>。资料站保留历史版本，旧仓位参数不替代本表现行口径。</p>
         <h3>退出与禁买边界</h3>
         <p>
           <strong>先写退出，再执行买入。</strong>个股按模式失效与预案止损，不为摊低成本加仓。单笔损失占账户 5% 是风险触发线，极端上限 8% 不是可主动放宽的止损；不能等账户红线才处理已经失效的个股。跳空或跌停封死可能被动越线，按可成交条件退出并执行对应停手规则。
