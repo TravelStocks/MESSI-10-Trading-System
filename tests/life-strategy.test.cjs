@@ -10,10 +10,32 @@ const page = read('life-strategy/index.html');
 test('strategy entry comes first and both home navigation variants reach it', () => {
   assert.match(home, /<main class="content" id="main-content">\s*<section id="life-strategy-entry"/);
   assert.equal((home.match(/class="toc-link" href="#life-strategy-entry"/g)||[]).length, 2);
-  for (const id of ['roadmap', 'risk', 'admission']) {
-    assert.ok(home.includes(`./life-strategy/index.html#${id}`));
+  assert.ok(home.includes('./life-strategy/index.html#risk'));
+  for (const id of ['overview', 'roadmap', 'admission']) {
+    assert.ok(home.includes(`href="#life-strategy-${id}"`));
+    assert.ok(home.includes(`id="life-strategy-${id}"`));
     assert.ok(page.includes(`id="${id}"`));
   }
+});
+
+test('all three full chapters are visible before the leader strategy, with one shared checklist', () => {
+  const start = home.indexOf('<!-- life-strategy-inline:start -->');
+  const end = home.indexOf('<!-- life-strategy-inline:end -->');
+  const inline = home.slice(start, end);
+  assert.ok(start > home.indexOf('id="life-strategy-entry"'));
+  assert.ok(end < home.indexOf('id="leader-essence"'));
+  assert.equal((inline.match(/<section\b/g)||[]).length, 3);
+  assert.equal((inline.match(/<details\b/g)||[]).length, 0, 'all requested chapter content is expanded');
+  assert.match(inline, /<div class="calc-details">/);
+  for (const heading of ['一、战略总纲与设定参数', '二、从27岁到30岁的行动路线、反脆弱底盘与资金节点', '五、从验证仓到10万元的准入标准与七项核验清单']) assert.ok(inline.includes(heading));
+  for (const text of ['2.1', '2.2', '2.3', '5.1', '5.2', '5.3', '500万元', '50万元', '300万元', '250万', '抽本', '四项准入指标', '满一个月', '盈利最多', '盘前预案', '待填']) assert.ok(inline.includes(text), text);
+  assert.equal((inline.match(/class="gate-item"/g)||[]).length, 7);
+  assert.equal((home.match(/id="gate-pass-count"/g)||[]).length, 1);
+  assert.equal((home.match(/src="\.\/life-strategy\/app.js/g)||[]).length, 1);
+  const js = read('life-strategy/app.js');
+  assert.match(js, /addEventListener\("storage"/);
+  assert.match(js, /addEventListener\("pageshow"/);
+  assert.ok(inline.includes('href="./life-strategy/source.html"'));
 });
 
 test('current home risk uses weekly NAV high water and the bounded thaw exception', () => {

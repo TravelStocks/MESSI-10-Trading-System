@@ -40,4 +40,10 @@
 
 ## 说明
 
+### 首页战略章节同步
+
+`life-strategy/index.html` 是战略总纲、行动路线与准入核验的正文来源。首页直接展开第1、2、5章，共用 `life-strategy/app.js` 与同一份本地核验记录。
+
+修改专题正文后运行 `python scripts/sync-life-strategy.py` 同步首页（依赖 `beautifulsoup4`）；用 `python scripts/sync-life-strategy.py --check` 检查是否一致。不要单独编辑首页 `life-strategy-inline` 标记之间的生成内容。
+
 本仓库仅用于个人交易体系整理与复盘记录，不构成任何投资建议。

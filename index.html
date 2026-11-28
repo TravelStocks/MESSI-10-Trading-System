@@ -18,6 +18,8 @@
 <link href="./assets/css/leader-study.css?v=front" rel="stylesheet"/>
 <link href="./assets/css/leader-essence.css" rel="stylesheet"/>
 <link href="./assets/css/life-strategy-entry.css?v=20261128" rel="stylesheet"/>
+<link href="./assets/css/life-strategy-inline.css?v=20261128-inline" rel="stylesheet"/>
+<script defer src="./life-strategy/app.js?v=20261128-inline"></script>
 <script defer src="./assets/js/leader-study.js"></script>
 <script defer src="./assets/js/preorder-check.js?v=20261107"></script>
 <link href="./assets/css/era-replay.css?v=20261101-era" rel="stylesheet"/>
@@ -35,17 +37,405 @@
 <div class="topbar-meta"><span class="edition-tag">2.0 / 2026.10.05</span><a class="topbar-archive" href="#preorder-check">买前四问</a></div>
 </header>
 <div class="layout" id="top">
-<aside aria-label="页面目录" class="sidebar"><div class="toc-head"><p>READING GUIDE</p><span>先判断，再出手</span></div><nav aria-label="章节目录" class="toc"><div class="nav-group quick-nav"><p>常用入口</p><a class="toc-link" href="#life-strategy-entry">人生战略与执行</a><a class="toc-link" href="#leader-essence">精华版龙头战法</a><a class="toc-link" href="#leader-study">龙头信仰 · 学习清单</a><a class="toc-link" href="#preorder-check">下单前 · 四问</a><a class="toc-link" href="#mode-focus-priority">超重点 · 模式取舍</a><a class="toc-link" href="#execution-upgrade">开仓总纲 2.0</a><a class="toc-link" href="#resources">战法与工具</a><a class="toc-link" href="#case-index">案例索引</a></div><div class="nav-group"><p>认知与环境</p><a class="toc-link" href="#overview"><span>01</span>执行总览</a><a class="toc-link" href="#worldview"><span>02</span>交易世界观</a><a class="toc-link" href="#speculation"><span>03</span>市场启停</a></div><div class="nav-group"><p>题材与个股</p><a class="toc-link" href="#classification"><span>04</span>题材与量能</a><a class="toc-link" href="#watchlist"><span>05</span>唯一性与票池</a><a class="toc-link" href="#decision"><span>06</span>决策顺序</a></div><div class="nav-group"><p>执行与风控</p><a class="toc-link" href="#cycle"><span>07</span>情绪周期</a><a class="toc-link" href="#dragon"><span>08</span>龙头主升</a><a class="toc-link" href="#relay"><span>09</span>低位接力</a><a class="toc-link" href="#risk"><span>10</span>回避与退出</a><a class="toc-link" href="#trade"><span>11</span>买点确认</a><a class="toc-link" href="#position"><span>12</span>仓位纪律</a></div><div class="nav-group"><p>复盘与资料</p><a class="toc-link" href="#review"><span>13</span>复盘验证</a><a class="toc-link" href="#appendix"><span>14</span>术语与原话</a></div></nav><div class="nav-footer"><a href="#source-records">21条完整原话 <span>↗</span></a></div></aside>
-<details class="mobile-contents"><summary><span>章节目录</span><small>选择阅读位置</small></summary><nav aria-label="手机章节目录"><div class="nav-group quick-nav"><p>常用入口</p><a class="toc-link" href="#life-strategy-entry">人生战略与执行</a><a class="toc-link" href="#leader-essence">精华版龙头战法</a><a class="toc-link" href="#leader-study">龙头信仰 · 学习清单</a><a class="toc-link" href="#preorder-check">下单前 · 四问</a><a class="toc-link" href="#mode-focus-priority">超重点 · 模式取舍</a><a class="toc-link" href="#execution-upgrade">开仓总纲 2.0</a><a class="toc-link" href="#resources">战法与工具</a><a class="toc-link" href="#case-index">案例索引</a></div><div class="nav-group"><p>认知与环境</p><a class="toc-link" href="#overview"><span>01</span>执行总览</a><a class="toc-link" href="#worldview"><span>02</span>交易世界观</a><a class="toc-link" href="#speculation"><span>03</span>市场启停</a></div><div class="nav-group"><p>题材与个股</p><a class="toc-link" href="#classification"><span>04</span>题材与量能</a><a class="toc-link" href="#watchlist"><span>05</span>唯一性与票池</a><a class="toc-link" href="#decision"><span>06</span>决策顺序</a></div><div class="nav-group"><p>执行与风控</p><a class="toc-link" href="#cycle"><span>07</span>情绪周期</a><a class="toc-link" href="#dragon"><span>08</span>龙头主升</a><a class="toc-link" href="#relay"><span>09</span>低位接力</a><a class="toc-link" href="#risk"><span>10</span>回避与退出</a><a class="toc-link" href="#trade"><span>11</span>买点确认</a><a class="toc-link" href="#position"><span>12</span>仓位纪律</a></div><div class="nav-group"><p>复盘与资料</p><a class="toc-link" href="#review"><span>13</span>复盘验证</a><a class="toc-link" href="#appendix"><span>14</span>术语与原话</a></div></nav><a class="mobile-source" href="#source-records">查看21条完整原话</a></details><main class="content" id="main-content">
+<aside aria-label="页面目录" class="sidebar"><div class="toc-head"><p>READING GUIDE</p><span>先判断，再出手</span></div><nav aria-label="章节目录" class="toc"><div class="nav-group quick-nav"><p>常用入口</p><a class="toc-link" href="#life-strategy-entry">人生战略与执行</a><a class="toc-link toc-sub" href="#life-strategy-overview">战略总纲与参数</a><a class="toc-link toc-sub" href="#life-strategy-roadmap">行动路线与资金节点</a><a class="toc-link toc-sub" href="#life-strategy-admission">准入标准与七项核验</a><a class="toc-link" href="#leader-essence">精华版龙头战法</a><a class="toc-link" href="#leader-study">龙头信仰 · 学习清单</a><a class="toc-link" href="#preorder-check">下单前 · 四问</a><a class="toc-link" href="#mode-focus-priority">超重点 · 模式取舍</a><a class="toc-link" href="#execution-upgrade">开仓总纲 2.0</a><a class="toc-link" href="#resources">战法与工具</a><a class="toc-link" href="#case-index">案例索引</a></div><div class="nav-group"><p>认知与环境</p><a class="toc-link" href="#overview"><span>01</span>执行总览</a><a class="toc-link" href="#worldview"><span>02</span>交易世界观</a><a class="toc-link" href="#speculation"><span>03</span>市场启停</a></div><div class="nav-group"><p>题材与个股</p><a class="toc-link" href="#classification"><span>04</span>题材与量能</a><a class="toc-link" href="#watchlist"><span>05</span>唯一性与票池</a><a class="toc-link" href="#decision"><span>06</span>决策顺序</a></div><div class="nav-group"><p>执行与风控</p><a class="toc-link" href="#cycle"><span>07</span>情绪周期</a><a class="toc-link" href="#dragon"><span>08</span>龙头主升</a><a class="toc-link" href="#relay"><span>09</span>低位接力</a><a class="toc-link" href="#risk"><span>10</span>回避与退出</a><a class="toc-link" href="#trade"><span>11</span>买点确认</a><a class="toc-link" href="#position"><span>12</span>仓位纪律</a></div><div class="nav-group"><p>复盘与资料</p><a class="toc-link" href="#review"><span>13</span>复盘验证</a><a class="toc-link" href="#appendix"><span>14</span>术语与原话</a></div></nav><div class="nav-footer"><a href="#source-records">21条完整原话 <span>↗</span></a></div></aside>
+<details class="mobile-contents"><summary><span>章节目录</span><small>选择阅读位置</small></summary><nav aria-label="手机章节目录"><div class="nav-group quick-nav"><p>常用入口</p><a class="toc-link" href="#life-strategy-entry">人生战略与执行</a><a class="toc-link toc-sub" href="#life-strategy-overview">战略总纲与参数</a><a class="toc-link toc-sub" href="#life-strategy-roadmap">行动路线与资金节点</a><a class="toc-link toc-sub" href="#life-strategy-admission">准入标准与七项核验</a><a class="toc-link" href="#leader-essence">精华版龙头战法</a><a class="toc-link" href="#leader-study">龙头信仰 · 学习清单</a><a class="toc-link" href="#preorder-check">下单前 · 四问</a><a class="toc-link" href="#mode-focus-priority">超重点 · 模式取舍</a><a class="toc-link" href="#execution-upgrade">开仓总纲 2.0</a><a class="toc-link" href="#resources">战法与工具</a><a class="toc-link" href="#case-index">案例索引</a></div><div class="nav-group"><p>认知与环境</p><a class="toc-link" href="#overview"><span>01</span>执行总览</a><a class="toc-link" href="#worldview"><span>02</span>交易世界观</a><a class="toc-link" href="#speculation"><span>03</span>市场启停</a></div><div class="nav-group"><p>题材与个股</p><a class="toc-link" href="#classification"><span>04</span>题材与量能</a><a class="toc-link" href="#watchlist"><span>05</span>唯一性与票池</a><a class="toc-link" href="#decision"><span>06</span>决策顺序</a></div><div class="nav-group"><p>执行与风控</p><a class="toc-link" href="#cycle"><span>07</span>情绪周期</a><a class="toc-link" href="#dragon"><span>08</span>龙头主升</a><a class="toc-link" href="#relay"><span>09</span>低位接力</a><a class="toc-link" href="#risk"><span>10</span>回避与退出</a><a class="toc-link" href="#trade"><span>11</span>买点确认</a><a class="toc-link" href="#position"><span>12</span>仓位纪律</a></div><div class="nav-group"><p>复盘与资料</p><a class="toc-link" href="#review"><span>13</span>复盘验证</a><a class="toc-link" href="#appendix"><span>14</span>术语与原话</a></div></nav><a class="mobile-source" href="#source-records">查看21条完整原话</a></details><main class="content" id="main-content">
 
 <section id="life-strategy-entry" aria-labelledby="life-strategy-entry-title">
 <p class="label">战略总纲 / 2026年11月完整定稿</p>
 <h2 id="life-strategy-entry-title">30岁人生交易战略<br>与执行手册</h2>
 <p class="life-entry-lead">保留内核，重写参数，弃赌从商。先以小资金验证系统，再凭实盘证据放大；年龄、愿景和回本冲动，都不进入仓位计算。</p>
 <dl class="life-entry-facts"><div><dt>反脆弱底盘</dt><dd>10万元封顶<span>5 + 5 分步入金 · 零杠杆</span></dd></div><div><dt>当前任务</dt><dd>小资金验证<span>2027年5月评估 · 不达标顺延</span></dd></div><div><dt>执行底线</dt><dd>15%回撤红线<span>8%–10%黄牌减速 · 15%红牌停手</span></dd></div></dl>
-<nav aria-label="人生战略入口"><a class="life-entry-primary" href="./life-strategy/index.html">进入完整战略手册 →</a><a href="./life-strategy/index.html#roadmap">行动路线</a><a href="./life-strategy/index.html#risk">五级风控</a><a href="./life-strategy/index.html#admission">入金前七项核验</a></nav>
+<nav aria-label="人生战略入口"><a class="life-entry-primary" href="./life-strategy/index.html">进入完整战略手册 →</a><a href="#life-strategy-overview">战略总纲</a><a href="#life-strategy-roadmap">行动路线</a><a href="#life-strategy-admission">入金前七项核验</a><a href="./life-strategy/index.html#risk">五级风控</a></nav>
 <p class="life-entry-note">2000万元与3亿元是远期愿景，不是期限任务或收益承诺。现行周回撤口径已按本定稿更新，触线后仍以更严的风控约束为先。</p>
 </section>
+
+<!-- life-strategy-inline:start -->
+<section aria-labelledby="life-strategy-overview-title" class="chapter life-inline-chapter" id="life-strategy-overview">
+<p class="chapter-kicker">SECTION 01 · OVERVIEW</p>
+<h2 id="life-strategy-overview-title">一、战略总纲与设定参数</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">战略要素</th>
+<th scope="col">设定参数</th>
+<th scope="col">战略要素</th>
+<th scope="col">设定参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">当前节点</th>
+<td data-label="设定参数">2026年11月底（满27周岁起点）</td>
+<th scope="row">战略周期</th>
+<td data-label="设定参数">2025.12 — 2029.12（四年完整周期）</td>
+</tr>
+<tr>
+<th scope="row">当前阶段</th>
+<td data-label="设定参数">快速发展期（2026.11底 — 2027.05）</td>
+<th scope="row">核心战法</th>
+<td data-label="设定参数">A股主线龙头战法 → 产业趋势容量龙头</td>
+</tr>
+<tr>
+<th scope="row">稳定期本金</th>
+<td data-label="设定参数"><strong>10万元封顶</strong>（5+5分步入金、零杠杆）</td>
+<th scope="row">远期愿景<span class="badge-inline is-amber">非保证</span></th>
+<td data-label="设定参数">第一曲线冲击 2000万 / 第二曲线迈向 3亿</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout is-green">
+<p class="callout-title">核心战略定调（个人自勉口径 · 非客观规律或收益保证）</p>
+<ol>
+<li><strong>底层框架自定原则：</strong>“先用小资金验证稳定系统、达标再分步投入 10万本金”的克制，以及“在 2000万~3000万容量天花板处切换第二曲线”的阶段认知，是我给自己设定的进化路径（属个人方法论选择，不构成收益保障）。</li>
+<li><strong>保留我的选择权：</strong>把“人生豪赌”改造为“10万元期权费的高赔率尝试”。30岁冲击 2000万元是个人愿景而非承诺，距离生日还有多久，绝不进入仓位计算。</li>
+<li><strong>证据链驱动晋级：</strong>一切放大资金的决策，均以“滚动 12周收益弹性 + 15%回撤硬红线 + 券商交割单与盘前预案原始记录”为前提，拒绝凭主观幻觉或短期运气加注。</li>
+</ol>
+</div>
+</section>
+
+<section aria-labelledby="life-strategy-roadmap-title" class="chapter life-inline-chapter" id="life-strategy-roadmap">
+<p class="chapter-kicker">SECTION 02 · ROADMAP &amp; ANTI-FRAGILE BASE</p>
+<h2 id="life-strategy-roadmap-title">二、从27岁到30岁的行动路线、反脆弱底盘与资金节点</h2>
+<p>
+          从 2025年12月底入市算起，到 2029年12月满 30岁，共约四年。第一年的收获是选定了方向。
+          接下来的三年，我要用自己的实盘记录客观判断：这套方法在什么行情有效、能承受多大的资金。
+        </p>
+<h3>2.1 四年五阶段全周期演进表</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">阶段名称</th>
+<th scope="col">时间或触发条件</th>
+<th scope="col">我需要完成的核心事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">第一阶段<br/>懵懂探索期</th>
+<td data-label="时间或触发条件">2025.12 — 2026.03<br/><span class="badge-inline is-green">4个月 · 已完成</span></td>
+<td data-label="我需要完成的核心事项">初入股市熟悉规则，经历无体系试错，感知市场波动与交易风险。</td>
+</tr>
+<tr>
+<th scope="row">第二阶段<br/>体系萌芽期</th>
+<td data-label="时间或触发条件">2026.03 — 2026.11<br/><span class="badge-inline is-green">8个月 · 已完成</span></td>
+<td data-label="我需要完成的核心事项">系统学习、看书、研究高手实盘、找人请教，建立每日复盘框架，选定主线龙头战法。</td>
+</tr>
+<tr>
+<th scope="row">第三阶段<br/>快速发展期</th>
+<td data-label="时间或触发条件">2026.11月底 — 2027.05<br/><span class="badge-inline is-blue">约6个月 · 当前阶段</span></td>
+<td data-label="我需要完成的核心事项">用小资金验证进攻与防守。2027年5月做阶段评估，未经历充分退潮检验就延长验证期。</td>
+</tr>
+<tr>
+<th scope="row">第四阶段<br/>稳定发展期</th>
+<td data-label="时间或触发条件">考核通过后 — 满30岁<br/>（约2.5年 · 第一曲线）</td>
+<td data-label="我需要完成的核心事项">分两步投入合计 10万元。随着净值增长，持续复核自己的成交、持仓心理和退出能力。</td>
+</tr>
+<tr>
+<th scope="row">第五阶段<br/>第二曲线跃迁</th>
+<td data-label="时间或触发条件">约 2000万 — 3000万元后<br/>（远期愿景：3亿元，非保证）</td>
+<td data-label="我需要完成的核心事项">根据实际成交容量，告别纯情绪小票限制，逐步转向有产业逻辑、流动性更好的价值投机与趋势容量龙头。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>2.2 反脆弱底盘三大铁律（30岁前绝不动摇）</h3>
+<dl class="rule-list">
+<div class="rule-row">
+<dt>本金封顶铁律<br/><span class="tag">10万元零杠杆</span></dt>
+<dd>
+              进入稳定发展期后，实盘投入本金严格锁死在 <strong>10万元</strong>（放弃 15万及更高本金幻想）。
+              10万元是 27岁完全亏得起的试错成本，严禁后续追加积蓄、严禁借贷炒股、严禁开通场外配资或融资融券。
+            </dd>
+</div>
+<div class="rule-row">
+<dt>场外现金流铁律<br/><span class="tag">主业护城河</span></dt>
+<dd>
+              在依靠交易提取净资产突破 <strong>500万元</strong> 且完整穿越一轮熊市/大级别退潮检验前，坚定维护本职工作与场外稳定现金流。
+              主业现金流不是为了补贴账户，而是为了消除生活焦虑，赋予自己在市场冰点期“连续空仓半个月也不手痒”的顶级定力。
+            </dd>
+</div>
+<div class="rule-row">
+<dt>去时间倒计时铁律<br/><span class="tag">愿景与仓位脱钩</span></dt>
+<dd>
+              2000万是 30岁的战略灯塔而非死命令，“距离生日还有多久”绝不进入仓位计算。
+              绝不因为“距离 30岁只剩 X个月但资金还没翻够倍数”而在退潮期强行满仓豪赌。先确保跑通穿越牛熊的提款体系，哪怕 30岁实现 <strong>200万~500万</strong> 稳健净值，同样已彻底改写人生阶层。
+            </dd>
+</div>
+</dl>
+<h3>2.3 第一曲线（10万 → 2000万愿景）的三个资金节点</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">资金节点</th>
+<th scope="col">跨度</th>
+<th scope="col">核心修炼与微观记录重点</th>
+<th scope="col">锁利抽本安排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">节点一<br/>10万 → 50万元</th>
+<td class="num" data-label="跨度">5倍</td>
+<td data-label="核心修炼与微观记录重点">练熟试错、确认、持有和退出闭环，杜绝模式外随手单。</td>
+<td data-label="锁利抽本安排"><strong>达到 50万元时取回最初的 10万元本金</strong>，留下 40万元纯利润继续运行，彻底实现零本金心理优势。</td>
+</tr>
+<tr>
+<th scope="row">节点二<br/>40万 → 300万元</th>
+<td class="num" data-label="跨度">7.5倍</td>
+<td data-label="核心修炼与微观记录重点">重点练习辨别轮动期与主升期，适应单日盈亏数万元的心理波动。</td>
+<td data-label="锁利抽本安排"><strong>达到 300万元时取出 40万至 50万元</strong>作为家庭现金安全垫储备，账户余下约 250万至 260万元。</td>
+</tr>
+<tr>
+<th scope="row">节点三<br/>约250万 → 2000万元</th>
+<td class="num" data-label="跨度">约8倍</td>
+<td data-label="核心修炼与微观记录重点">持续记录实际成交价、排队未成交的买点和退出滑点成本，逐步验证容量龙头能否承接更大资金。</td>
+<td data-label="锁利抽本安排">衔接第二曲线转型，在实战中平稳提高大容量主线核心与趋势龙头占比（2000万为愿景目标，非承诺结果）。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption-note">
+<strong>口径说明：</strong>因节点一达 50万元时抽回 10万元本金、节点二达 300万元时提取 40万~50万元家庭储备，三段在账资金倍数（5倍、7.5倍、约8倍）<strong>存在中途出金，不能直接连乘等同于原始 10万元的静态倍数（200倍）</strong>；所有节点均为阶段性愿景拆解，并非收益保证。
+        </p>
+</section>
+
+<section aria-labelledby="life-strategy-admission-title" class="chapter life-inline-chapter" id="life-strategy-admission">
+<p class="chapter-kicker">SECTION 05 · PROMOTION GATE &amp; INTERACTIVE CHECKLIST</p>
+<h2 id="life-strategy-admission-title">五、从验证仓到10万元的准入标准与七项核验清单</h2>
+<h3>5.1 四项准入指标</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">考核维度</th>
+<th scope="col">硬性量化标准</th>
+<th scope="col">制度设计意图与实战要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1. 滚动收益弹性<br/>（进攻端）</th>
+<td data-label="硬性量化标准"><strong>3个月移动平均周均 ≥ 6%</strong><br/>（Rolling 12周滚动窗口计算；月度常规回撤 ≤ 10%；参考目标非必达指令）</td>
+<td data-label="制度设计意图与实战要求">以 12周滚动均值替代单周死指标，允许退潮周收益为 0%（空仓），契合龙头战法“平时小亏小赚试错、主升浪一波流翻倍”的非线性特征。</td>
+</tr>
+<tr>
+<th scope="row">2. 绝对风控红线<br/>（防守底线）</th>
+<td data-label="硬性量化标准"><strong>任意阶段账户最大回撤 ≤ 15%</strong><br/>单笔亏损占账户5%触发退出，极端上限8%</td>
+<td data-label="制度设计意图与实战要求">以仓位和预设退出约束风险，5%不是每笔必须用满的预算，8%不是可主动放宽的止损线。跳空、跌停或当日不可卖可能被动越线，按实际损失与可成交时点处理。</td>
+</tr>
+<tr>
+<th scope="row">3. 退潮空仓能力<br/>（周期控制）</th>
+<td data-label="硬性量化标准"><strong>退潮期主动空仓 / 极小仓试错</strong><br/>退潮期阶段净值回撤 ≤ 15%</td>
+<td data-label="制度设计意图与实战要求">会空仓才是真稳定。识别主升衰竭与高标批量跌停信号，在亏钱效应扩散期管住手，严禁在退潮期逆势重仓接飞刀。</td>
+</tr>
+<tr>
+<th scope="row">4. 知行合一纪律<br/>（执行成色）</th>
+<td data-label="硬性量化标准"><strong>模式外随手单趋近于 0</strong><br/>每笔交易 100% 对应盘前预案</td>
+<td data-label="制度设计意图与实战要求">杜绝盘中临时起意追高、杜绝意淫格局扛单、杜绝亏损后情绪化报复性满仓，确保交割单具备高度一致性与可复制性。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>5.2 放大资金前七项核验 · 2027年5月评估</h3>
+<p>
+          评估日定在 <strong>2027年5月前后</strong>。必须凭 <strong>券商交割单 + 账户单位净值表 + 保留原始时间的盘前预案</strong> 逐项核对。
+          缺少行情样本就延长观察；某项未达标即顺延。记录待补证据，不以勾选替代实际核验。
+        </p>
+<div aria-live="polite" class="gate-summary">
+<div class="gate-summary-top">
+<div class="gate-metrics">
+<span>已达标：<strong id="gate-pass-count">0 / 7</strong></span>
+<span>需顺延：<strong id="gate-defer-count">0</strong></span>
+<span>待核验：<strong id="gate-pending-count">7</strong></span>
+</div>
+<div class="gate-actions">
+<button class="btn-quiet" id="gate-copy-btn" type="button">复制核验摘要</button>
+<button class="btn-quiet is-danger" id="gate-reset-btn" type="button">清空本地记录</button>
+<span class="copy-toast" id="gate-copy-toast" role="status"></span>
+</div>
+</div>
+<div aria-hidden="true" class="progress-track">
+<div class="progress-fill" id="gate-progress-fill"></div>
+</div>
+<p class="gate-verdict" id="gate-verdict">结论：当前处于验证仓核验阶段，需待 01–07 项逐一拿出客观实盘证据后再决定是否启动首笔 5 万元。</p>
+</div>
+<ol class="gate-list">
+<li class="gate-item" data-id="01" data-title="行情覆盖">
+<div class="gate-item-head">
+<div class="gate-item-title"><span class="gate-item-code">01</span>行情覆盖</div>
+<div aria-label="01 行情覆盖核验状态" class="gate-controls" role="group">
+<button class="state-btn" data-state="pending" type="button">待核验</button>
+<button class="state-btn" data-state="pass" type="button">达标</button>
+<button class="state-btn" data-state="defer" type="button">顺延</button>
+</div>
+</div>
+<p class="gate-desc">连续记录约 4至6个月，完整观察一至两轮市场级退潮或冰点，并留下当时的仓位变化与切换三日期（首次判弱、实际减仓、重新试仓）。</p>
+<input aria-label="01 行情覆盖证据备注" class="gate-note-input" placeholder="填写证据备注：如记录起止日期、经历的退潮周期区间…" type="text"/>
+</li>
+<li class="gate-item" data-id="02" data-title="进攻能力">
+<div class="gate-item-head">
+<div class="gate-item-title"><span class="gate-item-code">02</span>进攻能力</div>
+<div aria-label="02 进攻能力核验状态" class="gate-controls" role="group">
+<button class="state-btn" data-state="pending" type="button">待核验</button>
+<button class="state-btn" data-state="pass" type="button">达标</button>
+<button class="state-btn" data-state="defer" type="button">顺延</button>
+</div>
+</div>
+<p class="gate-desc">以最近 12周的周收益均值 ≥ 6% 为进攻目标（非必达指令），同时核对实际累计复利；空仓周照常计入。若使用弱市超额表现，事前写明比较基准和达标条件。</p>
+<input aria-label="02 进攻能力证据备注" class="gate-note-input" placeholder="填写证据备注：如近12周算术均值%、累计复利%、空仓周数…" type="text"/>
+</li>
+<li class="gate-item" data-id="03" data-title="风险控制">
+<div class="gate-item-head">
+<div class="gate-item-title"><span class="gate-item-code">03</span>风险控制</div>
+<div aria-label="03 风险控制核验状态" class="gate-controls" role="group">
+<button class="state-btn" data-state="pending" type="button">待核验</button>
+<button class="state-btn" data-state="pass" type="button">达标</button>
+<button class="state-btn" data-state="defer" type="button">顺延</button>
+</div>
+</div>
+<p class="gate-desc">核查单笔 5%（极端 8%）、周内 5%、月内 15% 及跨月总回撤 15% 的边界。列出最差一笔交易对整户的影响，以及触线时的实际动作。</p>
+<input aria-label="03 风险控制证据备注" class="gate-note-input" placeholder="填写证据备注：如最差单笔亏损%、最大总回撤%、触线停手记录…" type="text"/>
+</li>
+<li class="gate-item" data-id="04" data-title="防守与纪律">
+<div class="gate-item-head">
+<div class="gate-item-title"><span class="gate-item-code">04</span>防守与纪律</div>
+<div aria-label="04 防守与纪律核验状态" class="gate-controls" role="group">
+<button class="state-btn" data-state="pending" type="button">待核验</button>
+<button class="state-btn" data-state="pass" type="button">达标</button>
+<button class="state-btn" data-state="defer" type="button">顺延</button>
+</div>
+</div>
+<p class="gate-desc">退潮阶段能主动空仓或极轻仓，阶段回撤 ≤ 15%。每笔成交均能对应保留原始时间的盘前预案，另列所有模式外交易（须趋近于 0）。</p>
+<input aria-label="04 防守与纪律证据备注" class="gate-note-input" placeholder="填写证据备注：如退潮阶段回撤%、模式外交易笔数清单…" type="text"/>
+</li>
+<li class="gate-item" data-id="05" data-title="近期净值">
+<div class="gate-item-head">
+<div class="gate-item-title"><span class="gate-item-code">05</span>近期净值</div>
+<div aria-label="05 近期净值核验状态" class="gate-controls" role="group">
+<button class="state-btn" data-state="pending" type="button">待核验</button>
+<button class="state-btn" data-state="pass" type="button">达标</button>
+<button class="state-btn" data-state="defer" type="button">顺延</button>
+</div>
+</div>
+<p class="gate-desc">评估时距历史高点回撤 ≤ 5%，最近一个月净收益为正（防止前期暴赚掩盖近期连续阴跌的“吃老本”假达标）。</p>
+<input aria-label="05 近期净值证据备注" class="gate-note-input" placeholder="填写证据备注：如评估日单位净值、距高点回撤%、近一月收益%…" type="text"/>
+</li>
+<li class="gate-item" data-id="06" data-title="利润来源">
+<div class="gate-item-head">
+<div class="gate-item-title"><span class="gate-item-code">06</span>利润来源</div>
+<div aria-label="06 利润来源核验状态" class="gate-controls" role="group">
+<button class="state-btn" data-state="pending" type="button">待核验</button>
+<button class="state-btn" data-state="pass" type="button">达标</button>
+<button class="state-btn" data-state="defer" type="button">顺延</button>
+</div>
+</div>
+<p class="gate-desc">按个股代码合并全部盈亏，剔除盈利最多的一只股票后，其余交易合计仍盈利或至少持平（验证系统可复制性而非单票运气）。</p>
+<input aria-label="06 利润来源证据备注" class="gate-note-input" placeholder="填写证据备注：如头号盈利股名称与占比、剔除后剩余净盈亏…" type="text"/>
+</li>
+<li class="gate-item" data-id="07" data-title="入金时点">
+<div class="gate-item-head">
+<div class="gate-item-title"><span class="gate-item-code">07</span>入金时点</div>
+<div aria-label="07 入金时点核验状态" class="gate-controls" role="group">
+<button class="state-btn" data-state="pending" type="button">待核验</button>
+<button class="state-btn" data-state="pass" type="button">达标</button>
+<button class="state-btn" data-state="defer" type="button">顺延</button>
+</div>
+</div>
+<p class="gate-desc">上述 01~06 项全部满足，且市场已从大退潮走向转暖（绝不在高潮末期入金），才开始第一笔 <strong>5万元</strong> 的实盘验证。</p>
+<input aria-label="07 入金时点证据备注" class="gate-note-input" placeholder="填写证据备注：如拟入金周期节点、大退潮结束转暖信号…" type="text"/>
+</li>
+</ol>
+<h3>5.3 “5+5”第二笔 5万元 入金条件与双轨收益记录</h3>
+<div class="step2-box">
+<p>
+<strong>第二笔 5万元 什么时候投入：</strong>首笔 5万元 实盘运行满一个月，期间最大回撤 <strong>≤ 8%</strong>，且剔除入金影响后的单位净值创出新高，再补余下 5万元（合计 10万元封顶）。没有达到，就保留当前 5万元 规模继续磨合。
+          </p>
+<div class="step2-checks">
+<label><input id="s2-month" type="checkbox"/><span>首笔 5万元 实盘运行已满 1 个自然月</span></label>
+<label><input id="s2-dd" type="checkbox"/><span>该月运行期间单位净值最大回撤 ≤ 8%</span></label>
+<label><input id="s2-high" type="checkbox"/><span>剔除入金影响后的单位净值创出历史新高</span></label>
+</div>
+<div class="step2-result" id="step2-result">第二笔复核进度：0 / 3；未齐前保持首笔 5 万元规模，绝不强行补仓。</div>
+</div>
+<p>
+<strong>12周算术均值与真实复利双轨记录方式：</strong>每周填入真实账户周收益率，一方面算近 12周算术均值，另一方面另算
+          <code>12周累计复利收益 ＝ 各周 (1 ＋ 周收益率) 的连乘积 － 1</code>。两项放在一起对照，辨别高均值是否真正转化为账户净值增长（防止大起大落造成的波动率损耗）。
+        </p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">周次/日期</th>
+<th scope="col">周期状态</th>
+<th scope="col">周末单位净值</th>
+<th scope="col">当周收益率</th>
+<th scope="col">近12周算术均值</th>
+<th scope="col">12周累计复利</th>
+<th scope="col">距历史高点回撤</th>
+<th scope="col">纪律核查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">W01（待填）</th>
+<td data-label="周期状态">待填（主升/混沌/退潮）</td>
+<td class="num" data-label="周末单位净值">待填（如 1.0000）</td>
+<td class="num" data-label="当周收益率">待填（r₁%）</td>
+<td class="num" data-label="近12周算术均值">满12周起算</td>
+<td class="num" data-label="12周累计复利">满12周起算</td>
+<td class="num" data-label="距历史高点回撤">1 − 当前 ÷ 历史最高</td>
+<td data-label="纪律核查">对应盘前预案</td>
+</tr>
+<tr>
+<th scope="row">W02（待填）</th>
+<td data-label="周期状态">待填（空仓周填退潮空仓）</td>
+<td class="num" data-label="周末单位净值">待填</td>
+<td class="num" data-label="当周收益率">空仓填 0.00%</td>
+<td class="num" data-label="近12周算术均值">满12周起算</td>
+<td class="num" data-label="12周累计复利">满12周起算</td>
+<td class="num" data-label="距历史高点回撤">跨月连续追踪</td>
+<td data-label="纪律核查">记录模式外笔数</td>
+</tr>
+<tr>
+<th scope="row">W03—W12（待填）</th>
+<td data-label="周期状态">逐周连续登记</td>
+<td class="num" data-label="周末单位净值">扣费/剔出入金</td>
+<td class="num" data-label="当周收益率">r₃% … r₁₂%</td>
+<td class="num" data-label="近12周算术均值">参考目标 ≥ 6.0%</td>
+<td class="num" data-label="12周累计复利">连乘积 − 1</td>
+<td class="num" data-label="距历史高点回撤">红线 ≤ 15%</td>
+<td data-label="纪律核查">核查触线动作</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption-note">
+<strong>模板口径：</strong>上表为空白待填格式模板，并非真实交割记录；历史高点跨月连续追踪，净值未变时距历史高点回撤不得凭空归零。如需查阅原手册字面样表示例（其中两行系独立字段示意，不构成连续净值序列），请参阅只读原文页 <a href="./life-strategy/source.html">source.html</a>。
+        </p>
+<div class="calc-details">
+<h4>12周收益核对</h4>
+<div class="calc-body">
+<p class="caption-note" style="margin:0 0 8px;">
+              输入各周收益率百分比（空格或逗号分隔，空仓周填 0，且每项须 ≥ −100；例如演示输入：<code>2, 0, -4.5, 18, 12, -3, 0, 0, 15, 22, -4, 16</code>，非真实交割）：
+            </p>
+<div class="calc-input-row">
+<input aria-label="输入各周收益率百分比" id="calc-returns-input" type="text" value="2, 0, -4.5, 18, 12, -3, 0, 0, 15, 22, -4, 16"/>
+<button class="btn-quiet" id="calc-run-btn" type="button">计算对照</button>
+</div>
+<p class="calc-error" hidden="" id="calc-error" role="alert"></p>
+<div class="calc-output">
+<div>已录入周数<strong id="calc-count-out">—</strong></div>
+<div>周收益算术均值<strong id="calc-mean-out">—</strong></div>
+<div>连乘真实累计复利<strong id="calc-comp-out">—</strong></div>
+</div>
+</div>
+</div>
+</section>
+<!-- life-strategy-inline:end -->
 
 <section id="leader-essence" aria-labelledby="leader-essence-title">
 <p class="label">个人执行口径 / 2026.11.24</p>

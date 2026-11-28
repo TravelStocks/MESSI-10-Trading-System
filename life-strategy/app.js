@@ -37,6 +37,7 @@
   function initGateChecklist() {
     var state = loadState();
     var itemNodes = document.querySelectorAll(".gate-item[data-id]");
+    if (!itemNodes.length) return;
     var countPassEl = document.getElementById("gate-pass-count");
     var countDeferEl = document.getElementById("gate-defer-count");
     var countPendingEl = document.getElementById("gate-pending-count");
@@ -193,6 +194,15 @@
       });
     }
 
+    window.addEventListener("storage", function (event) {
+      if (event.key !== STORAGE_KEY && event.key !== null) return;
+      state = loadState();
+      render();
+    });
+    window.addEventListener("pageshow", function () {
+      state = loadState();
+      render();
+    });
     render();
   }
 

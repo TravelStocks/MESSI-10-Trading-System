@@ -1,0 +1,804 @@
+/* 主站顶置展开三章（overview / roadmap / admission）作用域限定样式
+ * 除总指挥授权的 .toc .toc-sub 导航缩进外，全部选择器严格限定在 .life-inline-chapter 作用域内。
+ */
+
+.toc .toc-sub {
+  padding-left: 18px;
+  margin-left: 8px;
+  border-left: 2px solid #d8e0df;
+  font-size: 12.5px;
+  color: #59676e;
+}
+
+.toc .toc-sub:hover {
+  color: #17634f;
+  border-left-color: #17634f;
+}
+
+.life-inline-chapter {
+  --ls-surface: #ffffff;
+  --ls-surface-soft: #f4f6f5;
+  --ls-ink: #1b2220;
+  --ls-ink-soft: #384340;
+  --ls-muted: #59676e;
+  --ls-line: #d8e0df;
+  --ls-line-strong: #b8c4c2;
+  --ls-green: #17634f;
+  --ls-green-soft: #edf5f1;
+  --ls-blue: #075fad;
+  --ls-blue-soft: #eef5fb;
+  --ls-red: #932b3b;
+  --ls-red-soft: #fdf2f3;
+  --ls-amber: #8a5308;
+  --ls-amber-soft: #fdf7ec;
+  --ls-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  padding: 28px 0 32px;
+  margin: 0 0 24px;
+  border-top: 1px solid var(--ls-line);
+  background: transparent;
+  color: var(--ls-ink);
+  font-size: 15.5px;
+  line-height: 1.8;
+  letter-spacing: 0;
+  scroll-margin-top: 85px;
+}
+
+.life-inline-chapter [hidden] {
+  display: none !important;
+}
+
+.life-inline-chapter .chapter-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--ls-green);
+}
+
+.life-inline-chapter h2 {
+  margin: 0 0 14px;
+  font-size: 25px;
+  line-height: 1.38;
+  letter-spacing: 0;
+  color: var(--ls-ink);
+}
+
+.life-inline-chapter h3 {
+  margin: 26px 0 10px;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ls-blue);
+}
+
+.life-inline-chapter p {
+  margin: 0 0 14px;
+  max-width: 78ch;
+  color: var(--ls-ink-soft);
+}
+
+.life-inline-chapter p:last-child {
+  margin-bottom: 0;
+}
+
+.life-inline-chapter strong {
+  color: var(--ls-ink);
+}
+
+.life-inline-chapter code {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--ls-surface-soft);
+  border: 1px solid var(--ls-line);
+  font-family: var(--ls-mono);
+  font-size: 13.5px;
+  color: var(--ls-ink);
+  word-break: break-word;
+}
+
+.life-inline-chapter a {
+  color: var(--ls-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.life-inline-chapter a:hover {
+  color: #054986;
+}
+
+.life-inline-chapter a:focus-visible,
+.life-inline-chapter button:focus-visible,
+.life-inline-chapter input:focus-visible,
+.life-inline-chapter summary:focus-visible {
+  outline: 3px solid var(--ls-blue);
+  outline-offset: 2px;
+}
+
+/* 行内徽章 */
+.life-inline-chapter .badge-inline {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  vertical-align: baseline;
+}
+
+.life-inline-chapter .badge-inline.is-green {
+  background: var(--ls-green-soft);
+  color: var(--ls-green);
+}
+
+.life-inline-chapter .badge-inline.is-blue {
+  background: var(--ls-blue-soft);
+  color: var(--ls-blue);
+}
+
+.life-inline-chapter .badge-inline.is-amber {
+  background: var(--ls-amber-soft);
+  color: var(--ls-amber);
+}
+
+.life-inline-chapter .badge-inline.is-red {
+  background: var(--ls-red-soft);
+  color: var(--ls-red);
+}
+
+/* 左侧竖线提示块（平铺不套卡） */
+.life-inline-chapter .callout {
+  margin: 18px 0 4px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--ls-blue);
+  background: var(--ls-blue-soft);
+}
+
+.life-inline-chapter .callout.is-green {
+  border-left-color: var(--ls-green);
+  background: var(--ls-green-soft);
+}
+
+.life-inline-chapter .callout.is-amber {
+  border-left-color: var(--ls-amber);
+  background: var(--ls-amber-soft);
+}
+
+.life-inline-chapter .callout.is-red {
+  border-left-color: var(--ls-red);
+  background: var(--ls-red-soft);
+}
+
+.life-inline-chapter .callout-title {
+  margin: 0 0 8px;
+  max-width: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ls-ink);
+}
+
+.life-inline-chapter .callout.is-green .callout-title {
+  color: var(--ls-green);
+}
+
+.life-inline-chapter .callout.is-amber .callout-title {
+  color: var(--ls-amber);
+}
+
+.life-inline-chapter .callout.is-red .callout-title {
+  color: var(--ls-red);
+}
+
+.life-inline-chapter .callout ol,
+.life-inline-chapter .callout ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.life-inline-chapter .callout li {
+  margin-bottom: 6px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ls-ink-soft);
+}
+
+.life-inline-chapter .callout li:last-child {
+  margin-bottom: 0;
+}
+
+/* 表格（清晰细线，白底浅灰斑马纹） */
+.life-inline-chapter .table-wrap {
+  margin: 16px 0 18px;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-top: 2px solid var(--ls-ink);
+  border-bottom: 1px solid var(--ls-ink);
+  background: var(--ls-surface);
+}
+
+.life-inline-chapter table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.life-inline-chapter thead th {
+  background: var(--ls-surface-soft);
+  color: var(--ls-ink);
+  font-weight: 700;
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--ls-line-strong);
+  white-space: nowrap;
+}
+
+.life-inline-chapter tbody th,
+.life-inline-chapter tbody td {
+  padding: 12px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ls-line);
+  color: var(--ls-ink-soft);
+  text-align: left;
+}
+
+.life-inline-chapter tbody th {
+  font-weight: 700;
+  color: var(--ls-ink);
+  white-space: nowrap;
+}
+
+.life-inline-chapter tbody tr:last-child th,
+.life-inline-chapter tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.life-inline-chapter tbody tr:nth-child(even) {
+  background: #fafcfb;
+}
+
+.life-inline-chapter .num {
+  font-family: var(--ls-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.life-inline-chapter .caption-note {
+  margin: -8px 0 18px;
+  max-width: 78ch;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ls-muted);
+}
+
+/* 底盘铁律定义列表 */
+.life-inline-chapter .rule-list {
+  margin: 14px 0 20px;
+  padding: 0;
+  border-top: 1px solid var(--ls-line);
+}
+
+.life-inline-chapter .rule-row {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--ls-line);
+}
+
+.life-inline-chapter .rule-row dt {
+  font-weight: 700;
+  color: var(--ls-ink);
+  line-height: 1.55;
+}
+
+.life-inline-chapter .rule-row dt .tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--ls-surface);
+  color: var(--ls-muted);
+  border: 1px solid var(--ls-line);
+}
+
+.life-inline-chapter .rule-row dd {
+  margin: 0;
+  color: var(--ls-ink-soft);
+  line-height: 1.8;
+}
+
+/* 七项核验总控条与交互列表 */
+.life-inline-chapter .gate-summary {
+  margin: 18px 0 14px;
+  padding: 15px 18px;
+  background: var(--ls-surface);
+  border-top: 1px solid var(--ls-line);
+  border-bottom: 1px solid var(--ls-line);
+  border-left: 3px solid var(--ls-blue);
+}
+
+.life-inline-chapter .gate-summary-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 10px;
+}
+
+.life-inline-chapter .gate-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 14px;
+  color: var(--ls-muted);
+}
+
+.life-inline-chapter .gate-metrics strong {
+  font-family: var(--ls-mono);
+  color: var(--ls-ink);
+}
+
+.life-inline-chapter .gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.life-inline-chapter .btn-quiet {
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: 4px;
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.life-inline-chapter .btn-quiet:hover {
+  border-color: var(--ls-blue);
+  color: var(--ls-blue);
+  background: var(--ls-blue-soft);
+}
+
+.life-inline-chapter .btn-quiet.is-danger:hover {
+  border-color: var(--ls-red);
+  color: var(--ls-red);
+  background: var(--ls-red-soft);
+}
+
+.life-inline-chapter .copy-toast {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ls-green);
+}
+
+.life-inline-chapter .progress-track {
+  width: 100%;
+  height: 7px;
+  background: #e1e7e5;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.life-inline-chapter .progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ls-green);
+  transition: width 0.25s ease;
+}
+
+.life-inline-chapter .gate-verdict {
+  margin: 0;
+  max-width: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ls-ink);
+}
+
+.life-inline-chapter .gate-verdict.is-ready {
+  color: var(--ls-green);
+}
+
+.life-inline-chapter .gate-verdict.is-blocked {
+  color: var(--ls-red);
+}
+
+.life-inline-chapter .gate-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ls-line-strong);
+}
+
+.life-inline-chapter .gate-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--ls-line);
+}
+
+.life-inline-chapter .gate-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 6px;
+}
+
+.life-inline-chapter .gate-item-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ls-ink);
+}
+
+.life-inline-chapter .gate-item-code {
+  display: inline-block;
+  margin-right: 8px;
+  font-family: var(--ls-mono);
+  font-size: 13px;
+  color: var(--ls-blue);
+}
+
+.life-inline-chapter .gate-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.life-inline-chapter .state-btn {
+  min-height: 32px;
+  padding: 3px 10px;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: 4px;
+  background: var(--ls-surface);
+  color: var(--ls-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.life-inline-chapter .state-btn:hover {
+  border-color: var(--ls-ink);
+  color: var(--ls-ink);
+}
+
+.life-inline-chapter .state-btn.is-active[data-state="pass"] {
+  background: var(--ls-green);
+  border-color: var(--ls-green);
+  color: #ffffff;
+}
+
+.life-inline-chapter .state-btn.is-active[data-state="defer"] {
+  background: var(--ls-red);
+  border-color: var(--ls-red);
+  color: #ffffff;
+}
+
+.life-inline-chapter .state-btn.is-active[data-state="pending"] {
+  background: var(--ls-ink);
+  border-color: var(--ls-ink);
+  color: #ffffff;
+}
+
+.life-inline-chapter .gate-desc {
+  margin: 0 0 10px;
+  max-width: none;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ls-ink-soft);
+}
+
+.life-inline-chapter .gate-note-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--ls-line);
+  border-radius: 4px;
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.life-inline-chapter .gate-note-input:focus {
+  border-color: var(--ls-blue);
+}
+
+/* 第二笔 5 万元复核区块 */
+.life-inline-chapter .step2-box {
+  margin: 16px 0 18px;
+  padding: 15px 18px;
+  background: var(--ls-surface);
+  border-top: 1px solid var(--ls-line);
+  border-bottom: 1px solid var(--ls-line);
+}
+
+.life-inline-chapter .step2-box p {
+  max-width: none;
+}
+
+.life-inline-chapter .step2-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.life-inline-chapter .step2-checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ls-ink-soft);
+  cursor: pointer;
+}
+
+.life-inline-chapter .step2-checks input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  accent-color: var(--ls-green);
+  flex-shrink: 0;
+}
+
+.life-inline-chapter .step2-result {
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ls-muted);
+}
+
+.life-inline-chapter .step2-result.is-ready {
+  color: var(--ls-green);
+}
+
+/* 12周算术均值 vs 连乘复利速算器（兼容首页展开 h4 与专题页原生 details） */
+.life-inline-chapter .calc-details {
+  margin: 16px 0 0;
+  border-top: 1px solid var(--ls-line);
+  border-bottom: 1px solid var(--ls-line);
+  background: var(--ls-surface);
+}
+
+.life-inline-chapter .calc-details > summary,
+.life-inline-chapter .calc-details > h4 {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ls-blue);
+  background: var(--ls-surface-soft);
+}
+
+.life-inline-chapter .calc-details > summary {
+  cursor: pointer;
+}
+
+.life-inline-chapter .calc-body {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--ls-line);
+  background: var(--ls-surface);
+}
+
+.life-inline-chapter .calc-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.life-inline-chapter .calc-input-row input {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: 4px;
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+  font-family: var(--ls-mono);
+  font-size: 13.5px;
+}
+
+.life-inline-chapter .calc-error {
+  margin: 0 0 10px;
+  max-width: none;
+  padding: 8px 12px;
+  border-left: 3px solid var(--ls-red);
+  background: var(--ls-red-soft);
+  color: var(--ls-red);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.life-inline-chapter .calc-output {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ls-line);
+  font-size: 13.5px;
+  color: var(--ls-muted);
+}
+
+.life-inline-chapter .calc-output strong {
+  display: block;
+  font-family: var(--ls-mono);
+  font-size: 16px;
+  margin-top: 2px;
+  color: var(--ls-ink);
+}
+
+/* 桌面端 8 列周度模板表保证列宽齐整（大屏内如有极窄父容器仍可温和滚槽） */
+.life-inline-chapter .step2-box ~ .table-wrap table {
+  min-width: 680px;
+}
+
+/* 移动端 390px 友好适配：利用 data-label 将全部表格转为清晰完整条目，零水平溢出 */
+@media (max-width: 700px) {
+  .life-inline-chapter {
+    padding: 22px 0 26px;
+    font-size: 15px;
+  }
+
+  .life-inline-chapter h2 {
+    font-size: 21px;
+  }
+
+  .life-inline-chapter h3 {
+    font-size: 16.5px;
+  }
+
+  .life-inline-chapter .rule-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .life-inline-chapter .calc-output {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 所有内联章表格在窄屏统一展开为无横滚条目容器 */
+  .life-inline-chapter .table-wrap {
+    overflow-x: visible;
+    border-top: 1px solid var(--ls-line-strong);
+    border-bottom: 1px solid var(--ls-line-strong);
+  }
+
+  .life-inline-chapter .step2-box ~ .table-wrap table {
+    min-width: 0;
+  }
+
+  .life-inline-chapter thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .life-inline-chapter table,
+  .life-inline-chapter tbody {
+    display: block;
+    width: 100%;
+  }
+
+  /* 第1章 4列键值对参数表：th[scope="row"] 与 td 成对两列展示 */
+  .life-inline-chapter#life-strategy-overview tbody tr {
+    display: grid;
+    grid-template-columns: 114px minmax(0, 1fr);
+    background: var(--ls-surface);
+  }
+
+  .life-inline-chapter#life-strategy-overview tbody th,
+  .life-inline-chapter#life-strategy-overview tbody td {
+    padding: 10px 10px;
+    white-space: normal;
+    border-bottom: 1px solid var(--ls-line);
+  }
+
+  .life-inline-chapter#life-strategy-overview tbody tr:last-child th:last-of-type,
+  .life-inline-chapter#life-strategy-overview tbody tr:last-child td:last-of-type {
+    border-bottom: 0;
+  }
+
+  /* 第2章与第5章所有数据表：利用 data-label 排布为清晰完整的移动端条目 */
+  .life-inline-chapter#life-strategy-roadmap tbody tr,
+  .life-inline-chapter#life-strategy-admission tbody tr {
+    display: block;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--ls-line);
+    background: var(--ls-surface);
+  }
+
+  .life-inline-chapter#life-strategy-roadmap tbody tr:nth-child(even),
+  .life-inline-chapter#life-strategy-admission tbody tr:nth-child(even) {
+    background: #fafcfb;
+  }
+
+  .life-inline-chapter#life-strategy-roadmap tbody tr:last-child,
+  .life-inline-chapter#life-strategy-admission tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .life-inline-chapter#life-strategy-roadmap tbody th[scope="row"],
+  .life-inline-chapter#life-strategy-admission tbody th[scope="row"] {
+    display: block;
+    width: 100%;
+    padding: 0 0 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed var(--ls-line);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ls-ink);
+    white-space: normal;
+  }
+
+  .life-inline-chapter#life-strategy-roadmap tbody td[data-label],
+  .life-inline-chapter#life-strategy-admission tbody td[data-label] {
+    display: block;
+    width: 100%;
+    padding: 5px 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .life-inline-chapter#life-strategy-roadmap tbody td[data-label]::before,
+  .life-inline-chapter#life-strategy-admission tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ls-muted);
+    margin-bottom: 2px;
+  }
+
+  /* 5.3 八列周度待填表短字段采用紧凑双列条目（左 data-label，右数值） */
+  .life-inline-chapter#life-strategy-admission .step2-box ~ .table-wrap tbody td[data-label] {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    padding: 4px 0;
+  }
+
+  .life-inline-chapter#life-strategy-admission .step2-box ~ .table-wrap tbody td[data-label]::before {
+    margin-bottom: 0;
+    font-weight: 600;
+  }
+
+  .life-inline-chapter .gate-item-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .life-inline-chapter .gate-controls {
+    width: 100%;
+  }
+
+  .life-inline-chapter .state-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .life-inline-chapter .btn-quiet {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-inline-chapter .progress-fill {
+    transition: none;
+  }
+}
