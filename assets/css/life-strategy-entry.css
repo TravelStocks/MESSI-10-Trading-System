@@ -1,0 +1,12 @@
+#life-strategy-entry { padding: 28px 0 32px; margin-bottom: 24px; border-top: 4px solid #17634f; line-height: 1.75; scroll-margin-top: 85px; }
+#life-strategy-entry h2 { font-size: 38px; line-height: 1.3; margin: 12px 0 18px; letter-spacing: 0; }
+.life-entry-lead { max-width: 740px; font-size: 18px; color: #344650; }
+.life-entry-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; padding: 18px 0; margin: 22px 0 16px; border-block: 1px solid #d8e0df; }
+.life-entry-facts dt { color: #59676e; font-size: 13px; }
+.life-entry-facts dd { margin: 6px 0 0; font-size: 21px; font-weight: 700; }
+.life-entry-facts dd span { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: #59676e; }
+.life-entry-facts > div:last-child dd { color: #932b3b; }
+#life-strategy-entry nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+#life-strategy-entry .life-entry-primary { background: #17634f; color: #fff; padding: 9px 17px; border-radius: 4px; text-decoration: none; }
+.life-entry-note { color: #59676e; font-size: 13px; margin: 16px 0 0; }
+@media(max-width:700px) { #life-strategy-entry h2 { font-size: 29px; } .life-entry-facts { grid-template-columns: 1fr; gap: 12px; } .life-entry-facts dd { font-size: 19px; } }
