@@ -149,3 +149,19 @@ test('monthly 15 percent is a caution warning, not an automatic entry ban', () =
   assert.match(html, /月回撤10%后剩余月份仓位上限折半/);
   assert.match(html, /距当周单位净值高点回撤达到 5%，暂停常规试错与计划外新开仓/);
 });
+
+test('weekly 5 percent uses unified weekly NAV high-water drawdown and historical doc carries correction notice', () => {
+  assert.match(html, /扣除交易费用、剔除出入金影响的单位净值/);
+  assert.match(html, /周初净值计入当周高点/);
+  assert.match(html, /冰点转暖强信号/);
+  assert.match(html, /1–2\s*成/);
+  assert.match(html, /严格规则优先/);
+  assert.doesNotMatch(html, /周亏停开仓|周亏按周初权益|以周初权益为基准|以周初账户权益为基准|本周停止新开仓|本周剩余时间停止新开仓|不是周内高点回撤/);
+  const doc = fs.readFileSync(path.join(root, 'docs/2026-11-22-signal-logic-notion.md'), 'utf8');
+  assert.match(doc, /更正旁注（2026-11-29）/);
+  assert.match(doc, /当周单位净值高点回撤达到5%/);
+  assert.match(doc, /冰点转暖强信号/);
+  assert.match(doc, /周初净值计入当周高点/);
+  assert.ok(doc.indexOf('更正旁注（2026-11-29）') < doc.indexOf('周亏仍以周初权益为基准'));
+  assert.match(doc, /周亏仍以周初权益为基准，达到5%后本周停止新开仓、预算为0/);
+});
