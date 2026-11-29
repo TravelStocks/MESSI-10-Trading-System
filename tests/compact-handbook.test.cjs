@@ -139,3 +139,13 @@ test('the shortened page does not load obsolete injected rule copies', () => {
   assert.equal(new Set(ids).size,ids.length);
   for(const [,url] of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(root,url)),url);
 });
+
+test('monthly 15 percent is a caution warning, not an automatic entry ban', () => {
+  const rule = html.match(/<p data-monthly-risk-rule>[\s\S]*?<\/p>/)?.[0];
+  assert.ok(rule);
+  for (const text of ['月亏15%', '谨慎警戒', '不自动停止开仓', '不单凭月亏把新增预算归零', '2026-11-29']) assert.ok(rule.includes(text), text);
+  assert.doesNotMatch(html, /月\/账户\/退潮15%红牌/);
+  assert.match(html, /账户或退潮15%红牌/);
+  assert.match(html, /月回撤10%后剩余月份仓位上限折半/);
+  assert.match(html, /距当周单位净值高点回撤达到 5%，暂停常规试错与计划外新开仓/);
+});
