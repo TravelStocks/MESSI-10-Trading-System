@@ -72,7 +72,7 @@
       if (!inline) { group.append(points); root.append(group); }
     });
     if (!scope || root.hasAttribute("data-lesson-source")) {
-      root.append(element("p", `规则口径：本人复盘，${data.version}；经验窗口与待验证假设分开，不构成收益保证。`, "lesson-source"));
+      root.append(element("p", `历史口径：${data.version}。${data.source} 经验窗口与待验证假设分开，不构成收益保证。`, "lesson-source"));
     }
   });
   document.querySelectorAll("[data-crossing-case]").forEach((root) => {

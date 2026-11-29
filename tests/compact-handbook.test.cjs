@@ -50,7 +50,7 @@ test('one comparison table exposes three modes across the six requested dimensio
   assert.match(table,/aria-describedby="mode-comparison-note"/);
   const head=table.match(/<thead>[\s\S]*?<\/thead>/)[0];
   assert.equal((head.match(/scope="col"/g)||[]).length,4);
-  for(const mode of ['第一波主升二连板龙','龙二波与抱团趋势龙','补涨龙三板']) assert.ok(head.includes(mode));
+  for(const mode of ['题材第一波主升二阶段连板龙','龙头二波','抱团龙','补涨三板龙']) assert.ok(head.includes(mode));
   const rows=[...table.matchAll(/<tr data-dimension="([^"]+)">([\s\S]*?)<\/tr>/g)];
   assert.deepEqual(rows.map(r=>r[1]),['weather','stage','entry','position','exit','invalid']);
   assert.deepEqual(rows.map(r=>r[2].match(/scope="row">([^<]+)/)[1]),['适用天时','题材阶段','买点','仓位','卖点','失效条件']);
@@ -64,6 +64,23 @@ test('one comparison table exposes three modes across the six requested dimensio
     assert.ok(links.length>=2);
     assert.ok(links.every(url=>url.startsWith('https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/')));
   }
+});
+
+test('global mode emphasis is 50/30/15/5 and is separate from account allocation', () => {
+  const allocation=html.match(/<div class="mode-allocation"[\s\S]*?<\/dl>[\s\S]*?<\/div>/)?.[0];
+  assert.ok(allocation);
+  const values=[...allocation.matchAll(/class="mode-pct">(\d+)%/g)].map(m=>Number(m[1]));
+  assert.deepEqual(values,[50,30,15,5]);
+  assert.equal(values.reduce((a,b)=>a+b,0),100);
+  assert.match(allocation,/45%/);
+  assert.match(allocation,/最熟/);
+  assert.match(allocation,/第二熟/);
+  assert.match(allocation,/不是实际账户仓位/);
+  assert.doesNotMatch(html,/第一波主升二连板龙|8:2|6:3:1|主模式 · 80%/);
+  const positions=html.match(/data-dimension="position">([\s\S]*?)<\/tr>/)[1];
+  assert.match(positions,/总仓上限可到满仓/);
+  assert.match(positions,/七至八成/);
+  assert.match(positions,/单只通常低于账户五成/);
 });
 
 test('comparison keeps mode-specific triggers without importing historical position limits', () => {
