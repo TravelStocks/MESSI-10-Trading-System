@@ -925,6 +925,39 @@ tbody tr:last-child td {
   color: var(--muted);
 }
 
+.reminder-rules {
+  grid-column: 1 / -1;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-height, 56px) + 66px);
+}
+
+.reminder-rules-body {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.reminder-rules .thumb-trigger img {
+  height: auto;
+  max-height: 224px;
+  object-fit: contain;
+}
+
+.reminder-rules-list {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.reminder-rules-list li + li {
+  margin-top: 4px;
+}
+
 /* 买前四问交互表单（复用 preorder-check.js 约定） */
 .preorder-form {
   margin-top: 12px;
@@ -1224,9 +1257,18 @@ tbody tr:last-child td {
   .study-grid,
   .pillar-grid,
   .reminder-pair,
+  .reminder-rules-body,
   .resource-groups,
   .mobile-toc-nav {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reminder-rules-copy {
+    order: -1;
+  }
+
+  .reminder-rules .thumb-fig {
+    max-width: 144px;
   }
 
   .fact-cell,

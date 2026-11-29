@@ -80,6 +80,28 @@ test('comparison keeps mode-specific triggers without importing historical posit
   assert.doesNotMatch(table,/20%|80\/50|可能唯一|确认唯一/);
 });
 
+test('third benchmark preserves all five personal rules before the pre-order questions', () => {
+  const benchmark=html.match(/<article[^>]*id="benchmark-shibawan"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(benchmark);
+  for(const rule of [
+    '做好预期管理，盘中随机应变',
+    '保持分仓操作，稳心态控回撤',
+    '交易只有买卖，不格局不加仓',
+    '题材和时机比个股本身更重要',
+    '时刻观察赚钱效应亏钱效应'
+  ]) assert.ok(benchmark.includes(rule),rule);
+  assert.match(benchmark,/个人法则/);
+  assert.match(benchmark,/不自动替代/);
+  assert.match(benchmark,/未经独立核验/);
+  assert.match(benchmark,/data-full-src="\.\/assets\/images\/chaogu-shibawan-discipline.jpg"/);
+  const offset=html.indexOf('id="benchmark-shibawan"');
+  assert.ok(offset>html.indexOf('周风险门禁'));
+  assert.ok(offset>html.indexOf('02 / 暴涨基金董事长'));
+  assert.ok(offset<html.indexOf('<form class="preorder-form"'));
+  const image=fs.readFileSync(path.join(root,'assets/images/chaogu-shibawan-discipline.jpg'));
+  assert.equal(require('node:crypto').createHash('sha256').update(image).digest('hex'),'6a96ba9fcc209c94367dda79abb8daF4f37073d25146c9b2d214e150e16d91ea'.toLowerCase());
+});
+
 test('all old document routes preserve query and fragment at the independent site', () => {
   assert.equal(migration.source_commit,'57a1b4160add9f776dd790328ca000ef61e7fac7');
   assert.ok(migration.pages.length>=23);
