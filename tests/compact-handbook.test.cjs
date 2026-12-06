@@ -12,7 +12,7 @@ test('homepage keeps the requested pyramid order with six distinct modules', () 
   const offsets = ids.map(id=>html.indexOf(`id="${id}"`));
   assert.ok(offsets.every((offset,i)=>offset>=0 && (!i || offset>offsets[i-1])));
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
-  assert.ok(html.length < 43000, 'Keep the six core modules and two concise case summaries, not a full archive');
+  assert.ok(html.length < 46000, 'Keep six core modules, two concise cases and the requested weekly execution summary, not a full archive');
   assert.doesNotMatch(html,/life-strategy-inline:start/);
 });
 
