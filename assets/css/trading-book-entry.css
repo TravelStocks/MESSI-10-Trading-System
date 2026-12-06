@@ -1,0 +1,164 @@
+/* 局部作用域：卷首电子书阅读入口与导航直达链接 */
+#trading-book-entry {
+  padding: 20px 0 22px 16px;
+  margin: 0;
+  border-left: 3px solid var(--green);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  letter-spacing: 0;
+}
+
+#trading-book-entry .tbe-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+
+#trading-book-entry h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+#trading-book-entry .tbe-scope {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--green);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+#trading-book-entry .tbe-desc {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  max-width: 72ch;
+  letter-spacing: 0;
+}
+
+#trading-book-entry .tbe-maxims {
+  margin: 0 0 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+#trading-book-entry .tbe-maxims-label {
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+#trading-book-entry .tbe-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+#trading-book-entry .tbe-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--blue);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+
+#trading-book-entry .tbe-link:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+#trading-book-entry .tbe-link-primary {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+#trading-book-entry .tbe-link-primary:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: #ffffff;
+}
+
+/* 桌面左侧导航：卷首直达链接（位于 01 之前，细线分隔） */
+.toc-nav a.toc-book-link {
+  padding: 7px 0 7px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--blue);
+  letter-spacing: 0;
+}
+
+.toc-nav a.toc-book-link:hover {
+  color: var(--green);
+}
+
+.toc-nav a.toc-book-link-last {
+  margin-bottom: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 移动端折叠目录：最前一行两个直达链接 */
+.mobile-toc-nav a.mobile-book-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  border-bottom: 1px solid var(--line-strong);
+  letter-spacing: 0;
+}
+
+.mobile-toc-nav a.mobile-book-link:hover {
+  color: var(--green);
+}
+
+@media (max-width: 768px) {
+  #trading-book-entry {
+    padding: 16px 0 18px 14px;
+  }
+
+  #trading-book-entry h2 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  #trading-book-entry {
+    padding: 14px 0 16px 12px;
+  }
+
+  #trading-book-entry .tbe-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #trading-book-entry .tbe-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
