@@ -12,6 +12,15 @@
   <script defer src="./assets/js/preorder-check.js"></script>
   <script defer src="./assets/js/dashboard.js"></script>
 <script src="./assets/js/legacy-routes.js"></script>
+  <style>
+    .kelai-case-card{margin:16px 0 12px;padding:14px 16px;border:1px solid #c2dfd4;border-left:4px solid #17634f;border-radius:4px;background:#f7fbf9}
+    .kelai-case-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 14px;margin-bottom:8px}
+    .kelai-case-head h3{margin:0;font-size:15.5px;color:#1b2220}
+    .kelai-case-steps{margin:6px 0 8px;padding-left:18px;font-size:13.5px;line-height:1.65;color:#1b2220}
+    .kelai-case-steps li{margin:3px 0}
+    .kelai-case-foot{margin:0;font-size:13px;color:#5c6864}
+    .kelai-case-profit{color:#9e2a38}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至正文</a>
@@ -269,13 +278,27 @@
             <tfoot>
               <tr>
                 <th scope="row">规则与案例</th>
-                <td data-label="主线一 · 主升二阶段连板龙（50%）"><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#leader-essence" target="_blank" rel="noopener">主升规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#division-divergence-entry" target="_blank" rel="noopener">分歧切核心 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#era-leader-rhythm" target="_blank" rel="noopener">时代万恒案例 ↗</a></td>
+                <td data-label="主线一 · 主升二阶段连板龙（50%）"><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#leader-essence" target="_blank" rel="noopener">主升规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#division-divergence-entry" target="_blank" rel="noopener">分歧切核心 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#era-leader-rhythm" target="_blank" rel="noopener">时代万恒案例 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/cases/kelai-mainline-2026-11/" target="_blank" rel="noopener">克来机电标准案例 ↗</a></td>
                 <td data-label="主线二 · 龙头二波30% / 抱团龙15%"><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-5" target="_blank" rel="noopener">二波规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-9-model" target="_blank" rel="noopener">抱团规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/资料库%20-%20抱团趋势龙周期复盘/index.html" target="_blank" rel="noopener">抱团周期案例 ↗</a></td>
                 <td data-label="次要模式 · 补涨三板龙（5%）"><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#strategy-7" target="_blank" rel="noopener">补涨规则 ↗</a><a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/index.html#case-agriculture-2026" target="_blank" rel="noopener">总龙与两轮补涨案例 ↗</a></td>
               </tr>
             </tfoot>
           </table>
         </div>
+
+        <aside class="kelai-case-card" id="kelai-standard-case" aria-labelledby="kelai-standard-case-title">
+          <div class="kelai-case-head">
+            <h3 id="kelai-standard-case-title">主升标准案例 · 克来机电（603960，2026-11-23 至 12-01）</h3>
+            <a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/cases/kelai-mainline-2026-11/" target="_blank" rel="noopener">查看完整标准案例（四步流程 · 336根5m图 · 复盘训练） ↗</a>
+          </div>
+          <ol class="kelai-case-steps">
+            <li><strong>环境确认：</strong>先主线再龙头，11/23–11/25 一字行情已核；主线与阶段为本人回忆，梯队与异动证据待补。</li>
+            <li><strong>分歧建仓：</strong>11/26 09:38:57 买 100 股 @ 20.46 元，看承接与事前预算，不以开板自动触发。</li>
+            <li><strong>回流加仓：</strong>11/27 分 3 笔共加 300 股（前两笔早盘、仅 13:02:48 在午后），逐笔核时段与承接。</li>
+            <li><strong>兑现退出：</strong>11/30 卖 400 股归零（相对前收 +7.15% / +7.06%），非当日 14:45 最高 24.58，避开次日 −9.99%。</li>
+          </ol>
+          <p class="kelai-case-foot">跨周 <b>6 笔</b>闭环净收益 <b class="kelai-case-profit">+1,085.00 元</b>（400 股，勿重复计入单周统计）。复制判断与执行过程，不新增模式，不放宽现行仓位与 5% 周净值回撤风控。</p>
+        </aside>
 
         <p class="muted-note"><strong>共同门禁：</strong>弱天时空仓为主；仅盘前明确定义的冰点转暖强信号可极小仓（≤1–2成）验证，不覆盖更严的<a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/life-strategy/index.html#risk" target="_blank" rel="noopener">五级风控</a>。资料站保留历史版本，旧仓位参数不替代本表现行口径。</p>
         <h3>退出与禁买边界</h3>
@@ -513,6 +536,10 @@
               <li>
                 <a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E8%B5%84%E6%96%99%E5%BA%93%20-%20%E9%BE%99%E5%A4%B4%E5%91%A8%E6%9C%9F%E5%A4%8D%E7%9B%98/index.html" target="_blank" rel="noopener">龙头与抱团周期案例复盘库 ↗</a>
                 <small>四类节奏组合与逐日档案 · 另含<a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/%E8%B5%84%E6%96%99%E5%BA%93%20-%20%E6%8A%B1%E5%9B%A2%E8%B6%8B%E5%8A%BF%E9%BE%99%E5%91%A8%E6%9C%9F%E5%A4%8D%E7%9B%98/index.html" target="_blank" rel="noopener">抱团趋势龙复盘 ↗</a></small>
+              </li>
+              <li>
+                <a href="https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/cases/kelai-mainline-2026-11/" target="_blank" rel="noopener">克来机电：主线行情下的龙头买卖标准案例 ↗</a>
+                <small>2026-11-23 至 12-01（336 根五分钟 K 线 · 跨周 6 笔闭环 +1,085.00 元 · 四步流程与复盘训练）</small>
               </li>
             </ul>
           </div>
