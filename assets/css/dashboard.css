@@ -835,6 +835,10 @@ tbody tr:last-child td {
   margin: 14px 0 18px;
 }
 
+#core-dip-buying {
+  scroll-margin-top: calc(var(--header-height, 56px) + 24px);
+}
+
 .pillar-col {
   border-top: 2px solid var(--green);
   padding-top: 10px;
