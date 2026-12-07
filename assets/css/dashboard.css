@@ -637,7 +637,8 @@ strong {
   outline-offset: 2px;
 }
 
-.study-grid-weekly {
+.study-grid-weekly,
+.study-grid-long-term {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 8px;
 }
@@ -1323,6 +1324,7 @@ tbody tr:last-child td {
   .fact-strip,
   .study-grid,
   .study-grid-weekly,
+  .study-grid-long-term,
   .pillar-grid,
   .reminder-pair,
   .reminder-rules-body,

@@ -9,12 +9,13 @@ const script = fs.readFileSync(path.join(root, 'assets/js/leader-study.js'), 'ut
 const study = html.match(/<section[^>]*id="leader-study"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
 const original = ['philosophy','market','themes','tape','leader','relay','entries','methods','intuition','flow','operators','sizing','self','linkage','risk'];
 const added = ['tape-chips-practice','scenario-2-3-days','market-big-picture','minimal-conditional-plan'];
+const longTerm = ['research-report-reading','trade-statement-deep-review'];
 const values = [...study.matchAll(/<input\b[^>]*type="checkbox"[^>]*value="([^"]+)"/g)].map(match => match[1]);
 const key = 'messi10:leader-faith:study:v1';
 
-test('study checklist preserves 15 foundation items and adds four separately attributed weekly exercises', () => {
-  assert.deepEqual(values, [...original, ...added]);
-  assert.match(study, /已完成 0 \/ 19/);
+test('study checklist preserves 19 existing items and adds two long-term learning tasks', () => {
+  assert.deepEqual(values, [...original, ...added, ...longTerm]);
+  assert.match(study, /已完成 0 \/ 21/);
   assert.match(study, /15\s*项基础/);
   assert.match(study, /4\s*项训练/);
   assert.match(study, /本周重点训练/);
@@ -22,6 +23,11 @@ test('study checklist preserves 15 foundation items and adds four separately att
   assert.ok(study.includes('https://travelstocks.github.io/weekly-monthly-quarterly-yearly-trading-review/2026-11-23_2026-11-27/#style-plan'));
   for (const phrase of ['盘口与筹码','两至三个交易日','大局观','极简条件预案','主导风格','赚钱效应','失效与预算']) assert.ok(study.includes(phrase), phrase);
   assert.doesNotMatch(study, /《龙头信仰》\s*19/);
+  assert.equal(new Set(values).size, 21);
+  assert.deepEqual([...study.matchAll(/class="study-no">(\d+)</g)].map(match => Number(match[1])), Array.from({length: 21}, (_, i) => i + 1));
+  for (const phrase of ['长期学习任务', 'start="20"', '时间允许时', '10–20篇', '中金证券', '国泰君安', '中信证券', '招商证券', '定期复盘自己的交割单', '哪里做对、哪里做错', '挖地三尺', '不只看盈亏']) assert.ok(study.includes(phrase), phrase);
+  assert.doesNotMatch(html, /19项学习清单/);
+  assert.equal((html.match(/data-label="21项学习清单"/g) || []).length, 2);
 });
 
 function mount(raw, unavailable = false) {
@@ -45,24 +51,37 @@ function mount(raw, unavailable = false) {
 
 test('old completed items survive new exercises and a reload', () => {
   const page = mount(JSON.stringify(['philosophy', 'tape', 'risk']));
-  assert.equal(page.output.textContent, '已完成 3 / 19');
+  assert.equal(page.output.textContent, '已完成 3 / 21');
   assert.equal(page.writes(), 0);
   assert.ok(page.boxes.filter(box => added.includes(box.value)).every(box => !box.checked));
   page.boxes.find(box => box.value === added[0]).checked = true;
   page.change();
-  assert.equal(page.output.textContent, '已完成 4 / 19');
+  assert.equal(page.output.textContent, '已完成 4 / 21');
   assert.deepEqual(JSON.parse(page.saved()), ['philosophy','tape','risk',added[0]]);
-  assert.equal(mount(page.saved()).output.textContent, '已完成 4 / 19');
+  assert.equal(mount(page.saved()).output.textContent, '已完成 4 / 21');
   page.boxes.find(box => box.value === 'tape').checked = false;
   page.change();
   assert.deepEqual(JSON.parse(page.saved()), ['philosophy','risk',added[0]]);
 });
 
-test('malformed or unavailable storage does not prevent the 19-item checklist working', () => {
-  for (const raw of ['broken json', '{}', null]) assert.equal(mount(raw).output.textContent, '已完成 0 / 19');
+test('new tasks persist without resetting the previous 19 completed items', () => {
+  const page = mount(JSON.stringify([...original, ...added]));
+  assert.equal(page.output.textContent, '已完成 19 / 21');
+  assert.ok(page.boxes.filter(box => longTerm.includes(box.value)).every(box => !box.checked));
+  for (const box of page.boxes) box.checked = true;
+  page.change();
+  assert.deepEqual(JSON.parse(page.saved()), values);
+  assert.equal(mount(page.saved()).output.textContent, '已完成 21 / 21');
+  page.boxes.find(box => box.value === longTerm[0]).checked = false;
+  page.change();
+  assert.equal(mount(page.saved()).output.textContent, '已完成 20 / 21');
+});
+
+test('malformed or unavailable storage does not prevent the 21-item checklist working', () => {
+  for (const raw of ['broken json', '{}', null]) assert.equal(mount(raw).output.textContent, '已完成 0 / 21');
   const page = mount(null, true);
-  page.boxes[18].checked = true;
+  page.boxes[20].checked = true;
   assert.doesNotThrow(() => page.change());
-  assert.equal(page.output.textContent, '已完成 1 / 19');
+  assert.equal(page.output.textContent, '已完成 1 / 21');
 });
 
