@@ -643,6 +643,10 @@ strong {
   margin-top: 8px;
 }
 
+.study-grid-weekly > .study-item-wide {
+  grid-column: 1 / -1;
+}
+
 /* 03 当前龙头执行体系 */
 .ban-banner {
   margin: 0 0 16px;
