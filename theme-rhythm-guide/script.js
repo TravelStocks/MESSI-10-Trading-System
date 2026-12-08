@@ -94,6 +94,7 @@
   var tierCards = Array.prototype.slice.call(document.querySelectorAll('[data-tier-card]'));
   var svgLegendItems = Array.prototype.slice.call(document.querySelectorAll('#svg1Chart [data-tier-btn]'));
   var svgSeriesGroups = Array.prototype.slice.call(document.querySelectorAll('#svg1Chart [data-tier-group]'));
+  var svgStageLabelGroups = Array.prototype.slice.call(document.querySelectorAll('#svg1Chart [data-stage-labels]'));
   var tierHideCheckbox = document.getElementById('tierHideOthers');
   var svgResetBtn = document.getElementById('svg1ResetBtn');
   var selectedTier = 'all';
@@ -132,6 +133,12 @@
       var shouldHighlight = !isFiltering || (selectedTier === '30d' ? key === '12d' : key === selectedTier);
       group.classList.toggle('is-dimmed', isFiltering && !shouldHighlight && !hideOthers);
       group.classList.toggle('is-hidden', isFiltering && !shouldHighlight && hideOthers);
+    });
+
+    var targetLabelKey = selectedTier === '30d' ? '12d' : selectedTier;
+    svgStageLabelGroups.forEach(function (labelGroup) {
+      var lKey = labelGroup.getAttribute('data-stage-labels');
+      labelGroup.classList.toggle('is-hidden', lKey !== targetLabelKey);
     });
 
     if (svgResetBtn) {
