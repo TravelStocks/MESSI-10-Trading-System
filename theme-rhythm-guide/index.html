@@ -97,40 +97,116 @@
         </header>
         <p class="verdict"><span>导读结论</span>体量决定角色：<strong>5 天及以下只做龙头，7 天及以上才做核心</strong>；强板块效应必须在龙头 4 板及之前体现；大主线容易分歧后超预期强回流，<strong>有强回流就提高题材预期。</strong></p>
 
-        <div class="block">
-          <h3 class="block-title"><small>01-1</small>五级题材体量逐日演进完整对照表</h3>
-          <div class="table-scroll">
-            <table class="data-table table-wide">
-              <caption><strong>五级体量 × 逐日节奏</strong> · 案例与天数为经验观察口径，事中以实际反馈校验</caption>
-              <thead><tr><th scope="col">体量级别</th><th scope="col">启动特征与案例</th><th scope="col">逐日演进</th></tr></thead>
-              <tbody>
-                <tr class="row-grey">
-                  <th scope="row">3 天小题材<small>小题材 · 无回流</small></th>
-                  <td>一日游后快速衰竭，没有回流节点。</td>
-                  <td><ol class="day-steps"><li class="is-peak"><b>D1</b>爆发</li><li><b>D2</b>分化</li><li class="is-risk"><b>D3</b>大分歧</li><li class="is-end"><b>D4</b>无回流结束</li></ol></td>
-                </tr>
-                <tr class="row-amber">
-                  <th scope="row">5 天中题材<small>小主线预期</small></th>
-                  <td><strong>案例：闽发铝业。</strong>存在身位个股先启动，启动当日强度排名在前四之外。</td>
-                  <td><ol class="day-steps"><li><b>D1</b>弱启动或中启动（存在身位个股先启动，强度排名前四之外）</li><li class="is-peak"><b>D2</b>爆发（当天前二强板块）</li><li><b>D3</b>分化或中分歧（身位个股转为龙头）</li><li class="is-risk"><b>D4</b>中分歧（龙头放量）</li><li><b>D5</b>中分歧延续接回流（龙头穿过 5 板高度）</li><li class="is-end"><b>D6</b>大分歧（龙头爆量断板，题材基本结束）</li></ol></td>
-                </tr>
-                <tr class="row-blue">
-                  <th scope="row">7–8 天中大题材<small>中大主线</small></th>
-                  <td>启动强度不算太高、<strong>涨停家数 &lt;30</strong>、共振大盘不明显。<strong>案例：传智教育、立新能源、百花医药。</strong></td>
-                  <td><ol class="day-steps"><li><b>D1</b>强启动（存在身位个股先启动，强度排名前两名）</li><li class="is-peak"><b>D2</b>爆发续强（弱续强或强更强）</li><li><b>D3</b>分化</li><li><b>D4</b>分歧（容易接回流）</li><li class="is-risk"><b>D5</b>第一次大分歧（龙头第一次开板放量后回封）</li><li><b>D6</b>分歧延续（容易接回流）</li><li><b>D7</b>分歧</li><li class="is-end"><b>D8</b>再分歧延续结束</li></ol></td>
-                </tr>
-                <tr class="row-green">
-                  <th scope="row">12 天大题材<small>大主线 / 二波大题材</small></th>
-                  <td>启动强度极高、<strong>涨停家数 &gt;30</strong>、共振大盘明显。<strong>案例：2026.10.16–10.30 机器人大主线，龙头大业股份、襄阳轴承，存在二周期。</strong></td>
-                  <td><ol class="day-steps"><li><b>D1–D7</b>演进同上（7–8 天口径）</li><li><b>D8</b>分歧延续（容易接回流；龙头高位绕异动，低位核心轮流发力顶板块题材强度，后排低位启动补涨）</li><li class="is-peak"><b>D9 或 D10</b>强回流（龙头大涨，核心普遍大红盘，低位首板爆发；<strong>大主线容易分歧后超预期强回流，有强回流就提高题材预期</strong>）</li><li><b>D11</b>分化或分歧</li><li><b>D12</b>分歧延续接回流</li><li class="is-end"><b>D13 或 D14</b>大分歧终于结束</li></ol></td>
-                </tr>
-                <tr class="row-red">
-                  <th scope="row">30 天三波超大题材<small>总手册超大周期</small></th>
-                  <td>至少具备看向 <strong>12 个交易日</strong>的预期。<strong>案例：农业 28 日多轮补涨周期、航天发展五轮补涨周期。</strong></td>
-                  <td>事先依消息叙事感性预判；<strong>事中必须通过两次分化分歧仍回流加以客观确认</strong>，才按超大周期看待。详见 <a href="#ch08-cases">第 08 章 · 农业 28 日案例</a>。</td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="block" id="tierTimelineBlock">
+          <h3 class="block-title"><small>01-1</small>五级题材体量逐日演进时间线<span class="tag">点击体量联动下方曲线图</span></h3>
+
+          <div class="tier-toolbar" aria-label="题材体量筛选与联动控制">
+            <div class="tier-pills" role="group" aria-label="选择聚焦的题材体量">
+              <button type="button" class="tier-pill is-active" data-tier-select="all" aria-pressed="true">全部五级对比</button>
+              <button type="button" class="tier-pill tone-grey" data-tier-select="3d" aria-pressed="false">3 天小题材</button>
+              <button type="button" class="tier-pill tone-amber" data-tier-select="5d" aria-pressed="false">5 天中题材 · 闽发铝业</button>
+              <button type="button" class="tier-pill tone-blue" data-tier-select="7d" aria-pressed="false">7–8 天中大主线 · 传智/立新/百花</button>
+              <button type="button" class="tier-pill tone-green" data-tier-select="12d" aria-pressed="false">12 天大主线 · 大业/襄阳</button>
+              <button type="button" class="tier-pill tone-red" data-tier-select="30d" aria-pressed="false">30 天超大题材 · 农业/航天</button>
+            </div>
+            <label class="tier-hide-toggle">
+              <input type="checkbox" id="tierHideOthers" />
+              <span>聚焦时完全隐藏其余项</span>
+            </label>
+          </div>
+
+          <div class="tier-grid" id="tierGrid">
+            <!-- 3 天小题材 -->
+            <article class="tier-card tone-grey" data-tier-card="3d">
+              <header class="tier-card-head">
+                <div class="tier-head-top">
+                  <h4>3 天小题材</h4>
+                  <span class="tag tag-grey">只做龙头 · 无回流</span>
+                </div>
+                <p class="tier-meta">一日游后快速衰竭，没有回流节点。</p>
+              </header>
+              <ol class="v-timeline">
+                <li class="tl-node is-peak"><span class="tl-day">D1</span><div class="tl-body"><strong>爆发</strong></div></li>
+                <li class="tl-node"><span class="tl-day">D2</span><div class="tl-body">分化</div></li>
+                <li class="tl-node is-risk"><span class="tl-day">D3</span><div class="tl-body"><strong>大分歧</strong></div></li>
+                <li class="tl-node is-end"><span class="tl-day">D4</span><div class="tl-body"><strong>无回流结束</strong></div></li>
+              </ol>
+            </article>
+
+            <!-- 5 天中题材 -->
+            <article class="tier-card tone-amber" data-tier-card="5d">
+              <header class="tier-card-head">
+                <div class="tier-head-top">
+                  <h4>5 天中题材</h4>
+                  <span class="tag tag-amber">小主线预期 · 只做龙头</span>
+                </div>
+                <p class="tier-meta"><strong>案例：闽发铝业。</strong>存在身位个股先启动，启动当日强度排名在前四之外。</p>
+              </header>
+              <ol class="v-timeline">
+                <li class="tl-node"><span class="tl-day">D1</span><div class="tl-body">弱启动或中启动（存在身位个股先启动，强度排名前四之外）</div></li>
+                <li class="tl-node is-peak"><span class="tl-day">D2</span><div class="tl-body"><strong>爆发</strong>（当天前二强板块）</div></li>
+                <li class="tl-node"><span class="tl-day">D3</span><div class="tl-body">分化或中分歧（身位个股转为龙头）</div></li>
+                <li class="tl-node is-risk"><span class="tl-day">D4</span><div class="tl-body"><strong>中分歧</strong>（龙头放量）</div></li>
+                <li class="tl-node is-peak"><span class="tl-day">D5</span><div class="tl-body"><strong>中分歧延续接回流</strong>（龙头穿过 5 板高度）</div></li>
+                <li class="tl-node is-end"><span class="tl-day">D6</span><div class="tl-body"><strong>大分歧</strong>（龙头爆量断板，题材基本结束）</div></li>
+              </ol>
+            </article>
+
+            <!-- 7–8 天中大题材 -->
+            <article class="tier-card tone-blue" data-tier-card="7d">
+              <header class="tier-card-head">
+                <div class="tier-head-top">
+                  <h4>7–8 天中大题材</h4>
+                  <span class="tag tag-blue">中大主线 · 可做核心</span>
+                </div>
+                <p class="tier-meta">启动强度不算太高、<strong>涨停家数 &lt;30</strong>、共振大盘不明显。<strong>案例：传智教育、立新能源、百花医药。</strong></p>
+              </header>
+              <ol class="v-timeline">
+                <li class="tl-node"><span class="tl-day">D1</span><div class="tl-body">强启动（存在身位个股先启动，强度排名前两名）</div></li>
+                <li class="tl-node is-peak"><span class="tl-day">D2</span><div class="tl-body"><strong>爆发续强</strong>（弱续强或强更强）</div></li>
+                <li class="tl-node"><span class="tl-day">D3</span><div class="tl-body">分化</div></li>
+                <li class="tl-node"><span class="tl-day">D4</span><div class="tl-body">分歧（容易接回流）</div></li>
+                <li class="tl-node is-risk"><span class="tl-day">D5</span><div class="tl-body"><strong>第一次大分歧</strong>（龙头第一次开板放量后回封）</div></li>
+                <li class="tl-node"><span class="tl-day">D6</span><div class="tl-body">分歧延续（容易接回流）</div></li>
+                <li class="tl-node"><span class="tl-day">D7</span><div class="tl-body">分歧</div></li>
+                <li class="tl-node is-end"><span class="tl-day">D8</span><div class="tl-body"><strong>再分歧延续结束</strong></div></li>
+              </ol>
+            </article>
+
+            <!-- 12 天大题材 -->
+            <article class="tier-card tone-green" data-tier-card="12d">
+              <header class="tier-card-head">
+                <div class="tier-head-top">
+                  <h4>12 天大题材</h4>
+                  <span class="tag">大主线 / 二波大题材 · 核心共振</span>
+                </div>
+                <p class="tier-meta">启动强度极高、<strong>涨停家数 &gt;30</strong>、共振大盘明显。<strong>案例：2026.10.16–10.30 机器人大主线，龙头大业股份、襄阳轴承，存在二周期。</strong></p>
+              </header>
+              <ol class="v-timeline">
+                <li class="tl-node"><span class="tl-day">D1–D7</span><div class="tl-body">演进同上（7–8 天口径）</div></li>
+                <li class="tl-node is-risk"><span class="tl-day">D8</span><div class="tl-body"><strong>分歧延续</strong>（容易接回流；龙头高位绕异动，低位核心轮流发力顶板块题材强度，后排低位启动补涨）</div></li>
+                <li class="tl-node is-peak"><span class="tl-day">D9 / D10</span><div class="tl-body"><strong>强回流</strong>（龙头大涨，核心普遍大红盘，低位首板爆发；<strong>大主线容易分歧后超预期强回流，有强回流就提高题材预期</strong>）</div></li>
+                <li class="tl-node"><span class="tl-day">D11</span><div class="tl-body">分化或分歧</div></li>
+                <li class="tl-node"><span class="tl-day">D12</span><div class="tl-body">分歧延续接回流</div></li>
+                <li class="tl-node is-end"><span class="tl-day">D13 / D14</span><div class="tl-body"><strong>大分歧终于结束</strong></div></li>
+              </ol>
+            </article>
+
+            <!-- 30 天三波超大题材 -->
+            <article class="tier-card tone-red span-2" data-tier-card="30d">
+              <header class="tier-card-head">
+                <div class="tier-head-top">
+                  <h4>30 天三波超大题材</h4>
+                  <span class="tag tag-red">总手册超大周期 · 多轮老带新</span>
+                </div>
+                <p class="tier-meta">至少具备看向 <strong>12 个交易日</strong>的预期。<strong>案例：农业 28 日多轮补涨周期、航天发展五轮补涨周期。</strong></p>
+              </header>
+              <ol class="v-timeline">
+                <li class="tl-node"><span class="tl-day">事前</span><div class="tl-body">事先依消息叙事感性预判超大主线体量。</div></li>
+                <li class="tl-node is-peak"><span class="tl-day">事中确认</span><div class="tl-body"><strong>事中必须通过两次分化分歧仍回流加以客观确认</strong>，才按超大周期看待；围绕「总龙趋势 + 多轮补涨」共振参与。</div></li>
+                <li class="tl-node is-end"><span class="tl-day">边界</span><div class="tl-body">板块效应彻底结束、仅剩总龙独自穿越时停止参与。详见 <a href="#ch08-cases">第 08 章 · 农业 28 日案例</a>。</div></li>
+              </ol>
+            </article>
           </div>
         </div>
 
@@ -173,22 +249,40 @@
           </div>
         </div>
 
-        <figure class="svg-figure" aria-labelledby="svg1-cap">
+        <figure class="svg-figure svg1-figure" id="svg1Figure" aria-labelledby="svg1-cap">
+          <div class="svg-interact-bar">
+            <span class="svg-interact-hint">点击图例或上方体量按钮可单独高亮某条周期曲线（再次点击恢复全部）</span>
+            <button type="button" class="btn svg-reset-btn" id="svg1ResetBtn" hidden>恢复全部曲线</button>
+          </div>
           <p class="svg-scroll-tip">← 左右滑动查看完整图谱 →</p>
           <div class="svg-wrap">
-            <svg viewBox="0 0 960 420" role="img" aria-labelledby="svg1-title svg1-desc" xmlns="http://www.w3.org/2000/svg">
+            <svg class="svg1-interactive" id="svg1Chart" viewBox="0 0 960 420" role="img" aria-labelledby="svg1-title svg1-desc" xmlns="http://www.w3.org/2000/svg">
               <title id="svg1-title">五级题材体量生命周期节奏图谱</title>
               <desc id="svg1-desc">四条折线对比 3 天小题材、5 天中题材（闽发铝业）、7–8 天中大主线（传智、立新、百花）与 12 天大主线（大业、襄阳，存在二周期）从 D1 到 D14 的强弱演化，并标注启动、高潮、分化、第一次大分歧、回流、高位绕异动补涨、强回流与结束节点。</desc>
               <g font-size="12">
-                <!-- 图例 -->
-                <line x1="60" y1="24" x2="84" y2="24" stroke="#8a958d" stroke-width="2.5"/><text x="90" y="28" fill="#5e6b63">3天小题材</text>
-                <line x1="190" y1="24" x2="214" y2="24" stroke="#8a5a18" stroke-width="2.5"/><text x="220" y="28" fill="#8a5a18">5天中题材 · 闽发铝业</text>
-                <line x1="380" y1="24" x2="404" y2="24" stroke="#24547a" stroke-width="2.5"/><text x="410" y="28" fill="#24547a">7–8天中大主线 · 传智/立新/百花</text>
-                <line x1="640" y1="24" x2="664" y2="24" stroke="#22644b" stroke-width="4"/><text x="670" y="28" fill="#22644b" font-weight="700">12天大主线 · 大业/襄阳（二周期）</text>
+                <!-- 可交互图例 -->
+                <g class="svg-legend-item" data-tier-btn="3d" role="button" tabindex="0" aria-pressed="false">
+                  <rect x="52" y="10" width="112" height="28" rx="14" fill="transparent"/>
+                  <line x1="62" y1="24" x2="86" y2="24" stroke="#8a958d" stroke-width="2.5"/><text x="92" y="28" fill="#5e6b63">3天小题材</text>
+                </g>
+                <g class="svg-legend-item" data-tier-btn="5d" role="button" tabindex="0" aria-pressed="false">
+                  <rect x="180" y="10" width="180" height="28" rx="14" fill="transparent"/>
+                  <line x1="190" y1="24" x2="214" y2="24" stroke="#8a5a18" stroke-width="2.5"/><text x="220" y="28" fill="#8a5a18">5天中题材 · 闽发铝业</text>
+                </g>
+                <g class="svg-legend-item" data-tier-btn="7d" role="button" tabindex="0" aria-pressed="false">
+                  <rect x="370" y="10" width="250" height="28" rx="14" fill="transparent"/>
+                  <line x1="380" y1="24" x2="404" y2="24" stroke="#24547a" stroke-width="2.5"/><text x="410" y="28" fill="#24547a">7–8天中大主线 · 传智/立新/百花</text>
+                </g>
+                <g class="svg-legend-item" data-tier-btn="12d" role="button" tabindex="0" aria-pressed="false">
+                  <rect x="630" y="10" width="276" height="28" rx="14" fill="transparent"/>
+                  <line x1="640" y1="24" x2="664" y2="24" stroke="#22644b" stroke-width="4"/><text x="670" y="28" fill="#22644b" font-weight="700">12天大主线 · 大业/襄阳（二周期）</text>
+                </g>
               </g>
               <!-- 二周期底色 -->
-              <rect x="490" y="96" width="180" height="284" fill="#edf3ee"/>
-              <text x="580" y="372" text-anchor="middle" font-size="11" fill="#22644b">二周期：强回流 → 提高题材预期</text>
+              <g class="svg-series" data-tier-group="12d">
+                <rect x="490" y="96" width="180" height="284" fill="#edf3ee"/>
+                <text x="580" y="372" text-anchor="middle" font-size="11" fill="#22644b">二周期：强回流 → 提高题材预期</text>
+              </g>
               <!-- 网格 -->
               <g stroke="#e0e5df" stroke-width="1">
                 <line x1="90" y1="100" x2="900" y2="100" stroke-dasharray="3 4"/>
@@ -205,50 +299,57 @@
                 <text x="100" y="402">D1</text><text x="160" y="402">D2</text><text x="220" y="402">D3</text><text x="280" y="402">D4</text><text x="340" y="402">D5</text><text x="400" y="402">D6</text><text x="460" y="402">D7</text><text x="520" y="402">D8</text><text x="580" y="402">D9</text><text x="640" y="402">D10</text><text x="700" y="402">D11</text><text x="760" y="402">D12</text><text x="820" y="402">D13</text><text x="880" y="402">D14</text>
               </g>
               <!-- 12 天节点标注引线 -->
-              <g stroke="#22644b" stroke-width="1" stroke-dasharray="2 3" opacity=".55">
-                <line x1="100" y1="68" x2="100" y2="134"/>
-                <line x1="160" y1="86" x2="160" y2="94"/>
-                <line x1="220" y1="68" x2="220" y2="162"/>
-                <line x1="340" y1="68" x2="340" y2="232"/>
-                <line x1="400" y1="86" x2="400" y2="190"/>
-                <line x1="520" y1="68" x2="520" y2="204"/>
-                <line x1="580" y1="86" x2="580" y2="120"/>
-                <line x1="700" y1="68" x2="700" y2="204"/>
-                <line x1="760" y1="86" x2="760" y2="190"/>
-                <line x1="820" y1="68" x2="820" y2="274"/>
-                <line x1="880" y1="86" x2="880" y2="330"/>
+              <g class="svg-series" data-tier-group="12d">
+                <g stroke="#22644b" stroke-width="1" stroke-dasharray="2 3" opacity=".55">
+                  <line x1="100" y1="68" x2="100" y2="134"/>
+                  <line x1="160" y1="86" x2="160" y2="94"/>
+                  <line x1="220" y1="68" x2="220" y2="162"/>
+                  <line x1="340" y1="68" x2="340" y2="232"/>
+                  <line x1="400" y1="86" x2="400" y2="190"/>
+                  <line x1="520" y1="68" x2="520" y2="204"/>
+                  <line x1="580" y1="86" x2="580" y2="120"/>
+                  <line x1="700" y1="68" x2="700" y2="204"/>
+                  <line x1="760" y1="86" x2="760" y2="190"/>
+                  <line x1="820" y1="68" x2="820" y2="274"/>
+                  <line x1="880" y1="86" x2="880" y2="330"/>
+                </g>
+                <g font-size="12" font-weight="700" fill="#22644b" text-anchor="middle">
+                  <text x="100" y="62">启动</text>
+                  <text x="160" y="80">高潮</text>
+                  <text x="220" y="62">分化</text>
+                  <text x="340" y="62" fill="#a8322d">第一次大分歧</text>
+                  <text x="400" y="80">回流</text>
+                  <text x="520" y="62" fill="#8a5a18">高位绕异动补涨</text>
+                  <text x="580" y="80">强回流</text>
+                  <text x="700" y="62">分化或分歧</text>
+                  <text x="760" y="80">分歧接回流</text>
+                  <text x="820" y="62" fill="#a8322d">大分歧</text>
+                  <text x="880" y="80" fill="#a8322d">结束</text>
+                </g>
               </g>
-              <g font-size="12" font-weight="700" fill="#22644b" text-anchor="middle">
-                <text x="100" y="62">启动</text>
-                <text x="160" y="80">高潮</text>
-                <text x="220" y="62">分化</text>
-                <text x="340" y="62" fill="#a8322d">第一次大分歧</text>
-                <text x="400" y="80">回流</text>
-                <text x="520" y="62" fill="#8a5a18">高位绕异动补涨</text>
-                <text x="580" y="80">强回流</text>
-                <text x="700" y="62">分化或分歧</text>
-                <text x="760" y="80">分歧接回流</text>
-                <text x="820" y="62" fill="#a8322d">大分歧</text>
-                <text x="880" y="80" fill="#a8322d">结束</text>
+              <!-- 3 天小题材曲线 -->
+              <g class="svg-series" data-tier-group="3d">
+                <polyline points="100,128 160,212 220,296 280,352" fill="none" stroke="#8a958d" stroke-width="2.5" stroke-linejoin="round"/>
+                <g fill="#fff" stroke="#8a958d" stroke-width="2"><circle cx="100" cy="128" r="4"/><circle cx="160" cy="212" r="4"/><circle cx="220" cy="296" r="4"/><circle cx="280" cy="352" r="4"/></g>
+                <text x="280" y="372" font-size="11.5" font-weight="600" text-anchor="middle" fill="#6b766e">3天 · D4 结束</text>
               </g>
-              <!-- 折线 -->
-              <polyline points="100,128 160,212 220,296 280,352" fill="none" stroke="#8a958d" stroke-width="2.5" stroke-linejoin="round"/>
-              <polyline points="100,268 160,128 220,198 280,240 340,198 400,324" fill="none" stroke="#8a5a18" stroke-width="2.5" stroke-linejoin="round"/>
-              <polyline points="100,156 160,114 220,184 280,226 340,254 400,212 460,254 520,324" fill="none" stroke="#24547a" stroke-width="2.5" stroke-linejoin="round"/>
-              <polyline points="100,142 160,100 220,170 280,212 340,240 400,198 460,240 520,212 580,128 640,142 700,212 760,198 820,282 880,338" fill="none" stroke="#22644b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-              <!-- 节点 -->
-              <g fill="#fff" stroke-width="2">
-                <g stroke="#8a958d"><circle cx="100" cy="128" r="4"/><circle cx="160" cy="212" r="4"/><circle cx="220" cy="296" r="4"/><circle cx="280" cy="352" r="4"/></g>
-                <g stroke="#8a5a18"><circle cx="100" cy="268" r="4"/><circle cx="160" cy="128" r="4"/><circle cx="220" cy="198" r="4"/><circle cx="280" cy="240" r="4"/><circle cx="340" cy="198" r="4"/><circle cx="400" cy="324" r="4"/></g>
-                <g stroke="#24547a"><circle cx="100" cy="156" r="4"/><circle cx="160" cy="114" r="4"/><circle cx="220" cy="184" r="4"/><circle cx="280" cy="226" r="4"/><circle cx="340" cy="254" r="4"/><circle cx="400" cy="212" r="4"/><circle cx="460" cy="254" r="4"/><circle cx="520" cy="324" r="4"/></g>
-                <g stroke="#22644b"><circle cx="100" cy="142" r="5"/><circle cx="160" cy="100" r="5"/><circle cx="220" cy="170" r="5"/><circle cx="280" cy="212" r="5"/><circle cx="340" cy="240" r="5"/><circle cx="400" cy="198" r="5"/><circle cx="460" cy="240" r="5"/><circle cx="520" cy="212" r="5"/><circle cx="580" cy="128" r="5"/><circle cx="640" cy="142" r="5"/><circle cx="700" cy="212" r="5"/><circle cx="760" cy="198" r="5"/><circle cx="820" cy="282" r="5"/><circle cx="880" cy="338" r="5"/></g>
+              <!-- 5 天中题材曲线 -->
+              <g class="svg-series" data-tier-group="5d">
+                <polyline points="100,268 160,128 220,198 280,240 340,198 400,324" fill="none" stroke="#8a5a18" stroke-width="2.5" stroke-linejoin="round"/>
+                <g fill="#fff" stroke="#8a5a18" stroke-width="2"><circle cx="100" cy="268" r="4"/><circle cx="160" cy="128" r="4"/><circle cx="220" cy="198" r="4"/><circle cx="280" cy="240" r="4"/><circle cx="340" cy="198" r="4"/><circle cx="400" cy="324" r="4"/></g>
+                <text x="400" y="346" font-size="11.5" font-weight="600" text-anchor="middle" fill="#8a5a18">5天 · D6 结束</text>
               </g>
-              <!-- 终点标注 -->
-              <g font-size="11.5" font-weight="600" text-anchor="middle">
-                <text x="280" y="372" fill="#6b766e">3天 · D4 结束</text>
-                <text x="400" y="346" fill="#8a5a18">5天 · D6 结束</text>
-                <text x="520" y="346" fill="#24547a">7–8天 · D8 结束</text>
-                <text x="880" y="358" text-anchor="end" fill="#22644b">12天 · D13–14 结束</text>
+              <!-- 7–8 天中大主线曲线 -->
+              <g class="svg-series" data-tier-group="7d">
+                <polyline points="100,156 160,114 220,184 280,226 340,254 400,212 460,254 520,324" fill="none" stroke="#24547a" stroke-width="2.5" stroke-linejoin="round"/>
+                <g fill="#fff" stroke="#24547a" stroke-width="2"><circle cx="100" cy="156" r="4"/><circle cx="160" cy="114" r="4"/><circle cx="220" cy="184" r="4"/><circle cx="280" cy="226" r="4"/><circle cx="340" cy="254" r="4"/><circle cx="400" cy="212" r="4"/><circle cx="460" cy="254" r="4"/><circle cx="520" cy="324" r="4"/></g>
+                <text x="520" y="346" font-size="11.5" font-weight="600" text-anchor="middle" fill="#24547a">7–8天 · D8 结束</text>
+              </g>
+              <!-- 12 天大主线曲线 -->
+              <g class="svg-series" data-tier-group="12d">
+                <polyline points="100,142 160,100 220,170 280,212 340,240 400,198 460,240 520,212 580,128 640,142 700,212 760,198 820,282 880,338" fill="none" stroke="#22644b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+                <g fill="#fff" stroke="#22644b" stroke-width="2"><circle cx="100" cy="142" r="5"/><circle cx="160" cy="100" r="5"/><circle cx="220" cy="170" r="5"/><circle cx="280" cy="212" r="5"/><circle cx="340" cy="240" r="5"/><circle cx="400" cy="198" r="5"/><circle cx="460" cy="240" r="5"/><circle cx="520" cy="212" r="5"/><circle cx="580" cy="128" r="5"/><circle cx="640" cy="142" r="5"/><circle cx="700" cy="212" r="5"/><circle cx="760" cy="198" r="5"/><circle cx="820" cy="282" r="5"/><circle cx="880" cy="338" r="5"/></g>
+                <text x="880" y="358" font-size="11.5" font-weight="600" text-anchor="end" fill="#22644b">12天 · D13–14 结束</text>
               </g>
             </svg>
           </div>

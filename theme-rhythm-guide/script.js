@@ -1,8 +1,9 @@
 /* 题材运行节奏底层规律总专题 · 原生交互脚本（无外部依赖）
  * 1. 阅读进度条 + 目录 ScrollSpy + 回到顶部 + 移动端目录自动收起
- * 2. 高清原图灯箱（覆盖全部 9 张体系与手册原图，支持 ESC / 遮罩 / 按钮关闭）
- * 3. 第 08 章全景实战案例库 Tabs + 键盘导航 + 一键展开全部案例对照
- * 4. 第 09 章盘中节奏实战诊断器（四维实时推演 + 快捷实盘场景代入）
+ * 2. 第 01 章五级题材体量时间线 & SVG 1 可选曲线联动
+ * 3. 高清原图灯箱（覆盖全部 9 张体系与手册原图，支持 ESC / 遮罩 / 按钮关闭）
+ * 4. 第 08 章全景实战案例库 Tabs + 键盘导航 + 一键展开全部案例对照
+ * 5. 第 09 章盘中节奏实战诊断器（四维实时推演 + 快捷实盘场景代入）
  */
 (function () {
   'use strict';
@@ -85,6 +86,104 @@
       }
     });
   }
+
+  /* =========================================================
+   * 1.5 第 01 章五级题材体量时间线 & SVG 1 曲线联动
+   * ========================================================= */
+  var tierPills = Array.prototype.slice.call(document.querySelectorAll('[data-tier-select]'));
+  var tierCards = Array.prototype.slice.call(document.querySelectorAll('[data-tier-card]'));
+  var svgLegendItems = Array.prototype.slice.call(document.querySelectorAll('#svg1Chart [data-tier-btn]'));
+  var svgSeriesGroups = Array.prototype.slice.call(document.querySelectorAll('#svg1Chart [data-tier-group]'));
+  var tierHideCheckbox = document.getElementById('tierHideOthers');
+  var svgResetBtn = document.getElementById('svg1ResetBtn');
+  var selectedTier = 'all';
+
+  function applyTierSelection() {
+    var hideOthers = !!(tierHideCheckbox && tierHideCheckbox.checked);
+    var isFiltering = selectedTier !== 'all';
+
+    tierPills.forEach(function (pill) {
+      var val = pill.getAttribute('data-tier-select');
+      var active = val === selectedTier;
+      pill.classList.toggle('is-active', active);
+      pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    tierCards.forEach(function (card) {
+      var key = card.getAttribute('data-tier-card');
+      var match = key === selectedTier;
+      card.classList.toggle('is-selected', isFiltering && match);
+      card.classList.toggle('is-dimmed', isFiltering && !match && !hideOthers);
+      card.classList.toggle('is-hidden', isFiltering && !match && hideOthers);
+      card.classList.toggle('is-solo', isFiltering && match && hideOthers);
+    });
+
+    svgLegendItems.forEach(function (item) {
+      var key = item.getAttribute('data-tier-btn');
+      var active = isFiltering && key === selectedTier;
+      var dim = isFiltering && selectedTier !== '30d' && key !== selectedTier;
+      item.classList.toggle('is-active', active);
+      item.classList.toggle('is-dimmed', dim);
+      item.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    svgSeriesGroups.forEach(function (group) {
+      var key = group.getAttribute('data-tier-group');
+      var shouldHighlight = !isFiltering || (selectedTier === '30d' ? key === '12d' : key === selectedTier);
+      group.classList.toggle('is-dimmed', isFiltering && !shouldHighlight && !hideOthers);
+      group.classList.toggle('is-hidden', isFiltering && !shouldHighlight && hideOthers);
+    });
+
+    if (svgResetBtn) {
+      svgResetBtn.hidden = !isFiltering;
+    }
+  }
+
+  function toggleTier(key) {
+    if (key === 'all') {
+      selectedTier = 'all';
+    } else {
+      selectedTier = selectedTier === key ? 'all' : key;
+    }
+    applyTierSelection();
+  }
+
+  tierPills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      toggleTier(pill.getAttribute('data-tier-select'));
+    });
+  });
+
+  svgLegendItems.forEach(function (item) {
+    item.addEventListener('click', function () {
+      toggleTier(item.getAttribute('data-tier-btn'));
+    });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleTier(item.getAttribute('data-tier-btn'));
+      }
+    });
+  });
+
+  tierCards.forEach(function (card) {
+    var head = card.querySelector('.tier-card-head');
+    if (head) {
+      head.addEventListener('click', function () {
+        toggleTier(card.getAttribute('data-tier-card'));
+      });
+    }
+  });
+
+  if (tierHideCheckbox) {
+    tierHideCheckbox.addEventListener('change', applyTierSelection);
+  }
+  if (svgResetBtn) {
+    svgResetBtn.addEventListener('click', function () {
+      toggleTier('all');
+    });
+  }
+  applyTierSelection();
 
   /* =========================================================
    * 2. 高清原图灯箱（全部 9 张原图）

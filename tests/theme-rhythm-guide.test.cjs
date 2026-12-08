@@ -28,7 +28,11 @@ test('theme-rhythm-guide core files and all 9 images exist', () => {
     assert.ok(existsSync(join(root, rel)), `Missing required asset: ${rel}`);
   }
   assert.ok(guideCss.includes('.lightbox'), 'style.css missing lightbox styles');
+  assert.ok(guideCss.includes('.v-timeline'), 'style.css missing vertical timeline styles');
   assert.ok(guideJs.includes('diagnoser') || guideJs.includes('diag'), 'script.js missing interactive diagnoser');
+  assert.ok(guideJs.includes('applyTierSelection'), 'script.js missing SVG/timeline tier linkage');
+  assert.equal((guideHtml.match(/data-tier-card="/g) || []).length, 5, 'Expected 5 tier timeline cards');
+  assert.ok(guideHtml.includes('id="tierHideOthers"') && guideHtml.includes('data-tier-group="12d"'));
 });
 
 test('theme-rhythm-guide has unique IDs, valid internal/cross-page anchors, and 3 inline SVGs', () => {
