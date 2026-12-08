@@ -8,10 +8,11 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const worldview = html.slice(html.indexOf('<section class="section-block" id="worldview"'), html.indexOf('<section class="section-block" id="preorder-check"'));
 const text = worldview.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
 
-test('weather restores all four original checks without collapsed content', () => {
+test('weather restores all six checks without collapsed content', () => {
   for (const expected of [
     '监管压力与连板高度限制', '赚钱效应最重要，兼看亏钱效应',
     '情绪周期次重要，兼看短线炒作情绪', '市场主导风格',
+    '政策导向', '周期轮动',
     '先定风险预算，再谈题材与标的。',
     '大盘指数处于什么波段？上升、下降，还是震荡企稳？',
     '尊重实际晋级和高标负反馈，不能因单票选对就忽略高度压力。',
@@ -20,6 +21,8 @@ test('weather restores all four original checks without collapsed content', () =
     '情绪阶段不能替代实际赚钱效应。',
     '中高位负反馈严重且没有溢价时，暂停该模式，只使用已经掌握的匹配方法。',
     '不拿龙头身份对抗下跌波段',
+    '不把政策预期直接等同于开仓理由。',
+    '缺少持续主线时主动降频轻仓，不盲目追高接棒。',
   ]) assert.ok(text.includes(expected), expected);
   assert.doesNotMatch(worldview, /<details\b|\shidden(?:\s|=|>)/);
   assert.match(worldview, /class="[^"]*(?:red-emphasis|index-wave-check)[^"]*"/);
