@@ -840,6 +840,11 @@ tbody tr:last-child td {
   margin: 14px 0 18px;
 }
 
+/* Let native scroll anchoring follow the charts as they load above this section. */
+html:has(#core-dip-buying:target) {
+  scroll-behavior: auto;
+}
+
 #core-dip-buying {
   scroll-margin-top: calc(var(--header-height, 56px) + 66px);
 }
