@@ -16,12 +16,26 @@
     '光伏题材与闽发铝业逐日对照：五板回封未成交，六板竞价买入，七板上午分批卖清，断板日另笔试错。',
     '上排看光伏，下排看闽发。板数下方是当日成交额（亿元）；红框标记操作日，蓝点是收盘价，不是成交价。光伏未单列不等于零涨停。');
 
+  const largeSignal = '龙头更容易<b>连续两天</b>封一字板，有时更久。';
+  const smallSignal = '龙头通常只有<b>一天</b>一字加速，连续一字一般<b>不超过两天</b>。';
+  const place = document.getElementById('wv-place');
   const phases = document.querySelector('#mainline-rhythm > ol');
+  place?.querySelector('.wv-lead')?.insertAdjacentHTML('afterend', `
+    <div id="wv-strength" aria-labelledby="wv-strength-title">
+      <h4 id="wv-strength-title">题材强度与持续性的信号判断</h4>
+      <dl>
+        <div><dt>大主线</dt><dd>${largeSignal}</dd></div>
+        <div><dt>中小主线</dt><dd>${smallSignal}</dd></div>
+      </dl>
+      <p><strong>连续两天一字，先复核主线级别。</strong>两类主线都可能出现这个信号。分歧后，看龙头能否带动前排回流、中位能否晋级、低位有无新助攻。只有龙头强，不代表题材能持续。</p>
+      <p class="wv-lead">个人复盘经验。只算相邻交易日全天未开的一字板，换手后再封一字另算。${phases ? '<a href="#theme-strength">对照五只龙头的一字节奏</a>' : ''}</p>
+    </div>`);
+
   phases?.insertAdjacentHTML('beforebegin', `
     <div id="theme-strength" aria-labelledby="theme-strength-title">
       <h4 id="theme-strength-title">题材强度与持续性的信号判断</h4>
       <p><strong>强度看龙头能连续封几天一字，持续性看分歧后谁还能带队。</strong></p>
-      <p>我的复盘经验是，大主线龙头更容易连续两天甚至更久封一字。中小主线龙头通常只加速一天，次日就要换手，连续一字很少超过两天。碰到连续两天，先复核题材级别，不凭板型就认定是大主线。</p>
+      <p>我的复盘经验是，大主线${largeSignal}中小主线${smallSignal}碰到连续两天，先复核题材级别，不凭板型就认定是大主线。${place ? '<a href="#wv-strength">地利 · 主线强度判断</a>' : ''}</p>
       <table aria-label="五只龙头二板至六板对照，按连续交易日统计一字板">
         <thead><tr><th scope="col">龙头</th><th scope="col">二板</th><th scope="col">三板</th><th scope="col">四板</th><th scope="col">五板</th><th scope="col">六板</th></tr></thead>
         <tbody>
