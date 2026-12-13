@@ -9,3 +9,12 @@ test('weekly execution essence preserves the six modules and distinguishes entry
  const modules=[...html.matchAll(/<section\b[^>]*class="section-block"[^>]*id="([^"]+)"/g)].map(match=>match[1]);
  assert.deepEqual(modules,['life-strategy-entry','leader-study','leader-essence','worldview','preorder-check','resources'],'the six handbook modules retain their order');
 });
+
+test('mainline rhythm is accessible from both menus and separates reseal, exit and rotation', () => {
+  const rhythm = html.match(/<section id="mainline-rhythm"[\s\S]*?<\/section>/)[0];
+  assert.equal((html.match(/href="#mainline-rhythm"/g) || []).length, 2);
+  assert.equal((rhythm.match(/<li>/g) || []).length, 4);
+  for (const text of ['首次放量开板','回封失败不接','爆量断板','不等尾盘','没有二阶段补涨龙','退潮停止接回','龙头抱团为主，题材轮动为辅','handbook/index.html#mainline-rhythm','2026-12-07_2026-12-11/#theme-cycle']) {
+    assert.ok(rhythm.includes(text), text);
+  }
+});

@@ -27,34 +27,23 @@
       }
     }
 
-    if ("IntersectionObserver" in window) {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          var visible = entries.filter(function (entry) {
-            return entry.isIntersecting;
-          });
-          if (visible.length) {
-            visible.sort(function (a, b) {
-              return a.boundingClientRect.top - b.boundingClientRect.top;
-            });
-            setActive(visible[0].target.id);
-          }
-        },
-        { rootMargin: "-76px 0px -64% 0px", threshold: 0.01 }
-      );
+    var activeId;
+    function updateSection() {
+      var marker = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 2;
+      var current = sections[0].id;
+      // A subsection takes priority only while the reading line is inside it.
       sections.forEach(function (section) {
-        observer.observe(section);
+        var rect = section.getBoundingClientRect();
+        if (rect.top <= marker && rect.bottom > marker) current = section.id;
       });
-    } else {
-      window.addEventListener("scroll", function () {
-        var pos = window.scrollY + 100;
-        var current = sections[0].id;
-        sections.forEach(function (section) {
-          if (section.offsetTop <= pos) current = section.id;
-        });
+      if (activeId !== current) {
         setActive(current);
-      }, { passive: true });
+        activeId = current;
+      }
     }
+    window.addEventListener("scroll", updateSection, { passive: true });
+    window.addEventListener("resize", updateSection);
+    window.addEventListener("load", updateSection);
 
     document.querySelectorAll(".mobile-toc-nav a").forEach(function (link) {
       link.addEventListener("click", function () {
@@ -62,7 +51,7 @@
       });
     });
 
-    setActive(sections[0].id);
+    updateSection();
   }
 
   function initLightbox() {
