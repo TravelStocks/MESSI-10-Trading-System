@@ -84,6 +84,11 @@
 #cycle-guide dl { display: grid; grid-template-columns: 24% 1fr; }
 #cycle-guide dt, #cycle-guide dd { padding: 10px 6px; border-top: 1px solid var(--line); margin: 0; }
 #cycle-guide dt { font-weight: 700; }
+/* Reserve chart space before the browser follows a fragment below the guide. */
+html:has(#mainline-rhythm:target, #minfa-rhythm:target) { scroll-behavior: auto; }
+#cycle-guide img[src$="weekly-1211-wide.svg"] { aspect-ratio: auto 1040 / 982; }
+#cycle-guide img[src$="minfa-cycle-wide.svg"],
+#minfa-rhythm img { aspect-ratio: auto 1040 / 580; }
 #minfa-rhythm {
   margin: 18px 0;
   padding: 12px 0;
@@ -99,6 +104,9 @@
 @media (max-width: 850px) {
   #cycle-guide [role="tablist"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
   :is(#cycle-guide, #minfa-rhythm) img { max-width: 460px; }
+  #cycle-guide img[src$="weekly-1211-wide.svg"] { aspect-ratio: auto 340 / 1290; }
+  #cycle-guide img[src$="minfa-cycle-wide.svg"],
+  #minfa-rhythm img { aspect-ratio: auto 360 / 1160; }
   #cycle-guide button { font-size: 14px; }
   #cycle-guide dl { display: block; }
   #cycle-guide dt { padding: 10px 0 3px; }
