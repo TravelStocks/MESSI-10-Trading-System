@@ -84,13 +84,21 @@
 #cycle-guide dl { display: grid; grid-template-columns: 24% 1fr; }
 #cycle-guide dt, #cycle-guide dd { padding: 10px 6px; border-top: 1px solid var(--line); margin: 0; }
 #cycle-guide dt { font-weight: 700; }
-#cycle-guide figure { margin: 12px 0; }
-#cycle-guide img { display: block; width: 100%; margin: auto; }
-#cycle-guide figcaption, #cycle-guide footer { color: var(--muted); font-size: 13px; padding-top: 8px; }
+#minfa-rhythm {
+  margin: 18px 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  scroll-margin-top: inherit;
+}
+#minfa-rhythm h4 { margin: 0; color: var(--green); font-size: 17px; }
+#minfa-rhythm p { margin: 6px 0; font-size: 15px; line-height: 1.7; }
+:is(#cycle-guide, #minfa-rhythm) figure { margin: 12px 0; }
+:is(#cycle-guide, #minfa-rhythm) img { display: block; width: 100%; margin: auto; }
+:is(#cycle-guide, #minfa-rhythm) figcaption, #cycle-guide footer { color: var(--muted); font-size: 13px; padding-top: 8px; }
 #cycle-guide footer { border-top: 1px solid var(--line); }
 @media (max-width: 850px) {
   #cycle-guide [role="tablist"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  #cycle-guide img { max-width: 460px; }
+  :is(#cycle-guide, #minfa-rhythm) img { max-width: 460px; }
   #cycle-guide button { font-size: 14px; }
   #cycle-guide dl { display: block; }
   #cycle-guide dt { padding: 10px 0 3px; }
@@ -99,5 +107,6 @@
 @media print {
   #cycle-guide [role="tablist"] { display: none; }
   #cycle-guide [role="tabpanel"] { display: block; }
-  #cycle-guide figure { break-inside: avoid; }
+  :is(#cycle-guide, #minfa-rhythm) figure { break-inside: avoid; }
+  #minfa-rhythm figure { display: none; }
 }
