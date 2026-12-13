@@ -24,6 +24,14 @@ const longTerm = ['research-report-reading','trade-statement-deep-review'];
 const values = [...study.matchAll(/<input\b[^>]*type="checkbox"[^>]*value="([^"]+)"/g)].map(match => match[1]);
 const key = 'messi10:leader-faith:study:v1';
 
+test('growth follows the checklist without becoming an extra task', () => {
+  assert.equal((html.match(/href="#learning-progress"/g) || []).length, 2);
+  const growth = html.indexOf('<section id="learning-progress"');
+  assert.ok(growth > html.indexOf('trade-statement-deep-review') && growth < html.indexOf('<section class="section-block" id="leader-essence"'));
+  assert.ok(html.includes('../MESSI-10-Trading-Library/handbook/assets/js/growth.js'));
+  assert.ok(html.includes('../MESSI-10-Trading-Library/handbook/assets/css/growth.css'));
+});
+
 test('study checklist preserves 21 existing items and adds 11/30-12/04 weekly training tasks', () => {
   assert.deepEqual(values, [...original, ...added, ...weekly1204, ...longTerm]);
   assert.match(study, /已完成 0 \/ 30/);
