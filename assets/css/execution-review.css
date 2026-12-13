@@ -85,18 +85,38 @@
 #cycle-guide dt, #cycle-guide dd { padding: 10px 6px; border-top: 1px solid var(--line); margin: 0; }
 #cycle-guide dt { font-weight: 700; }
 /* Reserve chart space before the browser follows a fragment below the guide. */
-html:has(#mainline-rhythm:target, #minfa-rhythm:target) { scroll-behavior: auto; }
+html:has(#mainline-rhythm:target, #minfa-rhythm:target, #theme-strength:target) { scroll-behavior: auto; }
 #cycle-guide img[src$="weekly-1211-wide.svg"] { aspect-ratio: auto 1040 / 982; }
 #cycle-guide img[src$="minfa-cycle-wide.svg"],
 #minfa-rhythm img { aspect-ratio: auto 1040 / 580; }
-#minfa-rhythm {
+:is(#theme-strength, #minfa-rhythm) {
   margin: 18px 0;
   padding: 12px 0;
   border-block: 1px solid var(--line);
   scroll-margin-top: inherit;
 }
-#minfa-rhythm h4 { margin: 0; color: var(--green); font-size: 17px; }
-#minfa-rhythm p { margin: 6px 0; font-size: 15px; line-height: 1.7; }
+:is(#theme-strength, #minfa-rhythm) h4 { margin: 0; color: var(--green); font-size: 17px; }
+:is(#theme-strength, #minfa-rhythm) p { margin: 6px 0; font-size: 15px; line-height: 1.7; }
+/* Keep adjacent trading days side by side, including on narrow screens. */
+#theme-strength table { display: table; width: 100%; min-width: 0; table-layout: fixed; margin: 14px 0; border-collapse: collapse; }
+#theme-strength thead { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+#theme-strength tbody { display: table-row-group; }
+#theme-strength tr { display: table-row; }
+#theme-strength th, #theme-strength td {
+  display: table-cell;
+  width: auto;
+  padding: 7px 1px;
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: 14px;
+}
+#theme-strength tr th:first-child { width: 24%; }
+#theme-strength thead th { background: #eef3f7; color: var(--ink); }
+#theme-strength tbody th { background: white; color: var(--ink); }
+#theme-strength .locked { background: #d9f0e7; color: var(--green); font-weight: 700; }
+@media (max-width: 480px) {
+  #theme-strength th, #theme-strength td { font-size: 13px; }
+}
 :is(#cycle-guide, #minfa-rhythm) figure { margin: 12px 0; }
 :is(#cycle-guide, #minfa-rhythm) img { display: block; width: 100%; margin: auto; }
 :is(#cycle-guide, #minfa-rhythm) figcaption, #cycle-guide footer { color: var(--muted); font-size: 13px; padding-top: 8px; }

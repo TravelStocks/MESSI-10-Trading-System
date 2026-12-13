@@ -16,7 +16,27 @@
     '光伏题材与闽发铝业逐日对照：五板回封未成交，六板竞价买入，七板上午分批卖清，断板日另笔试错。',
     '上排看光伏，下排看闽发。板数下方是当日成交额（亿元）；红框标记操作日，蓝点是收盘价，不是成交价。光伏未单列不等于零涨停。');
 
-  document.querySelector('#mainline-rhythm > ol')?.insertAdjacentHTML('afterend', `
+  const phases = document.querySelector('#mainline-rhythm > ol');
+  phases?.insertAdjacentHTML('beforebegin', `
+    <div id="theme-strength" aria-labelledby="theme-strength-title">
+      <h4 id="theme-strength-title">题材强度与持续性的信号判断</h4>
+      <p><strong>强度看龙头能连续封几天一字，持续性看分歧后谁还能带队。</strong></p>
+      <p>我的复盘经验是，大主线龙头更容易连续两天甚至更久封一字。中小主线龙头通常只加速一天，次日就要换手，连续一字很少超过两天。碰到连续两天，先复核题材级别，不凭板型就认定是大主线。</p>
+      <table aria-label="五只龙头二板至六板对照，按连续交易日统计一字板">
+        <thead><tr><th scope="col">龙头</th><th scope="col">二板</th><th scope="col">三板</th><th scope="col">四板</th><th scope="col">五板</th><th scope="col">六板</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">大业股份</th><td>换手</td><td class="locked">一字</td><td class="locked">一字</td><td>回封</td><td>午后封板</td></tr>
+          <tr><th scope="row">克来机电</th><td class="locked">一字</td><td class="locked">一字</td><td class="locked">一字</td><td>回封</td><td>午后封板</td></tr>
+          <tr><th scope="row">常山北明</th><td class="locked">一字</td><td class="locked">一字</td><td class="locked">一字</td><td class="locked">一字</td><td>回封</td></tr>
+          <tr><th scope="row">传智教育</th><td>换手</td><td class="locked">一字</td><td>秒封</td><td>回封</td><td class="locked">一字</td></tr>
+          <tr><th scope="row">闽发铝业</th><td>换手</td><td>换手</td><td class="locked">一字</td><td>回封</td><td>回封</td></tr>
+        </tbody>
+      </table>
+      <p><b>只数相邻交易日全天未开的一字。</b>大业、克来、常山分别连续 2、3、4 天。传智三板一字，四板秒封、五板 T 字回封，题材二次发酵后六板再一字，属于再加速，不算连续两天。</p>
+      <p><b>再看板块能不能接上。</b>中位还能晋级、容量和弹性核心回踩有承接、低位有新助攻，才上调持续性预期。闽发四板一字、五板回封，光伏涨停反从 17 家降到 6 家。只剩龙头走高，就把个股强度和题材持续性分开看。</p>
+    </div>`);
+
+  phases?.insertAdjacentHTML('afterend', `
     <aside id="minfa-rhythm" aria-labelledby="minfa-rhythm-title">
       <h4 id="minfa-rhythm-title">小主线对照 · 闽发铝业连板延伸，光伏题材先收缩</h4>
       <p>11 月 5 日到 6 日，光伏强度仍排第一，涨停却从 17 家减到 6 家。闽发从四板一字走到五板放量回封，后来又走了两板。<strong>龙头有承接，不等于板块有第二轮接力。</strong></p>
