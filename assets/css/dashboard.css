@@ -238,7 +238,7 @@ summary:focus-visible {
   margin: 0 auto;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
-  gap: 36px;
+  gap: 30px;
   padding: 24px 28px 60px;
 }
 
@@ -279,9 +279,18 @@ summary:focus-visible {
 }
 
 .toc-nav a span {
+  flex: 0 0 30px;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--muted);
+}
+
+.toc-nav a[href="#learning-progress"],
+.toc-nav a[href="#mode-map"],
+.toc-nav a[href="#mainline-rhythm"] {
+  padding-block: 6px;
+  padding-left: 20px;
+  font-size: 13px;
 }
 
 .toc-nav a:hover {
@@ -375,7 +384,7 @@ summary:focus-visible {
 
 /* 章节通用节奏 */
 .section-block {
-  padding: 28px 0;
+  padding: 32px 0;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: calc(var(--header-height, 56px) + 66px);
 }
@@ -394,14 +403,28 @@ summary:focus-visible {
   margin-bottom: 14px;
 }
 
-.section-num {
-  display: block;
-  margin: 0 0 4px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--green);
+.section-head > div:first-child:has(.section-num) {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
 }
+
+.section-num {
+  flex: none;
+  color: var(--green);
+  font: 700 16px/1.4 var(--font-mono);
+}
+
+.content .section-block > h3 {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.section-block :is(h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.section-block p { text-wrap: pretty; }
 
 .section-block h2 {
   margin: 0;
@@ -799,49 +822,8 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 
-/* 04 十步顺序与天时地利人和 */
-.ten-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 6px;
-  list-style: none;
-  margin: 10px 0 18px;
-  padding: 12px 14px;
-  background: var(--surface-soft);
-  border-left: 1px solid var(--green);
-  font-size: 14px;
-  font-weight: 650;
-  color: var(--ink);
-}
-
-.ten-steps li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.ten-steps li + li::before {
-  content: "→";
-  color: var(--muted);
-  font-weight: 400;
-}
-
-.ten-steps em {
-  font-style: normal;
-  font-size: 12.5px;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.pillar-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 28px;
-  margin: 14px 0 18px;
-}
-
-/* Let native scroll anchoring follow the charts as they load above this section. */
-html:has(#core-dip-buying:target) {
+/* A deep link must not drift while the sections above it finish loading. */
+html:has(.content :target) {
   scroll-behavior: auto;
 }
 
@@ -924,17 +906,6 @@ html:has(#core-dip-buying:target) {
 
 #mainline-rhythm li:nth-child(3) strong { color: var(--red); }
 #mainline-rhythm > a { display: inline-block; font-size: 14px; }
-
-.rhythm-inline {
-  margin: 6px 0 6px;
-  padding-left: 18px;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.rhythm-inline li {
-  margin-bottom: 2px;
-}
 
 /* 05 买前检查（先周风险门禁 + 小缩略图警醒 + 四问交互） */
 .week-gate {
@@ -1374,7 +1345,6 @@ html:has(#core-dip-buying:target) {
   .study-grid,
   .study-grid-weekly,
   .study-grid-long-term,
-  .pillar-grid,
   .reminder-pair,
   .reminder-rules-body,
   .resource-groups,
@@ -1459,6 +1429,13 @@ html:has(#core-dip-buying:target) {
   .site-footer {
     padding: 0 14px 28px;
   }
+}
+
+@media (max-width: 360px) {
+  .topbar-inner { padding-inline: 10px; gap: 6px; }
+  .brand-name { font-size: 14px; }
+  .risk-shortcut { padding-inline: 6px; }
+  .section-head > div:first-child:has(.section-num) { gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

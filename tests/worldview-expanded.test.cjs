@@ -8,6 +8,25 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const worldview = html.slice(html.indexOf('<section class="section-block" id="worldview"'), html.indexOf('<section class="section-block" id="preorder-check"'));
 const text = worldview.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
 
+test('the decision path and the expanded chapters use the same reading order', () => {
+  const ids = ['wv-time', 'wv-place', 'wv-people', 'wv-trade'];
+  const labels = ['天时', '地利', '人和', '交易'];
+  const links = [...worldview.matchAll(/<a href="#(wv-[a-z]+)">([^<]+)/g)];
+  const chapters = [...worldview.matchAll(/<article id="(wv-[a-z]+)">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(links.map(m => m[1]), ids);
+  assert.deepEqual(links.map(m => m[2]), labels);
+  assert.deepEqual(chapters.map(m => m[1]), ids);
+  chapters.forEach((m, i) => assert.ok(m[2].includes('<h3>' + labels[i])));
+  const [time, place, people, trade] = chapters.map(m => m[2]);
+  for (const [body, count] of [[time, 6], [place, 4], [people, 3]]) {
+    assert.equal((body.match(/<li><strong>0\d /g) || []).length, count);
+  }
+  for (const term of ['题材强度与题材预期', '题材持续性、节奏与阶段', '辨识度个股', '题材之间的竞争对流',
+    '市场情绪锚定核心', 'rhythm-inline', 'theme-rhythm-guide/index.html']) assert.ok(place.includes(term), term);
+  assert.ok(people.includes('wv-signal-title'));
+  assert.ok(trade.includes('href="#mode-comparison"') && trade.includes('href="#preorder-check"'));
+});
+
 test('weather restores all six checks without collapsed content', () => {
   for (const expected of [
     '监管压力与连板高度限制', '赚钱效应最重要，兼看亏钱效应',
