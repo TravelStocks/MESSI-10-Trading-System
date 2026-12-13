@@ -841,7 +841,15 @@ tbody tr:last-child td {
 }
 
 #core-dip-buying {
-  scroll-margin-top: calc(var(--header-height, 56px) + 24px);
+  scroll-margin-top: calc(var(--header-height, 56px) + 66px);
+}
+
+#core-dip-buying-title {
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  #core-dip-buying-title { max-width: 17em; }
 }
 
 .pillar-col {
