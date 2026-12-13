@@ -3,7 +3,7 @@
   if (!review) return;
   const source = review.querySelector('a').href.split('#')[0];
 
-  // Keep the observations, chart and source links together for each decision.
+  // Keep each weekly observation next to its original evidence.
   function lesson(title, takeaway, notes, links) {
     const row = document.createElement('details');
     const heading = document.createElement('summary');
@@ -29,29 +29,7 @@
     }
     row.append(refs);
     review.append(row);
-    return row;
   }
-
-  const cycle = lesson('主线节奏图', '小主线只做龙头，中主线分歧切龙，大主线从核心转向龙头。', [
-    ['先分题材和个股', '板块重新有多只前排走强叫回流；个股炸板下杀、有承接后重新封板才叫回封。红框是复盘预案，天数是样本节奏，不是到点就买。'],
-    ['小、中主线 · 主线一', '闽发铝业只跟龙头，题材持续天数与个股板数分开。中主线分化时比较中位股的强度和带动性，分歧时只审唯一龙头。竞争未决、没有承接或不回封，都不硬做。'],
-    ['传智教育 · 第一波内二次发酵', '首板启动、二板续强、三板一字。四板板块分歧，个股 09:30:09 首封后未开板。五板才是 T 字回封，AI 应用强回流至 26 家涨停；六板龙头再一字，板块却降至 10 家。七板回流至 20 家，八板缩至 9 家。个股再加速不代表题材同步增强。'],
-    ['大主线 · 主线二之三转主线一', '龙头封住一字，续强看弹性和主板核心的回踩；分化先减弹性，拉回零轴仍转弱就看退出。分歧时龙头仍封住，才看主板核心承接，日内不一定回流。第一次大分歧弃子争先，只审龙头放量回封。大业股份、克来机电在五板，常山北明在六板。'],
-    ['主升结束后重新判断', '爆量断板到尾盘封不回，按原计划退出，不直接转做 T。总龙趋势还在，二周期另审主线一或补涨三板龙，错过三板不追四板。无主线、天时企稳且达到模式条件，才看主线二；天时地利双弱就空仓。']
-  ], {'rhythm-atlas':'节奏总图','small-cycle':'闽发铝业','medium-cycle':'中主线四例','chuanzhi-eight':'传智八板','five-reseal':'三龙回封','daye-cycle':'大业与襄阳','kelai-cycle':'克来','changshan-cycle':'常山','mode-map':'模式对照'});
-  cycle.querySelector('summary').insertAdjacentHTML('afterend', `
-    <a href="./assets/images/weekly-1211-wide.svg" target="_blank" rel="noopener">
-      <picture>
-        <source media="(max-width: 850px)" srcset="./assets/images/weekly-1211-mobile.svg">
-        <img loading="lazy" src="./assets/images/weekly-1211-wide.svg" alt="大中小主线题材节奏，红框标示各阶段的操作点。打开完整大图">
-      </picture>
-    </a>`);
-
-  lesson('盘前三向预案', '竞价不及预期就取消热启动，盘中重新带队才看冷启动。', [
-    ['超预期', '前排多只强封、开盘后还有跟随，才看大主线容量和弹性核心的第一次回踩。'],
-    ['符合预期', '等放量走强、板块呼应，再看回踩分时均价能否站稳。孤立急拉不追。'],
-    ['不及预期', '先降预期。周五 DeepSeek 课件里，航锦 09:37 封板后，再观察互动的盈亏比、辨识度和成交容量，最后看弹性。前排松动、后排不跟或回踩放量下行就放弃。这是课件推演，我当天没做这笔。']
-  ], {'launch-plan':'航锦、互动与润和','day-11':'周五记录'});
 
   lesson('龙头与核心', '先动、带动、回落扛得住，缺一项就别把跟随当领涨。', [
     ['周二看先后', '常山先翻红，华胜天成接力，拓维随后加速。我认可拓维的修复机会，但过去是核心，不等于今天仍能带动回流。越到后段，主仓越向龙头收拢，其他前排只考虑小仓做一次。'],

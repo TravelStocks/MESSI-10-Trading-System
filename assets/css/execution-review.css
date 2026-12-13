@@ -44,7 +44,6 @@
 #week-1211 [open] summary::after { transform: translateY(2px) rotate(225deg); }
 #week-1211 summary strong { color: var(--green); }
 #week-1211 summary:hover, #week-1211 [open] summary { background: #edf6f2; }
-#week-1211 img { width: 100%; display: block; margin: 12px auto; max-width: 1040px; }
 #week-1211 details p { margin: 10px 8px; }
 #week-1211 details div { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 8px 18px; }
 #week-1211 a { color: var(--blue); font-size: 14px; font-weight: 600; }
@@ -55,6 +54,50 @@
   #week-1211 > p { padding-bottom: 4px; }
   #week-1211 summary { grid-template-columns: 1fr 12px; gap: 0 8px; padding: 10px 4px; }
   #week-1211 summary strong { grid-column: 1 / -1; }
-  #week-1211 img { max-width: 460px; }
   #week-1211 details p, #week-1211 details div { margin-inline: 4px; }
+}
+
+#cycle-guide { margin: 22px 0; font-size: 15px; line-height: 1.7; }
+#cycle-guide h3 { font-size: 20px; margin: 0 0 10px; }
+#cycle-guide [role="tablist"] {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+#cycle-guide button {
+  background: #eff4f2;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  padding: 5px 1px;
+}
+#cycle-guide button:hover { background: #daeae4; }
+#cycle-guide button[aria-selected="true"] { background: var(--green); color: white; }
+#cycle-guide button:focus-visible { outline: 2px solid #d9912f; outline-offset: -3px; }
+#cycle-guide h4 { margin: 16px 0 6px; color: var(--green); font-size: 17px; }
+#cycle-guide p, #cycle-guide dl { margin: 6px 0 12px; }
+#cycle-guide dl { display: grid; grid-template-columns: 24% 1fr; }
+#cycle-guide dt, #cycle-guide dd { padding: 10px 6px; border-top: 1px solid var(--line); margin: 0; }
+#cycle-guide dt { font-weight: 700; }
+#cycle-guide figure { margin: 12px 0; }
+#cycle-guide img { display: block; width: 100%; margin: auto; }
+#cycle-guide figcaption, #cycle-guide footer { color: var(--muted); font-size: 13px; padding-top: 8px; }
+#cycle-guide footer { border-top: 1px solid var(--line); }
+@media (max-width: 850px) {
+  #cycle-guide [role="tablist"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #cycle-guide img { max-width: 460px; }
+  #cycle-guide button { font-size: 14px; }
+  #cycle-guide dl { display: block; }
+  #cycle-guide dt { padding: 10px 0 3px; }
+  #cycle-guide dd { padding: 0 0 10px; border: 0; }
+}
+@media print {
+  #cycle-guide [role="tablist"] { display: none; }
+  #cycle-guide [role="tabpanel"] { display: block; }
+  #cycle-guide figure { break-inside: avoid; }
 }
