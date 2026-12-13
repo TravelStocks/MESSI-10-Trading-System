@@ -1,0 +1,60 @@
+.kelai-case-card{margin:16px 0 12px;padding:14px 16px;border:1px solid #c2dfd4;border-left:4px solid #17634f;border-radius:4px;background:#f7fbf9;scroll-margin-top:90px}
+.kelai-case-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 14px;margin-bottom:8px}
+.kelai-case-head h3{margin:0;font-size:15.5px;color:#1b2220}
+.kelai-case-steps{margin:6px 0 8px;padding-left:18px;font-size:13.5px;line-height:1.65;color:#1b2220}
+.kelai-case-steps li{margin:3px 0}
+.kelai-case-foot{margin:0;font-size:13px;color:#5c6864}
+.kelai-case-profit{color:#9e2a38}
+
+#week-1211 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  margin: 18px 0 22px;
+  border-block: 2px solid var(--green);
+  padding-top: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  scroll-margin-top: 90px;
+}
+#week-1211 h3 { margin: 0; font-size: 18px; color: var(--green); }
+#week-1211 > a { grid-area: 1 / 2; padding-left: 12px; }
+#week-1211 > p, #week-1211 details { grid-column: 1 / -1; margin: 0; }
+#week-1211 > p { padding: 8px 0 13px; }
+#week-1211 details { border-top: 1px solid var(--line); }
+#week-1211 summary {
+  display: grid;
+  grid-template-columns: 125px 1fr 12px;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 8px;
+  list-style: none;
+  cursor: pointer;
+}
+#week-1211 summary::-webkit-details-marker { display: none; }
+#week-1211 summary::after {
+  content: '';
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  border: solid var(--green);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#week-1211 [open] summary::after { transform: translateY(2px) rotate(225deg); }
+#week-1211 summary strong { color: var(--green); }
+#week-1211 summary:hover, #week-1211 [open] summary { background: #edf6f2; }
+#week-1211 img { width: 100%; display: block; margin: 12px auto; max-width: 1040px; }
+#week-1211 details p { margin: 10px 8px; }
+#week-1211 details div { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 8px 18px; }
+#week-1211 a { color: var(--blue); font-size: 14px; font-weight: 600; }
+#week-1211 a:hover { text-decoration: underline; }
+@media (max-width: 850px) {
+  #week-1211 { grid-template-columns: minmax(0,1fr); }
+  #week-1211 > a { grid-area: auto; padding: 0 0 12px; }
+  #week-1211 > p { padding-bottom: 4px; }
+  #week-1211 summary { grid-template-columns: 1fr 12px; gap: 0 8px; padding: 10px 4px; }
+  #week-1211 summary strong { grid-column: 1 / -1; }
+  #week-1211 img { max-width: 460px; }
+  #week-1211 details p, #week-1211 details div { margin-inline: 4px; }
+}
