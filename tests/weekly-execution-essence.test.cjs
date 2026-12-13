@@ -10,6 +10,14 @@ test('weekly execution essence preserves the six modules and distinguishes entry
  assert.deepEqual(modules,['life-strategy-entry','leader-study','leader-essence','worldview','preorder-check','resources'],'the six handbook modules retain their order');
 });
 
+test('the premarket map precedes the cycle examples and is reachable from both menus', () => {
+  const map = html.indexOf('<section id="mode-map">');
+  assert.ok(html.indexOf('class="ban-banner"') < map && map < html.indexOf('id="cycle-guide"'));
+  assert.equal((html.match(/href="#mode-map"/g) || []).length, 2);
+  assert.ok(html.includes('主线级别与交易模式对照表'));
+  assert.ok(html.includes('../MESSI-10-Trading-Library/handbook/assets/js/mode-map.js'));
+});
+
 test('mainline rhythm is accessible from both menus and separates reseal, exit and rotation', () => {
   const rhythm = html.match(/<section id="mainline-rhythm"[\s\S]*?<\/section>/)[0];
   assert.equal((html.match(/href="#mainline-rhythm"/g) || []).length, 2);
