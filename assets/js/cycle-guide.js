@@ -16,8 +16,16 @@
     '光伏题材与闽发铝业逐日对照：五板回封未成交，六板竞价买入，七板上午分批卖清，断板日另笔试错。',
     '上排看光伏，下排看闽发。板数下方是当日成交额（亿元）；红框标记操作日，蓝点是收盘价，不是成交价。光伏未单列不等于零涨停。');
 
-  const largeSignal = '龙头更容易<b>连续两天</b>封一字板，有时更久。';
+  const largeSignal = '龙头连续至少两天一字';
   const smallSignal = '龙头通常只有<b>一天</b>一字加速，连续一字一般<b>不超过两天</b>。';
+  const boards = ['二板', '三板', '四板', '五板', '六板'];
+  const leaders = [
+    ['大业股份', '大主线', '机器人', '换手', '一字', '一字', '回封', '午后封板'],
+    ['克来机电', '大主线', '机器人', '一字', '一字', '一字', '回封', '午后封板'],
+    ['常山北明', '大主线', '华为/算力', '一字', '一字', '一字', '一字', '回封'],
+    ['传智教育', '中主线', 'AI应用', '换手', '一字', '秒封', '回封', '一字'],
+    ['闽发铝业', '小主线', '光伏', '换手', '换手', '一字', '回封', '回封'],
+  ];
   const place = document.getElementById('wv-place');
   const phases = document.querySelector('#mainline-rhythm > ol');
   const exitReview = 'https://travelstocks.github.io/weekly-monthly-quarterly-yearly-trading-review/2026-12-14_2026-12-18/#exit-clock';
@@ -27,10 +35,10 @@
     <div id="wv-strength" aria-labelledby="wv-strength-title">
       <h4 id="wv-strength-title">题材强度与持续性的信号判断</h4>
       <dl>
-        <div><dt>大主线</dt><dd>${largeSignal}</dd></div>
+        <div><dt>大主线</dt><dd><strong>${largeSignal}</strong>，是判断大主线的重要信号之一。</dd></div>
         <div><dt>中小主线</dt><dd>${smallSignal}</dd></div>
       </dl>
-      <p><strong>连续两天一字，先复核主线级别。</strong>两类主线都可能出现这个信号。分歧后，看龙头能否带动前排回流、中位能否晋级、低位有无新助攻。只有龙头强，不代表题材能持续。</p>
+      <p><strong>连续一字看强度，分歧后看持续性。</strong>第二天一字也可能出现在中小主线。再看龙头能否带动前排回流、中位能否晋级、低位有无新助攻。</p>
       <p class="wv-lead">个人复盘经验。只算相邻交易日全天未开的一字板，换手后再封一字另算。${phases ? '<a href="#theme-strength">对照五只龙头的一字节奏</a>' : ''}</p>
     </div>`);
 
@@ -38,20 +46,23 @@
   (continuation || document.querySelector('#mainline-rhythm > ol + p'))?.insertAdjacentHTML('afterend', `
     <div id="theme-strength" aria-labelledby="theme-strength-title">
       <h4 id="theme-strength-title">题材强度与持续性的信号判断</h4>
-      <p><strong>强度看龙头能连续封几天一字，持续性看分歧后谁还能带队。</strong></p>
-      <p>我的复盘经验是，大主线${largeSignal}中小主线${smallSignal}碰到连续两天，先复核题材级别，不凭板型就认定是大主线。${place ? '<a href="#wv-strength">地利 · 主线强度判断</a>' : ''}</p>
-      <table aria-label="五只龙头二板至六板对照，按连续交易日统计一字板">
-        <thead><tr><th scope="col">龙头</th><th scope="col">二板</th><th scope="col">三板</th><th scope="col">四板</th><th scope="col">五板</th><th scope="col">六板</th></tr></thead>
+      <div class="strength-signal">
+        <span>大主线龙头 · 关键判断信号之一</span>
+        <strong>${largeSignal}</strong>
+        <p>只算相邻交易日全天未开板的一字。中小主线${smallSignal}连续两天先列为大主线候选，再看分歧后板块能否跟上。</p>
+      </div>
+      <table aria-label="五只龙头的主线强度、题材板块与二板至六板走势">
+        <thead><tr><th scope="col">龙头</th><th scope="col">主线强度</th><th scope="col">题材板块</th>${boards.map(board => `<th scope="col">${board}</th>`).join('')}</tr></thead>
         <tbody>
-          <tr><th scope="row">大业股份</th><td>换手</td><td class="locked">一字</td><td class="locked">一字</td><td>回封</td><td>午后封板</td></tr>
-          <tr><th scope="row">克来机电</th><td class="locked">一字</td><td class="locked">一字</td><td class="locked">一字</td><td>回封</td><td>午后封板</td></tr>
-          <tr><th scope="row">常山北明</th><td class="locked">一字</td><td class="locked">一字</td><td class="locked">一字</td><td class="locked">一字</td><td>回封</td></tr>
-          <tr><th scope="row">传智教育</th><td>换手</td><td class="locked">一字</td><td>秒封</td><td>回封</td><td class="locked">一字</td></tr>
-          <tr><th scope="row">闽发铝业</th><td>换手</td><td>换手</td><td class="locked">一字</td><td>回封</td><td>回封</td></tr>
+          ${leaders.map(([name, grade, theme, ...days]) => `
+            <tr>
+              <th scope="row">${name}</th><td>${grade}</td><td>${theme}</td>
+              ${days.map((day, i) => `<td data-board="${boards[i]}"${day === '一字' ? ' class="locked"' : ''}>${day}</td>`).join('')}
+            </tr>`).join('')}
         </tbody>
       </table>
-      <p><b>只数相邻交易日全天未开的一字。</b>大业、克来、常山分别连续 2、3、4 天。传智三板一字，四板秒封、五板 T 字回封，题材二次发酵后六板再一字，属于再加速，不算连续两天。</p>
-      <p><b>再看板块能不能接上。</b>中位还能晋级、容量和弹性核心回踩有承接、低位有新助攻，才上调持续性预期。闽发四板一字、五板回封，光伏涨停反从 17 家降到 6 家。只剩龙头走高，就把个股强度和题材持续性分开看。</p>
+      <p><b>强度看连续天数。</b>大业连续 2 天，克来连续 3 天，常山连续 4 天。传智三板一字，四板秒封、五板 T 字回封，六板再一字属于再加速，不算连续两天。</p>
+      <p><b>持续性看分歧后谁还在接力。</b>中位还能晋级、容量和弹性核心回踩有承接、低位有新助攻，才上调持续性预期。闽发四板一字、五板回封，光伏涨停却从 17 家降到 6 家。龙头走强，不等于板块跟上。${place ? '<a href="#wv-strength">地利 · 主线强度判断</a>' : ''}</p>
     </div>
     <aside id="minfa-rhythm" aria-labelledby="minfa-rhythm-title">
       <h4 id="minfa-rhythm-title">小主线对照 · 闽发铝业连板延伸，光伏题材先收缩</h4>
