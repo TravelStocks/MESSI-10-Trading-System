@@ -17,7 +17,7 @@
     '上排看光伏，下排看闽发。板数下方是当日成交额（亿元）；红框标记操作日，蓝点是收盘价，不是成交价。光伏未单列不等于零涨停。');
 
   const largeSignal = '龙头连续至少两天一字';
-  const smallSignal = '龙头通常只有<b>一天</b>一字加速，连续一字一般<b>不超过两天</b>。';
+  const smallSignal = '龙头通常只有<b>一天</b>一字加速，连续一字一般<b>不超过两天</b>。题材较强或分歧迅速修复时，龙头更容易走出 <b style="white-space: nowrap">T 字板</b>。';
   const boards = ['二板', '三板', '四板', '五板', '六板'];
   const leaders = [
     ['大业股份', '大主线', '机器人', '换手', '一字', '一字', '回封', '午后封板'],
@@ -39,7 +39,7 @@
         <div><dt>中小主线</dt><dd>${smallSignal}</dd></div>
       </dl>
       <p><strong>连续一字看强度，分歧后看持续性。</strong>第二天一字也可能出现在中小主线。再看龙头能否带动前排回流、中位能否晋级、低位有无新助攻。</p>
-      <p class="wv-lead">个人复盘经验。只算相邻交易日全天未开的一字板，换手后再封一字另算。${phases ? '<a href="#theme-strength">对照五只龙头的一字节奏</a>' : ''}</p>
+      <p class="wv-lead">个人复盘经验。T 字板不计入连续一字。只数相邻交易日全天未开板的一字，开板后重新计数。${phases ? '<a href="#theme-strength">对照五只龙头的一字节奏</a>' : ''}</p>
     </div>`);
 
   const continuation = document.getElementById('mainline-continuation');
@@ -49,7 +49,8 @@
       <div class="strength-signal">
         <span>大主线龙头 · 关键判断信号之一</span>
         <strong>${largeSignal}</strong>
-        <p>只算相邻交易日全天未开板的一字。中小主线${smallSignal}连续两天先列为大主线候选，再看分歧后板块能否跟上。</p>
+        <p>只算相邻交易日全天未开板的一字。连续两天先列为大主线候选，再看分歧后板块能否跟上。</p>
+        <p>中小主线${smallSignal}</p>
       </div>
       <table aria-label="五只龙头的主线强度、题材板块与二板至六板走势">
         <thead><tr><th scope="col">龙头</th><th scope="col">主线强度</th><th scope="col">题材板块</th>${boards.map(board => `<th scope="col">${board}</th>`).join('')}</tr></thead>
