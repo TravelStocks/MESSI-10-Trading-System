@@ -34,7 +34,8 @@
       <p class="wv-lead">个人复盘经验。只算相邻交易日全天未开的一字板，换手后再封一字另算。${phases ? '<a href="#theme-strength">对照五只龙头的一字节奏</a>' : ''}</p>
     </div>`);
 
-  document.querySelector('#mainline-rhythm > ol + p')?.insertAdjacentHTML('afterend', `
+  const continuation = document.getElementById('mainline-continuation');
+  (continuation || document.querySelector('#mainline-rhythm > ol + p'))?.insertAdjacentHTML('afterend', `
     <div id="theme-strength" aria-labelledby="theme-strength-title">
       <h4 id="theme-strength-title">题材强度与持续性的信号判断</h4>
       <p><strong>强度看龙头能连续封几天一字，持续性看分歧后谁还能带队。</strong></p>
@@ -65,7 +66,7 @@
       ${chart('weekly-1211','小、中主线分化看龙头一字。小主线分歧标标准买点、退潮标龙头爆量断板标准卖点；中主线分歧标标准爆量弱转强买点、再分歧标龙头爆量断板标准卖点。大主线：前期启动加高潮，前中期高潮加分化，中期分化、分歧到回流，中后期分歧到回流与分歧延续，后期轮动分歧接回流。','曲线表示题材强弱，红框是操作预案。大主线下方色带标出五个阶段，相邻阶段可共享转折点。天数只作案例参考。')}
       <p><b>判断持续性：</b>启动看指数共振和梯队宽度，分化看中位晋级，分歧看谁能带回前排。对流盘越强，越要辨别谁主动、谁被动，不跟着两边的急拉换仓。</p>`],
     ['大主线', '大主线五阶段 · 8–12 天为案例范围', `
-      <p>分化时，龙头仍强，后排先掉队。分歧传到前排后，看回流能否带起梯队。<a href="#mainline-rhythm">对照各阶段的执行预案</a></p>
+      <p>分化时，龙头仍强，后排先掉队。分歧传到前排后，看回流能否带起梯队。<a href="#mainline-rhythm">对照各阶段的执行预案</a>${continuation ? ' · <a href="#mainline-continuation">回流失效与后期退出</a>' : ''}</p>
       ${phases?.outerHTML || ''}
       <h4>回封对照 · 大业、克来五板，常山六板</h4>
       <p>龙头仍封一字，只看守住五日线、回踩有承接的主板核心，日内回流还要验证。弹性核心拉回零轴附近转弱就减。</p>

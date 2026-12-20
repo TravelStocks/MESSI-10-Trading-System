@@ -85,7 +85,7 @@
 #cycle-guide dt, #cycle-guide dd { padding: 10px 6px; border-top: 1px solid var(--line); margin: 0; }
 #cycle-guide dt { font-weight: 700; }
 /* Reserve chart space before the browser follows a fragment below the guide. */
-html:has(#mainline-rhythm:target, #minfa-rhythm:target, #theme-strength:target) { scroll-behavior: auto; }
+html:has(#mainline-rhythm:target, #mainline-continuation:target, #minfa-rhythm:target, #theme-strength:target) { scroll-behavior: auto; }
 #cycle-guide img[src$="weekly-1211-wide.svg"] { aspect-ratio: auto 1040 / 1058; }
 #cycle-guide img[src$="minfa-cycle-wide.svg"],
 #minfa-rhythm img { aspect-ratio: auto 1040 / 580; }
