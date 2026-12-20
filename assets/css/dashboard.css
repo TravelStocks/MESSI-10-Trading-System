@@ -898,6 +898,12 @@ html:has(.content :target) {
 }
 
 #mainline-rhythm ol + p strong { color: var(--red); }
+.terrain-list > li strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--red);
+  text-wrap: balance;
+}
 @media (max-width: 850px) {
   .terrain-list > li { grid-template-columns: 86px minmax(0, 1fr); }
   .terrain-list > li b { font-size: 15px; grid-row: 1; }

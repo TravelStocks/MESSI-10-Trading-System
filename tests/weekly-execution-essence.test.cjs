@@ -23,6 +23,9 @@ test('mainline rhythm is accessible from both menus and separates reseal, exit a
   assert.equal((html.match(/href="#mainline-rhythm"/g) || []).length, 2);
   const phases = ['前期','启动＋高潮','前中期','高潮＋分化','中期','分化＋分歧→回流','中后期','分歧→回流＋分歧延续','后期','轮动分歧接回流'];
   assert.equal((rhythm.match(/<li>/g) || []).length, 5);
+  const steps = [...rhythm.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]);
+  assert.match(steps[4], /一个公认核心跌停，放弃尾段做 T.*可卖仓位.*卖清不接回/);
+  assert.doesNotMatch(steps.slice(0, 4).join(''), /放弃尾段做 T/);
   assert.deepEqual([...rhythm.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]), phases);
   for (const size of ['wide', 'mobile']) {
     const svg = fs.readFileSync(path.join(root, 'assets/images', 'weekly-1211-' + size + '.svg'), 'utf8');
