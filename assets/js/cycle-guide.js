@@ -170,5 +170,5 @@
   });
   select(new URLSearchParams(location.search).get('cycle') === 'minfa'
     ? topics.findIndex(([name]) => name === '小主线') : 0);
-  guide.insertAdjacentHTML('beforeend', '<footer>只作案例复盘。先过天时、地利和周回撤 5% 风控，退潮不接。模式侧重不等于仓位。 <a href="#mode-comparison">买卖与仓位对照</a></footer>');
+  guide.insertAdjacentHTML('beforeend', '<footer>只作案例复盘。先过天时、地利和周累计亏损 5% 风控，退潮不接。模式侧重不等于仓位。 <a href="#mode-comparison">买卖与仓位对照</a></footer>');
 })();

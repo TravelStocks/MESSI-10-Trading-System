@@ -25,7 +25,7 @@ test('old learning keys and all 15 checklist values remain compatible', () => {
 });
 
 test('current risk language and rule boundaries survive shortening', () => {
-  assert.match(html,/当周单位净值高点回撤达到 5%/);
+  assert.match(html,/当周累计亏损达到 5%/);
   assert.match(html,/盘前明确定义/);
   assert.match(html,/1–2\s*成/);
   assert.match(html,/更严|严格规则优先/);
@@ -33,7 +33,7 @@ test('current risk language and rule boundaries survive shortening', () => {
   assert.match(html,/非期限任务或收益保证/);
   assert.match(html,/不做跨题材切换/);
   assert.match(html,/不做被动跟风/);
-  assert.doesNotMatch(html,/非主模式合计20%|不是周内高点回撤/);
+  assert.doesNotMatch(html,/非主模式合计20%|周(?:内|单位净值|净值)?高点回撤|周初净值计入当周高点/);
 });
 
 test('all ten decision steps and four rhythms are represented', () => {
@@ -147,21 +147,21 @@ test('monthly 15 percent is a caution warning, not an automatic entry ban', () =
   assert.doesNotMatch(html, /月\/账户\/退潮15%红牌/);
   assert.match(html, /账户或退潮15%红牌/);
   assert.match(html, /月回撤10%后剩余月份仓位上限折半/);
-  assert.match(html, /距当周单位净值高点回撤达到 5%，暂停常规试错与计划外新开仓/);
+  assert.match(html, /当周累计亏损达到 5%，暂停常规试错与计划外新开仓/);
 });
 
-test('weekly 5 percent uses unified weekly NAV high-water drawdown and historical doc carries correction notice', () => {
-  assert.match(html, /扣除交易费用、剔除出入金影响的单位净值/);
-  assert.match(html, /周初净值计入当周高点/);
+test('weekly 5 percent uses fixed opening NAV including Monday and historical doc carries correction notice', () => {
+  assert.match(html, /扣除交易费用、剔除出入金影响/);
+  assert.match(html, /周一开盘前的单位净值为固定基准/);
   assert.match(html, /冰点转暖强信号/);
   assert.match(html, /1–2\s*成/);
   assert.match(html, /严格规则优先/);
-  assert.doesNotMatch(html, /周亏停开仓|周亏按周初权益|以周初权益为基准|以周初账户权益为基准|本周停止新开仓|本周剩余时间停止新开仓|不是周内高点回撤/);
+  assert.doesNotMatch(html, /周亏停开仓|周亏按周初权益|以周初权益为基准|以周初账户权益为基准|本周停止新开仓|本周剩余时间停止新开仓|周(?:内|单位净值|净值)?高点回撤|周初净值计入当周高点/);
   const doc = fs.readFileSync(path.join(root, 'docs/2026-11-22-signal-logic-notion.md'), 'utf8');
   assert.match(doc, /更正旁注（2026-11-29）/);
-  assert.match(doc, /当周单位净值高点回撤达到5%/);
+  assert.match(doc, /当周累计亏损达到5%/);
   assert.match(doc, /冰点转暖强信号/);
-  assert.match(doc, /周初净值计入当周高点/);
+  assert.match(doc, /周一开盘前的单位净值为固定基准/);
   assert.ok(doc.indexOf('更正旁注（2026-11-29）') < doc.indexOf('周亏仍以周初权益为基准'));
   assert.match(doc, /周亏仍以周初权益为基准，达到5%后本周停止新开仓、预算为0/);
 });
