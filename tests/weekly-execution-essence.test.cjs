@@ -28,6 +28,11 @@ test('mainline rhythm is accessible from both menus and separates reseal, exit a
     const svg = fs.readFileSync(path.join(root, 'assets/images', 'weekly-1211-' + size + '.svg'), 'utf8');
     const labels = [...svg.matchAll(/<text [^>]+>([^<]+)<\/text>/g)].map(m => m[1]);
     assert.deepEqual(labels.filter(label => phases.includes(label)), phases);
+    for (const mark of ['龙头一字','龙头爆量断板','标准卖点']) {
+      assert.equal(labels.filter(label => label === mark).length, 2, size + ': ' + mark);
+    }
+    assert.ok(labels.indexOf('标准买点') > 0 && labels.indexOf('标准买点') < labels.findIndex(label => label.startsWith('中主线')));
+    assert.ok(labels.indexOf('标准爆量弱转强买点') > labels.findIndex(label => label.startsWith('中主线')));
   }
   for (const text of ['首次放量开板','回封失败不接','爆量断板','不等尾盘','没有二阶段补涨龙','退潮停止接回','龙头抱团为主，题材轮动为辅','handbook/index.html#mainline-rhythm','2026-12-07_2026-12-11/#theme-cycle']) {
     assert.ok(rhythm.includes(text), text);
