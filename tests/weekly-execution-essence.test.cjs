@@ -24,13 +24,15 @@ test('mainline rhythm is accessible from both menus and separates reseal, exit a
   const phases = ['前期','启动＋高潮','前中期','高潮＋分化','中期','分化＋分歧→回流','中后期','分歧→回流＋分歧延续','后期','轮动分歧接回流'];
   assert.equal((rhythm.match(/<li>/g) || []).length, 5);
   const steps = [...rhythm.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]);
-  assert.match(steps[4], /一个公认核心跌停，放弃尾段做 T.*可卖仓位.*卖清不接回/);
-  assert.doesNotMatch(steps.slice(0, 4).join(''), /放弃尾段做 T/);
+  assert.match(steps[4], /公认核心跌停或出现深水信号.*清空该线可卖仓位，放弃龙头尾段做 T.*卖清不接回/);
+  assert.doesNotMatch(steps.slice(0, 4).join(''), /放弃龙头尾段做 T/);
   assert.deepEqual([...rhythm.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]), phases);
   for (const size of ['wide', 'mobile']) {
     const svg = fs.readFileSync(path.join(root, 'assets/images', 'weekly-1211-' + size + '.svg'), 'utf8');
     const labels = [...svg.matchAll(/<text [^>]+>([^<]+)<\/text>/g)].map(m => m[1]);
     assert.deepEqual(labels.filter(label => phases.includes(label)), phases);
+    const exit = labels.findIndex(label => label.startsWith('⑥'));
+    assert.deepEqual(labels.slice(exit, exit + 2), ['⑥ 核心跌停或出现深水信号', '清仓，放弃龙头尾段做 T'], size);
     for (const mark of ['龙头一字','龙头爆量断板','标准卖点']) {
       assert.equal(labels.filter(label => label === mark).length, 2, size + ': ' + mark);
     }
