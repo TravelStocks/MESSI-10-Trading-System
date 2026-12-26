@@ -21,6 +21,7 @@ const weekly1204 = [
   'theme-size-judgment',
 ];
 const longTerm = ['research-report-reading','trade-statement-deep-review'];
+const focus = ['risk-sizing-1225', 'invalidation-1225', 'reentry-1225', 'mode-purity-1225', 'mode-stats-1225'];
 const values = [...study.matchAll(/<input\b[^>]*type="checkbox"[^>]*value="([^"]+)"/g)].map(match => match[1]);
 const key = 'messi10:leader-faith:study:v1';
 
@@ -32,12 +33,19 @@ test('growth follows the checklist without becoming an extra task', () => {
   assert.ok(html.includes('../MESSI-10-Trading-Library/handbook/assets/css/growth.css'));
 });
 
-test('study checklist preserves 21 existing items and adds 11/30-12/04 weekly training tasks', () => {
-  assert.deepEqual(values, [...original, ...added, ...weekly1204, ...longTerm]);
-  assert.match(study, /已完成 0 \/ 30/);
+test('five priority exercises come first and preserve all 30 existing tasks', () => {
+  assert.deepEqual(values, [...focus, ...original, ...added, ...weekly1204, ...longTerm]);
+  assert.match(study, /已完成 0 \/ 35/);
   assert.match(study, /15\s*项基础/);
   assert.match(study, /13\s*项训练/);
-  assert.match(study, /本周重点训练 · 11\/30–12\/04/);
+  assert.match(study, /重点训练 · 11\/30–12\/04/);
+  assert.equal((study.match(/本周重点训练/g) || []).length, 1);
+  assert.match(study, /本周 0 \/ 5/);
+  assert.deepEqual([...study.matchAll(/<b[^>]*>(P\d)<\/b><strong>([^<]+)<\/strong>/g)].map(m => m.slice(1)), [
+    ['P0','风险决定仓位'], ['P0','失效条件前置'], ['P1','退出与重新介入'],
+    ['P1','提高模式纯度'], ['P2','建立统计优势']
+  ]);
+  assert.match(study, /胜率、盈亏比、期望值、最大回撤和违规成本/);
   assert.match(study, /start="16"/);
   assert.match(study, /start="20"/);
   assert.match(study, /start="29"/);
@@ -53,20 +61,20 @@ test('study checklist preserves 21 existing items and adds 11/30-12/04 weekly tr
     '题材大小判断','小主线','中主线','大主线','二三十个涨停'
   ]) assert.ok(study.includes(phrase), phrase);
   assert.doesNotMatch(study, /《龙头信仰》\s*19/);
-  assert.equal(new Set(values).size, 30);
+  assert.equal(new Set(values).size, 35);
   assert.deepEqual([...study.matchAll(/class="study-no">(\d+)</g)].map(match => Number(match[1])), Array.from({length: 30}, (_, i) => i + 1));
   for (const phrase of ['长期学习任务', '时间允许时', '10–20篇', '中金证券', '国泰君安', '中信证券', '招商证券', '定期复盘自己的交割单', '哪里做对、哪里做错', '挖地三尺', '不只看盈亏']) assert.ok(study.includes(phrase), phrase);
-  assert.doesNotMatch(html, /(?:19|21|25|27)项学习清单/);
-  assert.equal((html.match(/data-label="30项学习清单"/g) || []).length, 2);
+  assert.doesNotMatch(html, /(?:19|21|25|27|30)项学习清单/);
+  assert.equal((html.match(/data-label="35项学习清单"/g) || []).length, 2);
 });
 
 function mount(raw, unavailable = false) {
   const boxes = values.map(value => ({value, checked: false}));
-  const output = {textContent: ''};
+  const output = {textContent: ''}, weekly = {textContent: ''};
   let onChange, stored = raw, writes = 0;
   const section = {
-    querySelectorAll: () => boxes,
-    querySelector: () => output,
+    querySelectorAll: selector => selector.startsWith('.focus-list') ? boxes.filter(box => focus.includes(box.value)) : boxes,
+    querySelector: selector => selector === '.focus-count' ? weekly : output,
     addEventListener: (event, callback) => { assert.equal(event, 'change'); onChange = callback; }
   };
   vm.runInNewContext(script, {
@@ -76,19 +84,35 @@ function mount(raw, unavailable = false) {
       setItem: (name, value) => { assert.equal(name, key); if (unavailable) throw new Error('storage unavailable'); stored = value; writes++; }
     }
   });
-  return {boxes, output, change: () => onChange(), saved: () => stored, writes: () => writes};
+  return {boxes, output, weekly, change: () => onChange(), saved: () => stored, writes: () => writes};
 }
+
+test('this week starts empty for a returning reader and is included in the total after reload', () => {
+  const page = mount(JSON.stringify([...original, ...added, ...weekly1204, ...longTerm]));
+  assert.equal(page.output.textContent, '已完成 30 / 35');
+  assert.equal(page.weekly.textContent, '本周 0 / 5');
+  assert.equal(page.writes(), 0);
+  page.boxes[0].checked = true;
+  page.change();
+  const restored = mount(page.saved());
+  assert.equal(restored.weekly.textContent, '本周 1 / 5');
+  assert.equal(restored.output.textContent, '已完成 31 / 35');
+  restored.boxes[0].checked = false;
+  restored.change();
+  assert.equal(restored.weekly.textContent, '本周 0 / 5');
+  assert.equal(restored.output.textContent, '已完成 30 / 35');
+});
 
 test('old completed items survive new exercises and a reload', () => {
   const page = mount(JSON.stringify(['philosophy', 'tape', 'risk']));
-  assert.equal(page.output.textContent, '已完成 3 / 30');
+  assert.equal(page.output.textContent, '已完成 3 / 35');
   assert.equal(page.writes(), 0);
   assert.ok(page.boxes.filter(box => added.includes(box.value)).every(box => !box.checked));
   page.boxes.find(box => box.value === added[0]).checked = true;
   page.change();
-  assert.equal(page.output.textContent, '已完成 4 / 30');
+  assert.equal(page.output.textContent, '已完成 4 / 35');
   assert.deepEqual(JSON.parse(page.saved()), ['philosophy','tape','risk',added[0]]);
-  assert.equal(mount(page.saved()).output.textContent, '已完成 4 / 30');
+  assert.equal(mount(page.saved()).output.textContent, '已完成 4 / 35');
   page.boxes.find(box => box.value === 'tape').checked = false;
   page.change();
   assert.deepEqual(JSON.parse(page.saved()), ['philosophy','risk',added[0]]);
@@ -96,23 +120,24 @@ test('old completed items survive new exercises and a reload', () => {
 
 test('new 11/30-12/04 tasks persist without resetting the previous 21 completed items', () => {
   const page = mount(JSON.stringify([...original, ...added, ...longTerm]));
-  assert.equal(page.output.textContent, '已完成 21 / 30');
+  assert.equal(page.output.textContent, '已完成 21 / 35');
   assert.ok(page.boxes.filter(box => weekly1204.includes(box.value)).every(box => !box.checked));
   assert.ok(page.boxes.filter(box => longTerm.includes(box.value)).every(box => box.checked));
   for (const box of page.boxes) box.checked = true;
   page.change();
   assert.deepEqual(JSON.parse(page.saved()), values);
-  assert.equal(mount(page.saved()).output.textContent, '已完成 30 / 30');
+  assert.equal(mount(page.saved()).output.textContent, '已完成 35 / 35');
+  assert.equal(mount(page.saved()).weekly.textContent, '本周 5 / 5');
   page.boxes.find(box => box.value === weekly1204[0]).checked = false;
   page.change();
-  assert.equal(mount(page.saved()).output.textContent, '已完成 29 / 30');
+  assert.equal(mount(page.saved()).output.textContent, '已完成 34 / 35');
 });
 
-test('malformed or unavailable storage does not prevent the 30-item checklist working', () => {
-  for (const raw of ['broken json', '{}', null]) assert.equal(mount(raw).output.textContent, '已完成 0 / 30');
+test('malformed or unavailable storage does not prevent the 35-item checklist working', () => {
+  for (const raw of ['broken json', '{}', null]) assert.equal(mount(raw).output.textContent, '已完成 0 / 35');
   const page = mount(null, true);
   page.boxes[29].checked = true;
   assert.doesNotThrow(() => page.change());
-  assert.equal(page.output.textContent, '已完成 1 / 30');
+  assert.equal(page.output.textContent, '已完成 1 / 35');
 });
 

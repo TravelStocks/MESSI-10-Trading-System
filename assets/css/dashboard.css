@@ -552,7 +552,7 @@ strong {
   color: #ffffff;
 }
 
-/* 02 龙头信仰 15 项学习清单（严格复用 #leader-study 约定，去长描述） */
+/* 02 学习清单 */
 .study-progress {
   font-family: var(--font-mono);
   font-size: 13.5px;
@@ -602,14 +602,14 @@ strong {
   flex-shrink: 0;
 }
 
-.study-text {
+.study-no + span {
   font-size: 14px;
   line-height: 1.5;
   color: var(--ink);
   font-weight: 600;
 }
 
-.study-text small {
+.study-grid small {
   display: block;
   font-size: 12px;
   font-weight: 400;
@@ -661,6 +661,41 @@ strong {
 
 .study-grid-weekly > .study-item-wide {
   grid-column: 1 / -1;
+}
+
+.focus-head {
+  margin-top: 0;
+  border-top: 2px solid var(--green);
+}
+
+.focus-head h3 { font-size: 18px; }
+.focus-count { font: 700 14px/1.5 var(--font-mono); color: var(--green); }
+#weekly-focus { scroll-margin-top: calc(var(--header-height, 56px) + 66px); }
+
+.study-grid.focus-list {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 8px;
+}
+
+.focus-list label {
+  display: grid;
+  grid-template-columns: 20px 36px 9em minmax(0, 1fr);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.focus-list b { font-family: var(--font-mono); color: var(--green); }
+.focus-list .p0 { color: var(--red); }
+.focus-list .p1 { color: var(--amber); }
+.focus-list span { color: var(--ink-soft); }
+.focus-list label:has(:checked) { background: var(--green-soft); }
+
+@media (max-width: 760px) {
+  .focus-list label {
+    grid-template-columns: 18px 28px 1fr;
+    row-gap: 2px;
+  }
+  .focus-list span { grid-column: 2 / -1; font-size: 14px; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
 }
 
 /* 03 当前龙头执行体系 */
