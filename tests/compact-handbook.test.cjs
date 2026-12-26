@@ -36,10 +36,13 @@ test('current risk language and rule boundaries survive shortening', () => {
   assert.doesNotMatch(html,/非主模式合计20%|周(?:内|单位净值|净值)?高点回撤|周初净值计入当周高点/);
 });
 
-test('all ten decision steps and four rhythms are represented', () => {
-  const chain=html.match(/<ol class="ten-steps"[\s\S]*?<\/ol>/)[0];
-  assert.equal((chain.match(/<li>/g)||[]).length,10);
-  for(const step of ['天时','地利','题材','阶段','个股','地位','模式','仓位','买点','卖点']) assert.ok(chain.includes(step));
+test('opening and worldview put invalidation and risk before sizing', () => {
+  const paths=[...html.matchAll(/<p class="decision-path">(.+?)<\/p>/g)];
+  assert.equal(paths.length,2);
+  for(const [,line] of paths) assert.equal(line.replace(/<[^>]+>/g,''),'天时 → 地利 → 人和 → 失效条件 → 最大风险 → 仓位 → 买点 → 卖点');
+  assert.ok(paths[0].index < html.indexOf('id="full-handbook-entry"'));
+  assert.ok(paths[1].index > html.indexOf('id="worldview"'));
+  assert.match(html,/题材与阶段[\s\S]*个股与地位/);
   for(const rhythm of ['强 → 弱 → 强','强 → 强 → 弱 → 强','强 → 弱 → 弱 → 强','一直不弱']) assert.ok(html.includes(rhythm));
 });
 
@@ -52,8 +55,8 @@ test('one comparison table exposes three modes across the six requested dimensio
   assert.equal((head.match(/scope="col"/g)||[]).length,4);
   for(const mode of ['题材第一波主升二阶段连板龙','龙头二波','抱团龙','补涨三板龙']) assert.ok(head.includes(mode));
   const rows=[...table.matchAll(/<tr data-dimension="([^"]+)">([\s\S]*?)<\/tr>/g)];
-  assert.deepEqual(rows.map(r=>r[1]),['weather','stage','entry','position','exit','invalid']);
-  assert.deepEqual(rows.map(r=>r[2].match(/scope="row">([^<]+)/)[1]),['适用天时','题材阶段','买点','仓位','卖点','失效条件']);
+  assert.deepEqual(rows.map(r=>r[1]),['weather','stage','invalid','risk','position','entry','exit']);
+  assert.deepEqual(rows.map(r=>r[2].match(/scope="row">([^<]+)/)[1]),['适用天时','题材阶段','失效条件','最大风险','仓位','买点','卖点']);
   for(const row of rows) assert.equal((row[2].match(/<td data-label=/g)||[]).length,3);
   assert.doesNotMatch(html,/<dl class="mode-list">/);
   const foot=table.match(/<tfoot>[\s\S]*?<\/tfoot>/)[0];
@@ -137,7 +140,9 @@ test('the shortened page does not load obsolete injected rule copies', () => {
   assert.doesNotMatch(html,/<script[^>]+(?:october-lessons|trading-lists|life-strategy\/app)/);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
-  for(const [,url] of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(root,url)),url);
+  for(const [,url] of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)) {
+    assert.ok(fs.existsSync(path.resolve(root, url.split('?')[0])), url);
+  }
 });
 
 test('monthly 15 percent is a caution warning, not an automatic entry ban', () => {
