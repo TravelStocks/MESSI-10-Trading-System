@@ -71,7 +71,7 @@ test('five priority exercises come first and preserve all 30 existing tasks', ()
 function mount(raw, unavailable = false) {
   const boxes = values.map(value => ({value, checked: false}));
   const output = {textContent: ''}, weekly = {textContent: ''};
-  let onChange, stored = raw, writes = 0;
+  let onStorage, onChange, stored = raw, writes = 0;
   const section = {
     querySelectorAll: selector => selector.startsWith('.focus-list') ? boxes.filter(box => focus.includes(box.value)) : boxes,
     querySelector: selector => selector === '.focus-count' ? weekly : output,
@@ -79,12 +79,13 @@ function mount(raw, unavailable = false) {
   };
   vm.runInNewContext(script, {
     document: {getElementById: id => id === 'leader-study' ? section : null},
+    window: {addEventListener: (event, handler) => { assert.equal(event, 'storage'); onStorage = handler; }},
     localStorage: {
       getItem: name => { assert.equal(name, key); if (unavailable) throw new Error('storage unavailable'); return stored; },
       setItem: (name, value) => { assert.equal(name, key); if (unavailable) throw new Error('storage unavailable'); stored = value; writes++; }
     }
   });
-  return {boxes, output, weekly, change: () => onChange(), saved: () => stored, writes: () => writes};
+  return {boxes, output, weekly, sync(data) { stored = data; onStorage({key}); }, change: () => onChange(), saved: () => stored, writes: () => writes};
 }
 
 test('this week starts empty for a returning reader and is included in the total after reload', () => {
@@ -139,5 +140,17 @@ test('malformed or unavailable storage does not prevent the 35-item checklist wo
   page.boxes[29].checked = true;
   assert.doesNotThrow(() => page.change());
   assert.equal(page.output.textContent, '已完成 1 / 35');
+});
+
+test('weekly focus links to the detailed exercises and receives progress from the handbook', () => {
+  assert.ok(study.includes('../MESSI-10-Trading-Library/handbook/#leader-study-week-1225'));
+  const page = mount(null);
+  page.sync(JSON.stringify([focus[1], 'risk', 'external-task']));
+  assert.equal(page.weekly.textContent, '本周 1 / 5');
+  assert.equal(page.output.textContent, '已完成 2 / 35');
+  assert.equal(page.writes(), 0);
+  page.boxes[0].checked = true;
+  page.change();
+  assert.deepEqual(JSON.parse(page.saved()), [focus[0], focus[1], 'risk', 'external-task']);
 });
 
