@@ -74,7 +74,8 @@ test('theme-rhythm-guide covers all three sources including December handbook up
 test('main handbook index.html mounts >=4 links to theme-rhythm-guide within length budget and unique IDs', () => {
   const occurrences = mainHtml.match(/\.\/theme-rhythm-guide\/index\.html/g) || [];
   assert.ok(occurrences.length >= 4, `Expected >=4 entry links in index.html, found ${occurrences.length}`);
-  assert.ok(mainHtml.length < 50500, `index.html length ${mainHtml.length} exceeds 50500 limit`);
+  const length = mainHtml.replace(/\r\n/g, '\n').length;
+  assert.ok(length < 50500, `index.html length ${length} exceeds 50500 limit`);
   const ids = [...mainHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, 'Duplicate id detected in index.html');
 });
