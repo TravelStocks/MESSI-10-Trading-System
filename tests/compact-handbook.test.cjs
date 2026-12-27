@@ -36,10 +36,15 @@ test('current risk language and rule boundaries survive shortening', () => {
   assert.doesNotMatch(html,/非主模式合计20%|周(?:内|单位净值|净值)?高点回撤|周初净值计入当周高点/);
 });
 
-test('opening and worldview put invalidation and risk before sizing', () => {
+test('opening and worldview use the same thirteen steps before placing an order', () => {
   const paths=[...html.matchAll(/<p class="decision-path">(.+?)<\/p>/g)];
   assert.equal(paths.length,2);
-  for(const [,line] of paths) assert.equal(line.replace(/<[^>]+>/g,''),'天时 → 地利 → 人和 → 失效条件 → 最大风险 → 仓位 → 买点 → 卖点');
+  assert.equal((html.match(/data-label="交易决策十三步"/g)||[]).length,2);
+  assert.match(html,/<h2 id="worldview-title">交易决策十三步<\/h2>/);
+  for(const [,line] of paths) {
+    assert.equal(line.replace(/<[^>]+>/g,''),'天时 → 地利 → 人和 → 题材 → 阶段 → 个股 → 地位 → 模式 → 失效条件 → 最大风险 → 仓位 → 买点 → 卖点');
+    assert.ok(line.includes('<strong>失效条件 → 最大风险</strong>'));
+  }
   assert.ok(paths[0].index < html.indexOf('id="full-handbook-entry"'));
   assert.ok(paths[1].index > html.indexOf('id="worldview"'));
   assert.match(html,/题材与阶段[\s\S]*个股与地位/);

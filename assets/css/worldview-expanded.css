@@ -43,13 +43,14 @@
 .decision-path {
   margin: 12px 0 16px;
   color: var(--ink);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.85;
   word-break: keep-all;
   text-wrap: balance;
 }
 
+.decision-path > span { display: inline-block; }
 .decision-path strong { color: var(--red); white-space: nowrap; }
 #worldview nav { margin-bottom: 14px; }
 

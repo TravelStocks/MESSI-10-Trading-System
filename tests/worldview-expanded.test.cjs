@@ -24,6 +24,7 @@ test('the decision path and the expanded chapters use the same reading order', (
   for (const term of ['题材强度与题材预期', '题材持续性、节奏与阶段', '辨识度个股', '题材之间的竞争对流',
     '市场情绪锚定核心', 'rhythm-inline', 'theme-rhythm-guide/index.html']) assert.ok(place.includes(term), term);
   assert.ok(people.includes('wv-signal-title'));
+  assert.match(trade, /模式：[\s\S]*失效条件：[\s\S]*最大风险：[\s\S]*执行：/);
   assert.ok(trade.includes('href="#mode-comparison"') && trade.includes('href="#preorder-check"'));
 });
 
@@ -69,7 +70,7 @@ test('signal and logic definitions and all four combinations are directly readab
     '题材持续性与回流、梯队反馈、核心主动性及量价承接',
     '一次拉升或一笔大单不足以单独确认',
     '有逻辑 + 有信号', '有逻辑 + 没信号', '没逻辑 + 有信号', '没逻辑 + 没信号',
-    '继续检查环境、地位、买点、仓位和退出预案，不自动放行。',
+    '核对题材阶段与个股地位是否符合模式，再查失效条件和最大风险，不自动放行。',
     '不能靠逻辑硬扛下跌、追加摊成本，或拖延已触发的止损。',
     '不成为计划外买入理由', '不因跌得多、价格低或觉得应该反弹而寻找进场理由。',
   ]) assert.ok(text.includes(expected), expected);
