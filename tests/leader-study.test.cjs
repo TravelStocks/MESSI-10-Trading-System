@@ -39,9 +39,12 @@ test('five priority exercises come first and preserve all 30 existing tasks', ()
   assert.match(study, /15\s*项基础/);
   assert.match(study, /13\s*项训练/);
   assert.match(study, /重点训练 · 11\/30–12\/04/);
-  assert.equal((study.match(/本周重点训练/g) || []).length, 1);
+  assert.equal((study.match(/重点训练 · 12\/21–12\/27/g) || []).length, 1);
   assert.match(study, /本周 0 \/ 5/);
-  assert.deepEqual([...study.matchAll(/<b[^>]*>(P\d)<\/b><strong>([^<]+)<\/strong>/g)].map(m => m.slice(1)), [
+  const list = study.match(/<ol class="study-grid study-grid-weekly focus-list" aria-labelledby="weekly-focus">([\s\S]*?)<\/ol>/)[1];
+  assert.equal((list.match(/<small>/g) || []).length, 5);
+  assert.match(list, /class="study-item-wide".*mode-stats-1225/);
+  assert.deepEqual([...list.matchAll(/<b>(P\d)<\/b><span>([^<]+)<small>/g)].map(m => m.slice(1)), [
     ['P0','风险决定仓位'], ['P0','失效条件前置'], ['P1','退出与重新介入'],
     ['P1','提高模式纯度'], ['P2','建立统计优势']
   ]);
