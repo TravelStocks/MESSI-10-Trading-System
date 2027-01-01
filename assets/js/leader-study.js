@@ -21,7 +21,7 @@
     total.textContent = '已完成 ' + done.length + ' / ' + boxes.length;
     if (weekly) {
       const count = focus.filter(box => box.checked).length;
-      weekly.textContent = '本周 ' + count + ' / ' + focus.length;
+      weekly.textContent = '本组 ' + count + ' / ' + focus.length;
     }
     return done;
   }

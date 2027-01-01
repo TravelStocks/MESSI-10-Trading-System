@@ -57,7 +57,28 @@
   #week-1211 details p, #week-1211 details div { margin-inline: 4px; }
 }
 
-#cycle-guide { margin: 22px 0; font-size: 15px; line-height: 1.7; }
+#cycle-guide {
+  margin: 22px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  scroll-margin-top: calc(var(--header-height, 56px) + 66px);
+}
+#cycle-guide :is([role="tabpanel"], [role="tab"]) { scroll-margin-top: inherit; }
+#cycle-guide [role="tablist"] { scroll-margin-top: inherit; }
+#cycle-guide details { margin: 8px 0; border-block: 1px solid var(--line); }
+#cycle-guide summary {
+  padding: 10px 4px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+#cycle-guide summary:focus-visible, #week-1211 summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+#cycle-guide dt { color: var(--green); }
+#cycle-guide dd { color: var(--ink-soft); overflow-wrap: anywhere; }
 #cycle-guide h3 { font-size: 20px; margin: 0 0 10px; }
 #cycle-guide [role="tablist"] {
   display: grid;
@@ -93,7 +114,6 @@ html:has(#mainline-rhythm:target, #mainline-continuation:target, #minfa-rhythm:t
   margin: 18px 0;
   padding: 12px 0;
   border-block: 1px solid var(--line);
-  scroll-margin-top: inherit;
 }
 :is(#theme-strength, #minfa-rhythm) h4 { margin: 0; color: var(--green); font-size: 17px; }
 :is(#theme-strength, #minfa-rhythm) p { margin: 6px 0; font-size: 15px; line-height: 1.7; }
@@ -185,7 +205,12 @@ html:has(#mainline-rhythm:target, #mainline-continuation:target, #minfa-rhythm:t
 }
 @media print {
   #cycle-guide [role="tablist"] { display: none; }
-  #cycle-guide [role="tabpanel"] { display: block; }
+  #cycle-guide [role="tabpanel"] { display: block !important; }
+  #cycle-guide h4, #cycle-guide dt, #week-1211 summary { break-after: avoid; }
+  #cycle-guide dl, #week-1211 { display: block; }
+  #cycle-guide dd { padding-top: 0; border-top: 0; }
+  #week-1211 summary::after { display: none; }
+  #cycle-guide details summary { display: list-item; list-style: none; color: var(--ink); }
   :is(#cycle-guide, #minfa-rhythm) figure { break-inside: avoid; }
   #minfa-rhythm figure { display: none; }
 }

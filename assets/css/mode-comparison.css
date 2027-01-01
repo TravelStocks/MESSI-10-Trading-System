@@ -122,7 +122,7 @@
 }
 
 /* 移动端 <=700px：显式覆盖 dashboard.css <=640px 通用表样式，按维度连续呈现三模式 */
-@media (max-width: 700px) {
+@media screen and (max-width: 700px) {
   .mode-comparison-wrap { margin: 14px 0 18px; }
   .mode-comparison { display: block; table-layout: auto; border-top: 1px solid var(--line-strong, #bac4be); border-bottom: 1px solid var(--line-strong, #bac4be); }
   .mode-comparison caption { display: block; padding: 0 0 8px; font-size: 15.5px; }
@@ -171,8 +171,79 @@
     line-height: 1.4;
     color: var(--muted, #5c6864);
   }
+  .mode-comparison :is(tbody, tfoot) td[data-label][data-mode-name]::before {
+    content: attr(data-mode-name);
+  }
   .mode-comparison tbody td[data-label]:nth-of-type(1)::before,
   .mode-comparison tfoot td[data-label]:nth-of-type(1)::before { color: var(--green, #17634f); }
   .mode-comparison tbody td[data-label]:nth-of-type(2)::before,
   .mode-comparison tfoot td[data-label]:nth-of-type(2)::before { color: var(--blue, #075fad); }
+}
+
+#mode-allocation h3 { margin: 0 0 8px; font-size: 17px; }
+#mode-allocation h3 span { margin-left: 8px; font-size: 14px; color: var(--red); }
+#mode-allocation .mode-pct { font-size: 16px; color: var(--ink-soft); }
+.mode-comparison tbody tr[data-dimension="risk"] th[scope="row"] {
+  color: var(--red);
+  border-left: 2px solid var(--red);
+}
+.mode-comparison tr[data-dimension="risk"] td { background: #fef8f8; }
+.mode-comparison td [data-branch] + [data-branch] {
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+.mode-comparison td [data-branch] strong { color: var(--ink); }
+.mode-filter, .mode-current, .mode-column-title { display: none; }
+
+@media screen {
+  .mode-filter {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    background: var(--line);
+    gap: 1px;
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .mode-filter button {
+    padding: 6px 2px;
+    min-height: 44px;
+    font: 600 14px/1.5 var(--font-sans);
+    letter-spacing: 0;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-radius: 0;
+  }
+  .mode-filter button:hover { background: var(--green-soft); }
+  .mode-filter button[aria-pressed="true"] { background: var(--green); color: white; }
+  .mode-filter button:focus-visible { outline: 2px solid var(--blue); outline-offset: -4px; }
+  .mode-filter button[aria-pressed="true"]:focus-visible { outline-color: white; }
+  .mode-current { display: inline; color: var(--green); }
+  .mode-comparison .mode-omit,
+  .mode-comparison thead th:has(> .mode-column-title) > :not(.mode-column-title) { display: none; }
+  .mode-comparison .mode-column-title { display: block; }
+  .mode-comparison.mode-single thead,
+  .mode-comparison.mode-single :is(tbody, tfoot) td[data-label]::before { display: none; }
+  .mode-comparison.mode-single td [data-branch] { margin: 0; border: 0; padding: 0; }
+  .mode-comparison.mode-single :is(td, th) { padding-block: 9px; }
+  .mode-comparison.mode-single td { font-size: 15px; }
+}
+@media screen and (max-width: 760px) {
+  .mode-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #mode-allocation .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #mode-allocation .fact-cell { padding: 8px 6px; border: 0; border-bottom: 1px solid var(--line); }
+  #mode-allocation .fact-cell dd { display: block; }
+  #mode-allocation .fact-cell small { display: block; }
+  .mode-comparison.mode-single tbody tr,
+  .mode-comparison.mode-single tfoot tr { padding: 6px 0; }
+  .mode-comparison.mode-single :is(tbody, tfoot) th[scope="row"] { margin: 0; padding-block: 4px; }
+}
+@media print {
+  .mode-comparison { display: table; }
+  .mode-comparison thead { display: table-header-group; position: static; width: auto; height: auto; clip: auto; white-space: normal; }
+  .mode-comparison tbody, .mode-comparison tfoot { display: table-row-group; }
+  .mode-comparison tr { display: table-row; break-inside: avoid; }
+  .mode-comparison :is(td, th) { display: table-cell; }
+  .mode-comparison td[data-label]::before { content: none; }
+  .mode-comparison .mode-role::before { content: "侧重 · "; }
 }

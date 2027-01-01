@@ -1,36 +1,44 @@
-/* 04 · the four decisions stay in reading order at every width. */
+/* 04 · keep the last five execution steps together after the first eight. */
 #worldview {
   counter-reset: decision;
 }
 
-#worldview nav {
+#worldview nav.decision-path {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--green-soft);
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  background: var(--line);
+  gap: 1px;
   border-top: 2px solid var(--green);
+  border-bottom: 1px solid var(--line);
+  word-break: normal;
+  text-wrap: wrap;
 }
 
-#worldview nav a {
-  position: relative;
-  padding: 13px 8px;
+#worldview .decision-path a {
+  grid-column: span 5;
+  padding: 9px 4px;
   text-align: center;
   text-decoration: none;
   color: var(--green);
-  font-size: 19px;
-  line-height: 1.4;
-  font-weight: 750;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 700;
 }
-
-#worldview nav a:hover { text-decoration: underline; }
-#worldview nav a:not(:last-child)::after {
-  content: "→";
-  position: absolute;
-  top: 50%;
-  right: 0;
-  transform: translate(50%, -50%);
-  font-weight: 400;
-  color: #548275;
+#worldview .decision-path a:nth-child(n+9) {
+  grid-column: span 4;
+  background: var(--green-soft);
 }
+#worldview .decision-path a:has(strong) { background: var(--red-soft); }
+#worldview .decision-path a::before {
+  content: attr(data-steps);
+  margin-right: 5px;
+  color: var(--muted);
+  font: 600 12px/1.5 var(--font-mono);
+}
+#worldview .decision-path a:hover { background: var(--blue-soft); text-decoration: underline; }
+#worldview .decision-path strong { white-space: normal; }
+#wv-trade strong a { color: inherit; }
 
 #worldview nav small {
   display: block;
@@ -205,7 +213,127 @@
 
 #wv-trade p { margin: 6px 0; }
 #wv-trade a { font-size: 15px; font-weight: 600; }
+#wv-trade p[data-step] {
+  margin: 0;
+  padding: 10px 0 10px 68px;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+#wv-trade p[data-step]::before {
+  content: attr(data-step);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  font: 700 14px/1.4 var(--font-mono);
+  color: var(--green);
+}
+#wv-trade p:is([data-step="09"], [data-step="10"]) strong { color: var(--red); }
+#wv-trade > a { display: inline-block; padding-block: 10px; }
 #mode-comparison { scroll-margin-top: calc(var(--header-height, 56px) + 64px); }
+
+/* Weekly limits and the separate monthly caution must not read as one rule. */
+#preorder-check .week-gate {
+  border: 0;
+  padding: 0;
+  margin-bottom: 14px;
+  background: var(--surface);
+}
+#preorder-check .week-gate p { font-size: 14.5px; line-height: 1.7; }
+#preorder-check .week-gate-title {
+  margin-bottom: 8px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--red);
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 16px;
+}
+#preorder-check [data-monthly-risk-rule] {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+#preorder-check [data-monthly-risk-rule] small {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.preorder-plan {
+  padding: 12px 0;
+  border-top: 2px solid var(--green);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.preorder-plan > a { font-weight: 700; }
+.preorder-plan ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 16px;
+  margin: 6px 0;
+  padding: 0;
+  list-style-position: inside;
+}
+.preorder-plan li { grid-column: span 2; padding: 6px 0; }
+.preorder-plan li::marker { font: 700 14px var(--font-mono); color: var(--green); }
+.preorder-plan li:nth-child(-n+2) {
+  grid-column: span 3;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.preorder-plan li:nth-child(-n+2)::marker, .preorder-plan strong { color: var(--red); }
+.preorder-plan strong { margin-right: 8px; }
+.preorder-plan .week-gate-kicker { margin: 0; font-size: 14px; }
+.preorder-examples { border-block: 1px solid var(--line); margin-bottom: 18px; }
+.preorder-examples summary { color: var(--blue); font-size: 14px; padding: 10px 0; font-weight: 600; }
+#preorder-check .preorder-question { padding-inline: 6px; }
+#preorder-check .preorder-question input {
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  accent-color: var(--ink-soft);
+}
+#preorder-check .preorder-question:has(input:checked) { background: var(--surface-soft); }
+#preorder-check .preorder-q-body span { color: var(--ink-soft); font-size: 14px; }
+#preorder-check .preorder-actions output {
+  flex: 1 1 240px;
+  font: 400 14px/1.65 var(--font-sans);
+  color: var(--ink-soft);
+}
+#preorder-check .preorder-actions output span:first-child {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#preorder-check .preorder-actions button { min-height: 44px; font-size: 14px; }
+#preorder-check :is(summary, input, button):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+#preorder-check .preorder-stop { font-size: 14px; margin-top: 4px; }
+#preorder-check .preorder-stop strong { color: var(--red); }
+
+@media (max-width: 640px) {
+  #worldview nav.decision-path { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #worldview .decision-path a:nth-child(n) { grid-column: span 3; min-height: 44px; }
+  #worldview .decision-path a:nth-child(n+11) { grid-column: span 2; }
+  #worldview .decision-path small { margin-top: 0; }
+  #wv-trade p[data-step] { padding: 9px 0; }
+  #wv-trade p[data-step]::before { position: static; margin-right: 8px; }
+  .preorder-plan ol { column-gap: 6px; }
+  .preorder-plan li:nth-child(-n+2) { grid-column: 1 / -1; }
+  #preorder-check .preorder-question {
+    grid-template-columns: 20px 20px minmax(0, 1fr);
+    gap: 7px;
+    padding-inline: 2px;
+  }
+  #preorder-check .preorder-actions { gap: 6px; }
+}
+@media print {
+  #preorder-check .preorder-actions button { display: none; }
+  #preorder-check :is(.preorder-plan, .preorder-question, .preorder-actions, .thumb-fig),
+  #wv-trade p { break-inside: avoid; }
+  #preorder-check :is(h3, summary, .week-gate-title) { break-after: avoid; }
+}
 
 @media (max-width: 900px), (min-width: 1025px) and (max-width: 1180px) {
   .decision-path { font-size: 17px; }

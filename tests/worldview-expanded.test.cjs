@@ -5,16 +5,19 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const worldview = html.slice(html.indexOf('<section class="section-block" id="worldview"'), html.indexOf('<section class="section-block" id="preorder-check"'));
+const worldview = html.match(/<section\b[^>]*\sid="worldview"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
 const text = worldview.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
 
 test('the decision path and the expanded chapters use the same reading order', () => {
   const ids = ['wv-time', 'wv-place', 'wv-people', 'wv-trade'];
   const labels = ['天时', '地利', '人和', '交易'];
-  const links = [...worldview.matchAll(/<a href="#(wv-[a-z]+)">([^<]+)/g)];
-  const chapters = [...worldview.matchAll(/<article id="(wv-[a-z]+)">([\s\S]*?)<\/article>/g)];
-  assert.deepEqual(links.map(m => m[1]), ids);
-  assert.deepEqual(links.map(m => m[2]), labels);
+  const path = worldview.match(/<nav\b[^>]*class="decision-path"[^>]*>[\s\S]*?<\/nav>/)[0];
+  const links = [...path.matchAll(/<a\b[^>]*\shref="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.equal(links.length, 13);
+  const chapterLinks = links.filter(m => ids.includes(m[1]));
+  const chapters = [...worldview.matchAll(/<article\b[^>]*\sid="(wv-[a-z]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(chapterLinks.map(m => m[1]), ids);
+  assert.deepEqual(chapterLinks.map(m => m[2].split('<small>')[0]), ['天时','地利','人和','模式']);
   assert.deepEqual(chapters.map(m => m[1]), ids);
   chapters.forEach((m, i) => assert.ok(m[2].includes('<h3>' + labels[i])));
   const [time, place, people, trade] = chapters.map(m => m[2]);
@@ -22,9 +25,21 @@ test('the decision path and the expanded chapters use the same reading order', (
     assert.equal((body.match(/<li><strong>0\d /g) || []).length, count);
   }
   for (const term of ['题材强度与题材预期', '题材持续性、节奏与阶段', '辨识度个股', '题材之间的竞争对流',
-    '市场情绪锚定核心', 'rhythm-inline', 'theme-rhythm-guide/index.html']) assert.ok(place.includes(term), term);
+    '市场情绪锚定核心', 'rhythm-inline']) assert.ok(place.includes(term), term);
+  const home = 'https://travelstocks.github.io/MESSI-10-Trading-System/';
+  const topics = [...place.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>([^<]*)<\/a>/g)].filter(([,href]) => {
+    const url = new URL(href, home);
+    return url.origin + url.pathname.replace(/\/index\.html$/, '/') === home + 'theme-rhythm-guide/';
+  });
+  assert.equal(topics.length, 1);
+  assert.match(topics[0][2], /题材节奏专题/);
   assert.ok(people.includes('wv-signal-title'));
-  assert.match(trade, /模式：[\s\S]*失效条件：[\s\S]*最大风险：[\s\S]*执行：/);
+  assert.match(trade.replace(/<[^>]+>/g,''), /08 模式：[\s\S]*09 失效条件：[\s\S]*10 最大风险：[\s\S]*11 仓位：[\s\S]*12–13 执行：/);
+  assert.deepEqual([...trade.matchAll(/<a\b[^>]*\shref="#([^"]+)"/g)].map(m=>m[1]),
+    ['mode-map','compare-invalid','compare-risk','compare-position','compare-entry','compare-exit','mode-comparison','preorder-check']);
+  assert.match(trade, /未买撤计划，已持有按预案处理可卖仓位。/);
+  assert.match(trade, /止损价不保证成交。/);
+  assert.match(trade, /新开、加仓、清仓后重开都要重新核算。/);
   assert.ok(trade.includes('href="#mode-comparison"') && trade.includes('href="#preorder-check"'));
 });
 

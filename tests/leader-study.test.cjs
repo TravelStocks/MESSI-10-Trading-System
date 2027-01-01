@@ -24,24 +24,59 @@ const longTerm = ['research-report-reading','trade-statement-deep-review'];
 const focus = ['risk-sizing-1225', 'invalidation-1225', 'reentry-1225', 'mode-purity-1225', 'mode-stats-1225', 'trend-support-1225', 'retreat-veto-1225', 'weak-market-flat-1225', 'catch-up-23-1225'];
 const values = [...study.matchAll(/<input\b[^>]*type="checkbox"[^>]*value="([^"]+)"/g)].map(match => match[1]);
 const key = 'messi10:leader-faith:study:v1';
+const home = 'https://travelstocks.github.io/MESSI-10-Trading-System/';
+function targets(source) {
+  return [...source.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(([, href]) => {
+    const url = new URL(href, home);
+    return url.origin + url.pathname.replace(/\/index\.html$/, '/') + url.hash;
+  });
+}
 
-test('growth follows the checklist without becoming an extra task', () => {
-  assert.equal((html.match(/href="#learning-progress"/g) || []).length, 2);
-  const growth = html.indexOf('<section id="learning-progress"');
-  assert.ok(growth > html.indexOf('trade-statement-deep-review') && growth < html.indexOf('<section class="section-block" id="leader-essence"'));
-  assert.ok(html.includes('../MESSI-10-Trading-Library/handbook/assets/js/growth.js'));
-  assert.ok(html.includes('../MESSI-10-Trading-Library/handbook/assets/css/growth.css'));
+test('growth is reachable once per menu and from long-term study, without adding a task', () => {
+  const growth = html.match(/<section\b[^>]*\sid="learning-progress"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(growth && !study.includes(growth));
+  assert.doesNotMatch(growth, /type="checkbox"/);
+  for (const menu of ['toc-nav', 'mobile-toc-nav']) {
+    const nav = html.match(new RegExp('<nav class="' + menu + '"[^>]*>[\\s\\S]*?</nav>'))[0];
+    assert.equal(targets(nav).filter(url => url === home + '#learning-progress').length, 1, menu);
+  }
+  const longGroup = study.match(/<h3\b[^>]*id="leader-study-long-term"[\s\S]*?<\/ol>/)[0];
+  assert.equal(targets(longGroup).filter(url => url === home + '#learning-progress').length, 1);
+  assert.equal(targets(html).filter(url => url === home + '#learning-progress').length, 3);
+  for (const asset of ['js/growth.js','css/growth.css']) {
+    const expected = new URL('../MESSI-10-Trading-Library/handbook/assets/' + asset, home);
+    const assets = [...html.matchAll(/<(?:link|script)\b[^>]*\s(?:src|href)="([^"]+)"/g)];
+    assert.equal(assets.filter(([,src]) => new URL(src, home).href.split('?')[0] === expected.href).length, 1, asset);
+  }
 });
 
-test('nine exercises follow 11/30-12/04 and precede long-term tasks', () => {
+test('all five groups retain their own tasks, dates, links and numbering', () => {
   assert.deepEqual(values, [...original, ...added, ...weekly1204, ...focus, ...longTerm]);
   assert.match(study, /已完成 0 \/ 39/);
   assert.match(study, /15\s*项基础/);
-  assert.match(study, /13\s*项训练/);
-  assert.match(study, /重点训练 · 11\/30–12\/04/);
-  assert.equal((study.match(/重点训练 · 12\/21–12\/27/g) || []).length, 1);
-  assert.match(study, /本周 0 \/ 9/);
-  const list = study.match(/<ol class="study-grid study-grid-weekly focus-list" aria-labelledby="weekly-focus">([\s\S]*?)<\/ol>/)[1];
+  const groups = [
+    ['study-basics', '《龙头信仰》15项基础', original],
+    ['leader-study-week-1127', '往期训练 · 2026/11/23–11/27', added],
+    ['leader-study-week-1204', '往期训练 · 2026/11/30–12/04', weekly1204],
+    ['weekly-focus', '重点训练 · 2026/12/21–12/27', focus],
+    ['leader-study-long-term', '长期学习任务', longTerm]
+  ];
+  const nav = study.match(/<nav\b[^>]*class="study-index"[^>]*>[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual(targets(nav).sort(), groups.map(([id]) => home + '#' + id).sort());
+  const lists = [...study.matchAll(/<h3\b[^>]*\sid="([^"]+)"[^>]*>([^<]+)<\/h3>([\s\S]*?)<ol\b([^>]*)>([\s\S]*?)<\/ol>/g)];
+  assert.equal(lists.length, 5);
+  const counts = lists.map(([,id,title,,attrs,body], i) => {
+    const tasks = [...body.matchAll(/<input\b[^>]*type="checkbox"[^>]*value="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual([id,title,tasks], groups[i]);
+    assert.equal(/\bfocus-list\b/.test(attrs), id === 'weekly-focus');
+    return tasks.length;
+  });
+  assert.deepEqual(counts, [15,4,9,9,2]);
+  assert.equal(counts[1] + counts[2], 13);
+  assert.equal(study.split('重点训练 · 2026/12/21–12/27').length - 1, 1);
+  assert.match(lists[3][3], /<output\b[^>]*class="focus-count"[^>]*>本组 0 \/ 9<\/output>/);
+  assert.match(lists[3][4], /aria-labelledby="weekly-focus"/);
+  const list = lists[3][5];
   assert.equal((list.match(/<small>/g) || []).length, 9);
   assert.match(list, /class="study-item-wide".*mode-stats-1225/);
   assert.deepEqual([...list.matchAll(/<b>(P\d)<\/b><span>([^<]+)<small>/g)].map(m => m.slice(1)), [
@@ -56,9 +91,9 @@ test('nine exercises follow 11/30-12/04 and precede long-term tasks', () => {
   assert.match(study, /start="16"/);
   assert.match(study, /start="20"/);
   assert.match(study, /start="29"/);
-  assert.ok(study.indexOf('本周重点训练 · 11/30–12/04') < study.indexOf('本周重点训练 · 12/21–12/27'));
-  assert.ok(study.includes('https://travelstocks.github.io/weekly-monthly-quarterly-yearly-trading-review/2026-11-23_2026-11-27/#style-plan'));
-  assert.ok(study.includes('https://travelstocks.github.io/weekly-monthly-quarterly-yearly-trading-review/2026-11-30_2026-12-04/#core-lessons'));
+  const review = 'https://travelstocks.github.io/weekly-monthly-quarterly-yearly-trading-review/';
+  assert.deepEqual(targets(lists[1][3]), [review + '2026-11-23_2026-11-27/#style-plan']);
+  assert.deepEqual(targets(lists[2][3]), [review + '2026-11-30_2026-12-04/#core-lessons']);
   for (const phrase of ['盘口与筹码','两至三个交易日','大局观','极简条件预案','主导风格','赚钱效应','失效与预算']) assert.ok(study.includes(phrase), phrase);
   for (const phrase of [
     '主线级别与强回流双重验证','弃子争先','核心低吸模式','弹性核心(20cm)','主板核心',
@@ -96,19 +131,19 @@ function mount(raw, unavailable = false) {
   return {boxes, output, weekly, sync(data) { stored = data; onStorage({key}); }, change: () => onChange(), saved: () => stored, writes: () => writes};
 }
 
-test('this week starts empty for a returning reader and is included in the total after reload', () => {
+test('the focus group starts empty for a returning reader and is included in the total after reload', () => {
   const page = mount(JSON.stringify([...original, ...added, ...weekly1204, ...longTerm]));
   assert.equal(page.output.textContent, '已完成 30 / 39');
-  assert.equal(page.weekly.textContent, '本周 0 / 9');
+  assert.equal(page.weekly.textContent, '本组 0 / 9');
   assert.equal(page.writes(), 0);
   page.boxes.find(box => box.value === focus[0]).checked = true;
   page.change();
   const restored = mount(page.saved());
-  assert.equal(restored.weekly.textContent, '本周 1 / 9');
+  assert.equal(restored.weekly.textContent, '本组 1 / 9');
   assert.equal(restored.output.textContent, '已完成 31 / 39');
   restored.boxes.find(box => box.value === focus[0]).checked = false;
   restored.change();
-  assert.equal(restored.weekly.textContent, '本周 0 / 9');
+  assert.equal(restored.weekly.textContent, '本组 0 / 9');
   assert.equal(restored.output.textContent, '已完成 30 / 39');
 });
 
@@ -136,7 +171,7 @@ test('new 11/30-12/04 tasks persist without resetting the previous 21 completed 
   page.change();
   assert.deepEqual(JSON.parse(page.saved()), values);
   assert.equal(mount(page.saved()).output.textContent, '已完成 39 / 39');
-  assert.equal(mount(page.saved()).weekly.textContent, '本周 9 / 9');
+  assert.equal(mount(page.saved()).weekly.textContent, '本组 9 / 9');
   page.boxes.find(box => box.value === weekly1204[0]).checked = false;
   page.change();
   assert.equal(mount(page.saved()).output.textContent, '已完成 38 / 39');
@@ -151,10 +186,13 @@ test('malformed or unavailable storage does not prevent the 39-item checklist wo
 });
 
 test('weekly focus links to the detailed exercises and receives progress from the handbook', () => {
-  assert.ok(study.includes('../MESSI-10-Trading-Library/handbook/#leader-study-week-1225'));
+  const detail = 'https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/#leader-study-week-1225';
+  const group = study.match(/<h3\b[^>]*id="weekly-focus"[\s\S]*?<\/ol>/)[0];
+  assert.deepEqual(targets(group), [detail]);
+  assert.equal(targets(html).filter(url => url === detail).length, 1);
   const page = mount(null);
   page.sync(JSON.stringify([focus[1], 'risk', 'external-task']));
-  assert.equal(page.weekly.textContent, '本周 1 / 9');
+  assert.equal(page.weekly.textContent, '本组 1 / 9');
   assert.equal(page.output.textContent, '已完成 2 / 39');
   assert.equal(page.writes(), 0);
   page.boxes.find(box => box.value === focus[0]).checked = true;
@@ -164,14 +202,14 @@ test('weekly focus links to the detailed exercises and receives progress from th
 
 test('the original five stay checked while the four new exercises start unchecked', () => {
   const page = mount(JSON.stringify(focus.slice(0, 5)));
-  assert.equal(page.weekly.textContent, '本周 5 / 9');
+  assert.equal(page.weekly.textContent, '本组 5 / 9');
   for (const id of focus.slice(5)) {
     const box = page.boxes.find(item => item.value === id);
     assert.equal(box.checked, false);
     box.checked = true;
   }
   page.change();
-  assert.equal(mount(page.saved()).weekly.textContent, '本周 9 / 9');
+  assert.equal(mount(page.saved()).weekly.textContent, '本组 9 / 9');
   for (const text of ['不单押', '真掉队', '有承接', '约 10%', '两只不同核心', '直接停手', '地利再强，我也不开新仓', '补涨龙只做二进三', '三进四']) {
     assert.ok(study.includes(text), text);
   }

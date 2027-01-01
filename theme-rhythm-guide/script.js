@@ -14,6 +14,13 @@
   var progressEl = document.getElementById('progress');
   var backTopBtn = document.getElementById('backTop');
   var mobileToc = document.querySelector('.mobile-toc');
+  var compact = window.matchMedia('(max-width: 860px)');
+  var tocCurrent = mobileToc.querySelector('summary small');
+  function setTocLayout() {
+    mobileToc.open = !compact.matches;
+  }
+  setTocLayout();
+  compact.addEventListener('change', setTocLayout);
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link[href^="#"]'));
   var sectionIds = [];
   tocLinks.forEach(function (link) {
@@ -54,8 +61,11 @@
     tocLinks.forEach(function (link) {
       var match = link.getAttribute('href') === '#' + activeId;
       link.classList.toggle('is-active', match);
-      if (match) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+      if (match) {
+        link.setAttribute('aria-current', 'location');
+        var label = link.lastChild.textContent;
+        if (tocCurrent.textContent !== label) tocCurrent.textContent = label;
+      } else link.removeAttribute('aria-current');
     });
   }
 
@@ -81,7 +91,7 @@
   if (mobileToc) {
     mobileToc.addEventListener('click', function (e) {
       var link = e.target.closest('a[href^="#"]');
-      if (link && mobileToc.hasAttribute('open')) {
+      if (link && compact.matches && mobileToc.open) {
         mobileToc.removeAttribute('open');
       }
     });
@@ -302,11 +312,34 @@
     });
   }
 
+  // 引用案例时先显露对应面板，保留原有标签、键盘切换与展开对照。
+  function revealCase() {
+    var target = document.getElementById(window.location.hash.slice(1));
+    if (!target || !caseLibrary.contains(target)) return;
+    var idx = casePanels.indexOf(target.closest('.case-panel'));
+    if (idx < 0) idx = caseTabs.indexOf(target);
+    if (idx < 0) return;
+    activeTabIndex = idx;
+    allExpanded = false;
+    applyTabState();
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', revealCase);
+  revealCase();
+
+  function selectCase(idx) {
+    activeTabIndex = idx;
+    allExpanded = false;
+    applyTabState();
+    var current = document.getElementById(window.location.hash.slice(1));
+    if (current && caseLibrary.contains(current) && current !== caseLibrary) {
+      history.replaceState(null, '', '#' + casePanels[idx].id);
+    }
+  }
+
   caseTabs.forEach(function (tab, idx) {
     tab.addEventListener('click', function () {
-      activeTabIndex = idx;
-      allExpanded = false;
-      applyTabState();
+      selectCase(idx);
     });
     tab.addEventListener('keydown', function (e) {
       var next = null;
@@ -316,9 +349,7 @@
       else if (e.key === 'End') next = caseTabs.length - 1;
       if (next !== null) {
         e.preventDefault();
-        activeTabIndex = next;
-        allExpanded = false;
-        applyTabState();
+        selectCase(next);
         caseTabs[next].focus();
       }
     });

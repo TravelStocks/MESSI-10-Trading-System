@@ -9,6 +9,14 @@ const guideHtml = readFileSync(join(guideDir, 'index.html'), 'utf8');
 const guideCss = readFileSync(join(guideDir, 'style.css'), 'utf8');
 const guideJs = readFileSync(join(guideDir, 'script.js'), 'utf8');
 const mainHtml = readFileSync(join(root, 'index.html'), 'utf8');
+const home = 'https://travelstocks.github.io/MESSI-10-Trading-System/';
+const guide = home + 'theme-rhythm-guide/';
+function links(source, base) {
+  return [...source.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(([,href]) => {
+    const url = new URL(href, base);
+    return {page: url.origin + url.pathname.replace(/\/index\.html$/, '/'), id: decodeURIComponent(url.hash.slice(1))};
+  });
+}
 
 test('theme-rhythm-guide core files and all 9 images exist', () => {
   for (const rel of [
@@ -47,8 +55,19 @@ test('theme-rhythm-guide has unique IDs, valid internal/cross-page anchors, and 
     if (src.startsWith('data:')) continue;
     assert.ok(existsSync(join(guideDir, src)), `Missing image target: ${src}`);
   }
-  for (const [, mainAnchor] of guideHtml.matchAll(/href="\.\.\/index\.html#([^"]+)"/g)) {
-    assert.ok(mainHtml.includes(`id="${mainAnchor}"`), `Broken cross-page anchor ../index.html#${mainAnchor}`);
+  const chapters = ['overview','ch01-lifecycle','ch02-scale','ch03-switch','ch04-scripts','ch05-resonance',
+    'ch06-competition','ch07-tape','ch08-cases','ch09-decision','ch10-sources'];
+  const toc = guideHtml.match(/<a\b[^>]*class="toc-link"[^>]*>/g) || [];
+  assert.deepEqual(links(toc.join('\n'),guide), chapters.map(id => ({page:guide,id})));
+  for (const id of chapters) assert.ok(ids.includes(id), id);
+  const returns = links(guideHtml,guide).filter(link => link.page === home).map(link => link.id);
+  for (const id of ['mainline-rhythm','wv-place','worldview','core-dip-buying','initiative-standard-case',
+    'weekly-execution-essence','preorder-check','kelai-standard-case','wv-trade','wv-signal-title','mode-comparison']) {
+    assert.ok(returns.includes(id), 'Missing return link: ' + id);
+  }
+  for (const id of returns) {
+    assert.ok(id, 'Return to the relevant task, not the homepage');
+    assert.equal(mainHtml.split(' id="' + id + '"').length - 1, 1, 'Broken cross-page anchor: ' + id);
   }
 });
 
@@ -71,9 +90,12 @@ test('theme-rhythm-guide covers all three sources including December handbook up
   }
 });
 
-test('main handbook index.html mounts >=4 links to theme-rhythm-guide within length budget and unique IDs', () => {
-  const occurrences = mainHtml.match(/\.\/theme-rhythm-guide\/index\.html/g) || [];
-  assert.ok(occurrences.length >= 4, `Expected >=4 entry links in index.html, found ${occurrences.length}`);
+test('one contextual entry reaches the guide within the handbook length budget and unique IDs', () => {
+  const entries = links(mainHtml,home).filter(link => link.page === guide);
+  assert.equal(entries.length, 1, 'One topic entry across all path and fragment spellings');
+  if (entries[0].id) assert.ok(guideHtml.includes(' id="' + entries[0].id + '"'),entries[0].id);
+  const place = mainHtml.match(/<article\b[^>]*\sid="wv-place"[^>]*>[\s\S]*?<\/article>/)[0];
+  assert.deepEqual(links(place,home).filter(link => link.page === guide), entries);
   const length = mainHtml.replace(/\r\n/g, '\n').length;
   assert.ok(length < 50500, `index.html length ${length} exceeds 50500 limit`);
   const ids = [...mainHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);

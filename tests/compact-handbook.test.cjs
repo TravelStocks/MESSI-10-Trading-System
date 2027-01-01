@@ -6,6 +6,11 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const routes = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/legacy-routes.json'), 'utf8'));
 const migration = JSON.parse(fs.readFileSync(path.join(root, 'docs/library-migration.json'), 'utf8'));
+const home = 'https://travelstocks.github.io/MESSI-10-Trading-System/';
+function destination(href) {
+  const url = new URL(href, home);
+  return url.origin + decodeURI(url.pathname).replace(/\/index\.html$/, '/') + url.hash;
+}
 
 test('homepage keeps the requested pyramid order with six distinct modules', () => {
   const ids = ['life-strategy-entry','leader-study','leader-essence','worldview','preorder-check','resources'];
@@ -36,22 +41,38 @@ test('current risk language and rule boundaries survive shortening', () => {
   assert.doesNotMatch(html,/非主模式合计20%|周(?:内|单位净值|净值)?高点回撤|周初净值计入当周高点/);
 });
 
-test('opening and worldview use the same thirteen steps before placing an order', () => {
-  const paths=[...html.matchAll(/<p class="decision-path">(.+?)<\/p>/g)];
-  assert.equal(paths.length,2);
+test('one decision path maps the thirteen ordered steps to distinct live targets', () => {
+  const paths=[...html.matchAll(/<nav\b[^>]*\bclass="decision-path"[^>]*>([\s\S]*?)<\/nav>/g)];
+  assert.equal(paths.length,1);
+  assert.equal((html.match(/\sclass="[^"]*\bdecision-path\b[^"]*"/g)||[]).length,1);
   assert.equal((html.match(/data-label="交易决策十三步"/g)||[]).length,2);
   assert.match(html,/<h2 id="worldview-title">交易决策十三步<\/h2>/);
-  for(const [,line] of paths) {
-    assert.equal(line.replace(/<[^>]+>/g,''),'天时 → 地利 → 人和 → 题材 → 阶段 → 个股 → 地位 → 模式 → 失效条件 → 最大风险 → 仓位 → 买点 → 卖点');
-    assert.ok(line.includes('<strong>失效条件 → 最大风险</strong>'));
+  const labels='天时 地利 人和 题材 阶段 个股 地位 模式 失效条件 最大风险 仓位 买点 卖点'.split(' ');
+  const ids=['wv-time','wv-place','wv-people','theme-grade','mainline-rhythm','wv-signal-title','peer-pk',
+    'wv-trade','compare-invalid','compare-risk','compare-position','compare-entry','compare-exit'];
+  const steps=[...paths[0][1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+  assert.equal(steps.length,13);
+  assert.equal((html.match(/\sdata-steps=/g)||[]).length,13);
+  assert.ok(html.match(/<section\b[^>]*id="worldview"[^>]*>[\s\S]*?<\/section>/)?.[0].includes(paths[0][0]));
+  assert.doesNotMatch(html.replace(/<[^>]*>/g,''), /天时\s*→\s*地利\s*→\s*人和\s*→\s*题材/);
+  const script='../MESSI-10-Trading-Library/handbook/assets/js/mode-map.js';
+  const sources=[...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)];
+  assert.equal(sources.filter(([,src])=>destination(src)===destination(script)).length,1);
+  const dynamic=fs.readFileSync(path.resolve(root,script),'utf8');
+  for(const [i,[,attrs,body]] of steps.entries()) {
+    assert.equal(attrs.match(/\bdata-steps="([^"]+)"/)?.[1],String(i+1).padStart(2,'0'));
+    assert.equal(body.replace(/<small\b[^>]*>[\s\S]*?<\/small>/g,'').replace(/<[^>]+>/g,'').trim(),labels[i]);
+    assert.equal(destination(attrs.match(/\bhref="([^"]+)"/)?.[1]),destination('#'+ids[i]),labels[i]);
+    if(i===8 || i===9) assert.ok(body.includes('<strong>'+labels[i]+'</strong>'));
+    const targets=['theme-grade','peer-pk'].includes(ids[i]) ? html+'\n'+dynamic : html;
+    assert.equal(targets.split(' id="'+ids[i]+'"').length-1,1,ids[i]);
   }
-  assert.ok(paths[0].index < html.indexOf('id="full-handbook-entry"'));
-  assert.ok(paths[1].index > html.indexOf('id="worldview"'));
+  assert.match(html,/<header\b[^>]*class="manual-header"[^>]*>(?:(?!<\/header>)[\s\S])*?href="#worldview"[^>]*>[^]*?决策十三步/);
   assert.match(html,/题材与阶段[\s\S]*个股与地位/);
   for(const rhythm of ['强 → 弱 → 强','强 → 强 → 弱 → 强','强 → 弱 → 弱 → 强','一直不弱']) assert.ok(html.includes(rhythm));
 });
 
-test('one comparison table exposes three modes across the six requested dimensions', () => {
+test('one comparison table exposes three modes across seven addressable dimensions', () => {
   const table=html.match(/<table class="mode-comparison"[\s\S]*?<\/table>/)?.[0];
   assert.ok(table);
   assert.match(html,/id="mode-comparison"/);
@@ -59,18 +80,25 @@ test('one comparison table exposes three modes across the six requested dimensio
   const head=table.match(/<thead>[\s\S]*?<\/thead>/)[0];
   assert.equal((head.match(/scope="col"/g)||[]).length,4);
   for(const mode of ['题材第一波主升二阶段连板龙','龙头二波','抱团龙','补涨三板龙']) assert.ok(head.includes(mode));
-  const rows=[...table.matchAll(/<tr data-dimension="([^"]+)">([\s\S]*?)<\/tr>/g)];
+  const rows=[...table.matchAll(/<tr\b[^>]*\sdata-dimension="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)];
   assert.deepEqual(rows.map(r=>r[1]),['weather','stage','invalid','risk','position','entry','exit']);
+  for(const [row,key] of rows) assert.match(row,new RegExp('^<tr\\b[^>]*\\sid="compare-'+key+'"'));
   assert.deepEqual(rows.map(r=>r[2].match(/scope="row">([^<]+)/)[1]),['适用天时','题材阶段','失效条件','最大风险','仓位','买点','卖点']);
   for(const row of rows) assert.equal((row[2].match(/<td data-label=/g)||[]).length,3);
   assert.doesNotMatch(html,/<dl class="mode-list">/);
   const foot=table.match(/<tfoot>[\s\S]*?<\/tfoot>/)[0];
   const cells=[...foot.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)];
   assert.equal(cells.length,3);
-  for(const cell of cells) {
-    const links=[...cell[1].matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-    assert.ok(links.length>=2);
-    assert.ok(links.every(url=>url.startsWith('https://travelstocks.github.io/MESSI-10-Trading-Library/handbook/')));
+  const handbook='../MESSI-10-Trading-Library/handbook/';
+  const topics=[
+    [handbook+'#leader-essence',handbook+'#division-divergence-entry',handbook+'#era-leader-rhythm','#kelai-standard-case','#initiative-standard-case'],
+    [handbook+'#strategy-5',handbook+'#strategy-9-model','#core-dip-buying',handbook+'资料库 - 抱团趋势龙周期复盘/'],
+    [handbook+'#strategy-7',handbook+'#case-agriculture-2026']
+  ];
+  for(const [i,cell] of cells.entries()) {
+    const links=[...cell[1].matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(m=>destination(m[1]));
+    assert.deepEqual(links.sort(),topics[i].map(destination).sort(), 'mode column '+(i+1));
+    for(const target of topics[i].filter(t=>t.startsWith('#'))) assert.ok(html.includes('id="'+target.slice(1)+'"'),target);
   }
 });
 
@@ -105,7 +133,7 @@ test('comparison keeps mode-specific triggers without importing historical posit
   assert.doesNotMatch(table,/20%|80\/50|可能唯一|确认唯一/);
 });
 
-test('third benchmark preserves all five personal rules before the pre-order questions', () => {
+test('the third personal benchmark stays separate from the mandatory risk gate and four questions', () => {
   const benchmark=html.match(/<article[^>]*id="benchmark-shibawan"[\s\S]*?<\/article>/)?.[0];
   assert.ok(benchmark);
   for(const rule of [
@@ -119,10 +147,21 @@ test('third benchmark preserves all five personal rules before the pre-order que
   assert.match(benchmark,/不自动替代/);
   assert.match(benchmark,/未经独立核验/);
   assert.match(benchmark,/data-full-src="\.\/assets\/images\/chaogu-shibawan-discipline.jpg"/);
-  const offset=html.indexOf('id="benchmark-shibawan"');
-  assert.ok(offset>html.indexOf('周风险门禁'));
-  assert.ok(offset>html.indexOf('02 / 暴涨基金董事长'));
-  assert.ok(offset<html.indexOf('<form class="preorder-form"'));
+  const check=html.match(/<section\b[^>]*\sid="preorder-check"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(check && check.includes(benchmark));
+  const form=check.match(/<form\b[^>]*data-preorder-check[^>]*>[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form && !form.includes(benchmark));
+  const gate=check.match(/<div\b[^>]*id="week-gate"[^>]*>[\s\S]*?<\/div>/)?.[0];
+  assert.ok(gate && check.indexOf(gate)<check.indexOf(form));
+  assert.match(gate,/当周累计亏损达到 5%，暂停常规试错与计划外新开仓/);
+  assert.match(gate,/周一开盘前的单位净值为固定基准[\s\S]*冰点转暖强信号[\s\S]*≤\s*1–2\s*成[\s\S]*严格规则优先/);
+  assert.match(check,/id="four-questions"/);
+  assert.deepEqual([...form.matchAll(/<input\b[^>]*type="checkbox"[^>]*name="([^"]+)"/g)].map(m=>m[1]),
+    ['regulatory','catchup','competition','reseal']);
+  assert.match(form,/本次核对 0 \/ 4/);
+  assert.match(check,/本次勾选不跨次保存。四问不能代替失效条件与整户风险核算。/);
+  assert.match(check,/01 \/ 乌江望月[\s\S]*02 \/ 暴涨基金董事长[\s\S]*03 \/ 炒股亏十八万/);
+  assert.equal((benchmark.match(/<li\b/g)||[]).length,5);
   const image=fs.readFileSync(path.join(root,'assets/images/chaogu-shibawan-discipline.jpg'));
   assert.equal(require('node:crypto').createHash('sha256').update(image).digest('hex'),'6a96ba9fcc209c94367dda79abb8daF4f37073d25146c9b2d214e150e16d91ea'.toLowerCase());
 });

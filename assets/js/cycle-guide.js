@@ -1,4 +1,95 @@
 (() => {
+  // Filter the source cells in place. Print and the full view keep every branch.
+  function setupComparison(table) {
+    const modes = [
+      ['all', '全部对照', 0],
+      ['rise', '主升连板', 1],
+      ['wave', '龙头二波', 2],
+      ['group', '抱团龙', 2],
+      ['dip', '高抛低吸', 2],
+      ['relay', '补涨三板', 3]
+    ];
+    const headers = table.tHead?.rows[0]?.cells;
+    if (headers?.length !== 4 || !table.tBodies.length) return;
+    const names = ['', '主线一 · 题材第一波主升二阶段连板龙', '主线二 · 龙头二波 / 抱团龙（趋势） / 高抛低吸', '次要模式 · 补涨三板龙'];
+    const cells = [...table.querySelectorAll('tr > :not(:first-child)')];
+    const allocation = document.getElementById('mode-allocation');
+    allocation?.insertAdjacentHTML('afterbegin', '<h3>模式侧重 <span>不是仓位，也不是交易任务</span></h3>');
+    for (const cell of cells) {
+      const name = names[cell.cellIndex];
+      if (cell.tagName === 'TH') {
+        // Keep the original, detailed heading for print.
+        const title = document.createElement('span');
+        title.className = 'mode-column-title';
+        title.textContent = name;
+        cell.append(title);
+      } else {
+        cell.dataset.modeName = name;
+      }
+    }
+
+    // The weather and stage cells each contain two inline clauses, not paragraphs.
+    for (const row of table.tBodies[0].rows) {
+      const cell = row.cells[2];
+      if (!cell) continue;
+      if (['weather', 'stage'].includes(row.dataset.dimension)) {
+        const split = [...cell.children].find(el => el.textContent === '高抛低吸：');
+        if (!split) continue;
+        const first = document.createElement('p');
+        const second = document.createElement('p');
+        first.dataset.branch = 'wave group';
+        second.dataset.branch = 'dip';
+        while (cell.firstChild !== split) first.append(cell.firstChild);
+        second.append(...cell.childNodes);
+        cell.append(first, second);
+        continue;
+      }
+      for (const paragraph of cell.querySelectorAll('p')) {
+        const label = paragraph.querySelector('strong');
+        if (!label) continue;
+        if (label.textContent === '平台突破 / 断板反包：') label.prepend('抱团 · ');
+        if (/^(总龙)?二波/.test(label.textContent)) paragraph.dataset.branch = 'wave';
+        if (label.textContent.startsWith('抱团')) paragraph.dataset.branch = 'group';
+        if (label.textContent.startsWith('高抛低吸')) paragraph.dataset.branch = 'dip';
+      }
+    }
+    const branches = [...table.querySelectorAll('[data-branch]')];
+    const controls = document.createElement('div');
+    controls.className = 'mode-filter';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', '按模式查阅');
+    table.before(controls);
+    const current = document.createElement('span');
+    current.className = 'mode-current';
+    current.setAttribute('aria-live', 'polite');
+    table.caption?.append(current);
+
+    function selectMode([key, label, column]) {
+      for (const button of controls.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === key));
+      }
+      table.classList.toggle('mode-single', column !== 0);
+      for (const cell of cells) {
+        cell.classList.toggle('mode-omit', column !== 0 && cell.cellIndex !== column);
+      }
+      for (const item of branches) {
+        item.classList.toggle('mode-omit', column === 2 && !item.dataset.branch.split(' ').includes(key));
+      }
+      current.textContent = column ? ' / ' + (column === 2 ? '主线二 · ' + label : names[column]) : '';
+    }
+    for (const mode of modes) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.mode = mode[0];
+      button.textContent = mode[1];
+      button.addEventListener('click', () => selectMode(mode));
+      controls.append(button);
+    }
+    selectMode(modes[0]);
+  }
+  const comparison = document.querySelector('#mode-comparison table.mode-comparison');
+  if (comparison) setupComparison(comparison);
+
   const guide = document.getElementById('cycle-guide');
   if (!guide) return;
 
@@ -45,13 +136,8 @@
   const continuation = document.getElementById('mainline-continuation');
   (continuation || document.querySelector('#mainline-rhythm > ol + p'))?.insertAdjacentHTML('afterend', `
     <div id="theme-strength" aria-labelledby="theme-strength-title">
-      <h4 id="theme-strength-title">题材强度与持续性的信号判断</h4>
-      <div class="strength-signal">
-        <span>大主线龙头 · 关键判断信号之一</span>
-        <strong>${largeSignal}</strong>
-        <p>只算相邻交易日全天未开板的一字。连续两天先列为大主线候选，再看分歧后板块能否跟上。</p>
-        <p>中小主线${smallSignal}</p>
-      </div>
+      <h4 id="theme-strength-title">五只龙头的一字节奏</h4>
+      <p>连续两天先列为大主线候选，再看分歧后板块能否跟上。</p>
       <table aria-label="五只龙头的主线强度、题材板块与二板至六板走势">
         <thead><tr><th scope="col">龙头</th><th scope="col">主线强度</th><th scope="col">题材板块</th>${boards.map(board => `<th scope="col">${board}</th>`).join('')}</tr></thead>
         <tbody>
@@ -68,7 +154,7 @@
     <aside id="minfa-rhythm" aria-labelledby="minfa-rhythm-title">
       <h4 id="minfa-rhythm-title">小主线对照 · 闽发铝业连板延伸，光伏题材先收缩</h4>
       <p>11 月 5 日到 6 日，光伏强度仍排第一，涨停却从 17 家减到 6 家。闽发从四板一字走到五板放量回封，后来又走了两板。<strong>龙头有承接，不等于板块有第二轮接力。</strong></p>
-      ${minfaChart}
+      <a href="#cycle-panel-3">光伏与闽发逐日对照图及成交时间</a>
       <p><strong>交割对照：</strong>五板排单未成交，六板竞价买入，七板上午分三笔卖清，下午才封板。11 月 11 日再买、13 日卖出，另算一笔。</p>
     </aside>`);
 
@@ -79,7 +165,6 @@
       <p><b>判断持续性：</b>启动看指数共振和梯队宽度，分化看中位晋级，分歧看谁能带回前排。对流盘越强，越要辨别谁主动、谁被动，不跟着两边的急拉换仓。</p>`],
     ['大主线', '大主线五阶段 · 8–12 天为案例范围', `
       <p>分化时，龙头仍强，后排先掉队。分歧传到前排后，看回流能否带起梯队。<a href="#mainline-rhythm">对照各阶段的执行预案</a>${continuation ? ' · <a href="#mainline-continuation">回流失效与后期退出</a>' : ''}</p>
-      ${phases?.outerHTML || ''}
       <h4>回封对照 · 大业、克来五板，常山六板</h4>
       <p>龙头仍封一字，只看守住五日线、回踩有承接的主板核心，日内回流还要验证。弹性核心拉回零轴附近转弱就减。</p>
       ${chart('three-leaders','三轮主升逐板相对成交量，红框标出大业、克来五板及常山六板回封','各股自己的断板日成交量记为 100。大业五板为 36.4，克来五板为 87.8。同是回封，换手程度不同。')}
@@ -155,6 +240,15 @@
     tab.setAttribute('aria-controls', panel.id);
     panel.setAttribute('aria-labelledby', tab.id);
     panel.innerHTML = '<h4>' + title + '</h4>' + content;
+    const figure = panel.querySelector('figure');
+    if (figure) {
+      const evidence = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = ['大中小主线节奏总图', '三只龙头逐板成交量', '传智教育与 AI 应用涨停家数', '闽发铝业与光伏逐日对照'][i];
+      figure.replaceWith(evidence);
+      evidence.append(summary, figure);
+      if (name === '小主线' && new URLSearchParams(location.search).get('cycle') === 'minfa') evidence.open = true;
+    }
     tabs.append(tab);
     guide.append(panel);
     panels.push(panel);
@@ -170,5 +264,17 @@
   });
   select(new URLSearchParams(location.search).get('cycle') === 'minfa'
     ? topics.findIndex(([name]) => name === '小主线') : 0);
+  function revealTarget() {
+    const index = panels.findIndex(panel => '#' + panel.id === location.hash || '#' + panel.getAttribute('aria-labelledby') === location.hash);
+    if (index === -1) return;
+    select(index);
+    if (location.hash === '#cycle-panel-3') panels[index].querySelector('details').open = true;
+  }
+  revealTarget();
+  window.addEventListener('hashchange', revealTarget);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#cycle-"]');
+    if (link && link.hash === location.hash) revealTarget();
+  });
   guide.insertAdjacentHTML('beforeend', '<footer>只作案例复盘。先过天时、地利和周累计亏损 5% 风控，退潮不接。模式侧重不等于仓位。 <a href="#mode-comparison">买卖与仓位对照</a></footer>');
 })();
